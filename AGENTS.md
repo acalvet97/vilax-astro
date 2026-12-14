@@ -76,6 +76,8 @@ npx astro build                      # build against WordPress (WP_GRAPHQL_URL i
 - docs/gotchas.md: known problems and how to avoid them. Check it when something behaves unexpectedly.
 - docs/roadmap.md: project status and next steps.
 - docs/decisions/: decision records (why things are the way they are). Read the index before changing architecture.
+- .claude/skills/: project skills (visual review, implement Figma, create page, review PR), procedures that
+  follow these docs; list in docs/tooling.md → Project skills.
 - docs/wordpress/: WordPress setup specs, in Spanish, for whoever edits WordPress (`setup.md`: plugins and mu-plugin; `acf.md`: ACF field groups; `menus.md`: menus).
 
 Astro: this project uses Astro 7. Before using an Astro API, check it in the Astro Docs MCP server (or

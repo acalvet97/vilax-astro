@@ -14,7 +14,7 @@ Done (merged into `main`):
 - Figma component library steps 1–4 (Basics, Small parts, Combined parts, Sections), code aligned with them
   (PRs #6, #8).
 - Agent harness: AGENTS.md, `docs/`, decision records, new Figma file "VILAX WEB ASTRO" (PRs #9–#11);
-  Step 2 (filling doc gaps) in progress, then MCP connections, skills and feedback loops.
+  doc gaps, tooling and shared MCP configs (PRs #12–#15); project skills (decision 0011). Next: feedback loops.
 - Wrapper max width 1440px (PR #10).
 
 In progress:
