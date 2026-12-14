@@ -1,61 +1,75 @@
 # VILAX website — Astro frontend + headless WordPress
 
 Static Astro site for www.vilax.es. WordPress (WPML + ACF + Yoast + WPGraphQL) is used only for
-blog posts, authors, case studies and navigation menus. All other pages and all design live in Astro.
+blog posts, authors, case studies and navigation menus. All other pages live in Astro. Figma is the source of truth for all visual design decisions.
 Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`), with translated slugs.
 
-## Project conventions
+## Sources of truth
 
-- **Design tokens**: `src/styles/tokens.css` mirrors the Figma variables collection
-  (file `g5P0oB7Hi3HO2zHTx7bV11`). Tailwind's default palette/spacing/type scale is reset:
-  use only tokens (`text-text-muted`, `bg-bg-inverse`, `p-xl`, `gap-sm`…) and the Figma text
-  styles as utilities (`t-display-xl`, `t-heading-lg`, `t-body-md`, `t-label`, `t-caption`…).
-  Page content goes in a `wrapper` (max 1600px of content, centered; gutter 1rem mobile / 2rem tablet ≥768px /
-  4rem desktop ≥1025px). Full-bleed backgrounds on an outer element. `lg` = 1025px (desktop, as production).
-  The Figma "Estils" page is legacy.
-- **Styling**: Tailwind classes in components. Scoped `<style>` only where markup can't take classes
-  (e.g. WordPress HTML in `src/components/content/Prose.astro`, using `:global()` + `var(--…)` tokens).
-- **Icons**: Remix Icon only, via `astro-icon` (`<Icon name="ri:arrow-right-line" />`), brand/social icons
-  included (`ri:linkedin-fill`…). No custom SVG icon files. In Figma they are the `Icon/<name>` components.
-- **Focus**: no focus outline. Every `hover:` utility also applies on `:focus-visible` (custom `hover` variant
-  in `global.css`), so keyboard focus looks like hover; form fields switch to `border-border-strong` on focus.
-- **i18n**: never hard-code localized URLs. Use `src/i18n/routes.ts` (route map, `getRoutePath`,
-  `buildPath`), UI strings in `src/i18n/ui.ts`, WPML codes in `src/i18n/config.ts` (`en` = `en-us` in WPML).
-- **WordPress data** (`src/lib/wp/`): fetched at build time through Content Layer loaders
-  (`src/content.config.ts`). `source.ts` decides the source:
-  `WP_GRAPHQL_URL` set → WordPress; `astro dev` without it → mocks; `astro build` without it → fails
-  (unless `WP_USE_MOCKS=true`). Missing menus or GraphQL errors must fail the build, never ship partial data.
-- **Navigation**: menus come from WordPress locations `primary`, `footer`, `legal`
-  (see `docs/wordpress-menus.md`); components use `src/lib/navigation.ts`, never the collection directly.
-  Logo, language switcher, Contact CTA and site info (`src/config/site.ts`) are fixed in Astro.
-- **Pages**: thin route files in `src/pages/` (ES root, `ca/`, `en/`) that render a template from `src/templates/`.
-- **WordPress side**: `wordpress/mu-plugins/vilax-headless.php` (menu locations, ACF Local JSON,
-  rebuild trigger, frontend redirect) is installed in `wp-content/mu-plugins/` on the WP server.
-  ACF field groups are managed in the ACF Pro UI; the GraphQL names Astro depends on are listed in
-  `docs/wordpress-acf.md`, and JSON copies of the groups live in `wordpress/acf-json/`.
-- **Reference code**: `wordpress/reference/` holds code from the current production site (e.g. the header)
-  to replicate its behavior; it is never installed on the headless WordPress.
-- **Checks**: `WP_USE_MOCKS=true npx astro check` and `astro build` (link checker reports broken internal links).
+- Design: Figma design system and approved frames.
+- Architecture: docs/architecture.md.
+- Content: docs/content-model.md and WordPress.
+- Implementation: https://github.com/acalvet97/vilax-astro.git
 
-## Development
+## Before implementing a task
 
-When starting the dev server, use background mode:
+1. Read the relevant project documentation.
+2. Inspect existing components and patterns.
+3. Retrieve the relevant Figma design if applicable.
+4. Identify the acceptance criteria.
+
+## Engineering constraints
+
+- Reuse existing components before creating new ones.
+- Design tokens and Figma text styles (`t-*`) only. Tailwind's default palette, spacing and type scale are
+  reset, so default utilities and arbitrary values are not allowed.
+- Icons: Remix Icon only, through `astro-icon`. No custom SVG icon files.
+- Never hard-code localized URLs: use `src/i18n/routes.ts`.
+- Astro components only: no UI framework (React, Vue, Svelte…) is installed. Only introduce client-side
+  JavaScript when necessary (plain scripts in `src/scripts/`).
+- Keep WordPress data fetching in `src/lib/wp/`. Missing data or GraphQL errors must fail the build, never
+  ship partial data.
+- Preserve accessibility, SEO and multilingual support.
+
+## Before completing a task
+
+- Run the project validation commands.
+- Verify affected pages at mobile and desktop sizes.
+- Compare visual changes with approved Figma designs.
+- Document any relevant architectural decisions in `docs/decisions/`.
+
+## Validation commands
 
 ```
-astro dev --background
+WP_USE_MOCKS=true npx astro check    # types (mock data, no WordPress needed)
+WP_USE_MOCKS=true npx astro build    # build with mock data; the link checker reports broken internal links
+npx astro build                      # build against WordPress (WP_GRAPHQL_URL in .env); fails if data is missing
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## Development server
+
+- The project owner runs `npm run dev` in their own terminal. Astro allows only one dev server per
+  project, so don't start a second one and never stop theirs (no `astro dev stop`).
+- `npx astro dev status` tells you whether a server is running; `npx astro dev logs` shows the output of a background server.
+- Start one yourself (`npx astro dev --background`) only if none is running and you need it; stop it when done.
+- WordPress data loads only at startup: after changes in WordPress or in the loaders, ask for a restart.
 
 ## Documentation
 
-Full documentation: https://docs.astro.build
+- docs/workflows.md: collaboration with the project owner, git workflow, verification, WordPress changes. Read before starting any task.
+- docs/conventions.md: coding conventions (tokens, styling, icons, focus, i18n, WordPress data, navigation, pages). Read before writing code.
+- docs/architecture.md: stack, environments, source map, data flow, routes, images, WordPress server.
+- docs/design-system.md: Figma file map, foundations, current implementation of components and sections.
+- docs/content-model.md: what lives in WordPress vs Astro, GraphQL contract, ACF groups, menus.
+- docs/wordpress/: WordPress setup specs, in Spanish, for whoever edits WordPress (`acf.md`: ACF field groups; `menus.md`: menus).
+- docs/decisions/: architectural decision records.
+
+Full Astro documentation: https://docs.astro.build
 
 Consult these guides before working on related tasks:
 
 - [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
 - [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
