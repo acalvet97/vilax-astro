@@ -6,7 +6,8 @@ Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`), with translated slugs.
 
 ## Sources of truth
 
-- Design: Figma design system and approved frames.
+- Design: Figma file "VILAX WEB ASTRO" (`lGA43mUhbfRsDzOPQpNZfS`, map in docs/design-system.md): design
+  system and approved frames. Always check this file; the older "VILAX WEB 2026" file is outdated.
 - Architecture: docs/architecture.md.
 - Content: docs/content-model.md and WordPress.
 - Implementation: https://github.com/acalvet97/vilax-astro.git
@@ -60,10 +61,12 @@ npx astro build                      # build against WordPress (WP_GRAPHQL_URL i
 - docs/workflows.md: collaboration with the project owner, git workflow, verification, WordPress changes. Read before starting any task.
 - docs/conventions.md: coding conventions (tokens, styling, icons, focus, i18n, WordPress data, navigation, pages). Read before writing code.
 - docs/architecture.md: stack, environments, source map, data flow, routes, images, WordPress server.
-- docs/design-system.md: Figma file map, foundations, current implementation of components and sections.
+- docs/design-system.md: Figma file map (node IDs), foundations, working in Figma, current implementation of components and sections.
 - docs/content-model.md: what lives in WordPress vs Astro, GraphQL contract, ACF groups, menus.
-- docs/wordpress/: WordPress setup specs, in Spanish, for whoever edits WordPress (`acf.md`: ACF field groups; `menus.md`: menus).
-- docs/decisions/: architectural decision records.
+- docs/gotchas.md: known problems and how to avoid them. Check it when something behaves unexpectedly.
+- docs/roadmap.md: project status and next steps.
+- docs/decisions/: decision records (why things are the way they are). Read the index before changing architecture.
+- docs/wordpress/: WordPress setup specs, in Spanish, for whoever edits WordPress (`setup.md`: plugins and mu-plugin; `acf.md`: ACF field groups; `menus.md`: menus).
 
 Astro: this project uses Astro 7. Before using an Astro API, check it in the Astro Docs MCP server (or
 https://docs.astro.build if it isn't available) instead of relying on memory.

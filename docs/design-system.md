@@ -1,22 +1,53 @@
 # Design system
 
-**Figma is the source of truth for visual design**: no style in code that isn't in Figma (variables, `t-*`
-text styles, components). The coding rules that follow from it are in `docs/conventions.md`.
+**Figma is the source of truth for visual design** (decision 0003): no style in code that isn't in Figma
+(variables, `t-*` text styles, components). When a value is missing in Figma, flag it and add it to Figma
+first. The coding rules that follow from it are in `docs/conventions.md`.
 
 ## Figma file
 
-File `g5P0oB7Hi3HO2zHTx7bV11` ("VILAX WEB 2026"):
+File **`lGA43mUhbfRsDzOPQpNZfS` ("VILAX WEB ASTRO")**:
+https://www.figma.com/design/lGA43mUhbfRsDzOPQpNZfS/VILAX-WEB-ASTRO. Always work with this file. It started
+on 2026-12-14 as a clone of "VILAX WEB 2026" (`g5P0oB7Hi3HO2zHTx7bV11`, now outdated: don't use it) and
+will change. The clone kept the node IDs below (checked 2026-12-14); if one is not found, search by name.
 
-- **Designs**: page "Dissenys per maquetar · Sistema".
-- **Component library**:
-  - "Components · Basics": no library component inside (icons, Logo, Button, NavLink).
-  - "· Small parts": one element using Basics (Pill, PaginationItem, tiles, AuthorByline, FaqItem,
-    FormField, Checkbox, mega-menu/drawer items).
-  - "· Combined parts": groups of parts (LanguageSwitcher, PostCard, TableOfContents, ContactForm).
-  - "· Sections": full-width blocks built from parts (Header set 1268:15100 — Surface × Display
-    Desktop/Mobile — with Header/MegaMenu, Header/Dropdown, Header/Drawer; Footer 1428:2349; CtaBanner;
-    FaqSection; ClientLogos).
-  - Building blocks (`Name/Item`) stay next to their parent.
+The file also has the legacy page "Estils" `312:598` (don't use) and "Dissenys en procés" `0:1` (work in
+progress, not approved for implementation).
+
+**Pages**: designs "Dissenys per maquetar · Sistema" `2034:684` · Components · Basics `2122:2` ·
+Small parts `2122:3` · Combined parts `2122:4` · Sections `16:2`.
+
+**Variables**: collections Color, Paleta, Tipografía (Desktop/Mobile), Espaciado (Desktop/Mobile), Bordes,
+Opacidad (`opacity-hover` VariableID:2133:3); bg hover tokens VariableID:2133:4 / 2133:5.
+
+**Component library** (levels: each one only uses the levels above it; building blocks `Name/Item` stay
+next to their parent; `#id` = component property):
+
+- **Basics** (no library component inside): `Icon/<remix-name>` (Icons section 2123:2), Logo set 2123:62,
+  Button 2124:27 (Label#2124:0; Style × Size × Surface × State), NavLink 2125:35 (Label#2125:0,
+  Chevron#2125:9).
+- **Small parts** (one element using Basics): Pill 2129:87, PaginationItem 2129:100, SocialTile 2134:16
+  (Icon#2134:0), AiTile 2129:117 (Icon#2129:16), AuthorByline 2142:11, FaqItem 2141:59 (Question#2141:0,
+  Answer#2141:9), FormField 2130:66 (Label#2130:0, Value#2130:7), Checkbox 2130:83 (Label#2130:21),
+  MegaMenu/Tab 2143:47 (Label#2143:0), MegaMenu/Link 2143:68 (Label#2143:7), MegaMenu/SeeAll 2143:93
+  (Label#2143:14), DrawerItem 2143:141 (Label#2143:19, Chevron#2143:30).
+- **Combined parts** (groups of parts): LanguageSwitcher 2129:76 (+ /Option 2129:53), PostCard 2142:35,
+  TableOfContents 2142:42 (+ /Item 2142:39), ContactForm 2151:2699.
+- **Sections** (full-width blocks): Header 1268:15100 (Surface × Display Desktop/Mobile), Header/MegaMenu
+  2150:109, Header/Dropdown 2150:129, Header/Drawer 2150:289 (Surface × Level), Footer 1428:2349,
+  CtaBanner 2151:211, FaqSection 2151:2633, ClientLogos 2151:2672.
+
+**Designs**: ArchivoBlog 2034:3381, ArtículoBlog v3.3 2034:823, Contact_dk_v3 2034:8559.
+
+## Working in Figma (Plugin API)
+
+- Build components bound to the existing variables and text styles; the library is built step by step, with
+  the owner's review at each step.
+- Pass the resolved variable value as the fallback color in `setBoundVariableForPaint` (a black fallback can
+  render black).
+- `setProperties` on an INSTANCE_SWAP with the component it already shows resets nested overrides: create
+  fresh instances instead.
+- Overriding `textCase` or `textDecoration` detaches the text style (`t-label` already includes uppercase).
 
 ## Foundations
 

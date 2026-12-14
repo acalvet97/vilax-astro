@@ -104,9 +104,6 @@ WP media is optimized at build (`image.domains`: staging host + `www.vilax.es`);
 
 ## WordPress server
 
-- **mu-plugin `wordpress/mu-plugins/vilax-headless.php` (v0.4.0)**, installed in `wp-content/mu-plugins/`:
-  registers menu locations `primary` / `footer` / `legal`; ACF Local JSON in `wp-content/acf-json/`; makes
-  images attached to menu items public in GraphQL; debounced rebuild webhook (`VILAX_DEPLOY_HOOK_URL`, not
-  set yet); optional frontend redirect (`VILAX_FRONTEND_URL`, not set).
-- Public GraphQL **introspection is disabled** on staging: discover field names by querying a guess and
-  reading the "Did you mean …?" suggestion in the error.
+The mu-plugin `wordpress/mu-plugins/vilax-headless.php` (menu locations, ACF Local JSON, public menu images
+in GraphQL, debounced rebuild webhook, optional frontend redirect) and the plugin setup are described in
+`docs/wordpress/setup.md`.
