@@ -21,6 +21,8 @@ Anyone can propose a change to the architecture, the content model or these rule
 2. Clone the repo, `cp .env.example .env`, `npm install` (README.md → Setup).
 3. Read AGENTS.md, then the docs it lists. Your agent reads AGENTS.md automatically.
 4. Run the validation commands (AGENTS.md) to check your setup.
+5. Run the agent smoke test (`docs/tooling.md` → Smoke test): Figma, Astro Docs, Playwright and GitHub must
+   all pass before you start a task.
 
 ## Tasks and acceptance criteria
 
