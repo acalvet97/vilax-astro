@@ -35,16 +35,27 @@ directly).
 
 ### MCP servers
 
-| Server | Status | Why | How to add |
+The repo ships shared MCP configs with the servers that work the same on every OS:
+
+- `.mcp.json` (Claude Code): Astro Docs. Claude Code asks you to approve it the first time you open the project.
+- `.cursor/mcp.json` (Cursor): Astro Docs and Figma. Enable them in Cursor → Settings → MCP.
+
+| Server | Status | Why | How to get it |
 |---|---|---|---|
-| **Figma** (official) | Required | Read designs, screenshots and the component library; compare implementation with Figma | Claude: claude.ai connector "Figma", or `claude mcp add --transport http figma https://mcp.figma.com/mcp`. Cursor: Settings → MCP, same URL. Log in with a Figma account that can open the file |
-| **Astro Docs** | Required | Up-to-date Astro 7 docs, instead of the model's memory | Claude: `claude mcp add --transport http astro-docs https://mcp.docs.astro.build/mcp`. Cursor: Settings → MCP, same URL |
-| Browser (Playwright MCP) | Planned | Screenshots of pages at mobile and desktop for visual checks | To be tested (harness Step 3) |
-| GitHub | Optional | `gh` CLI already covers pull requests | — |
+| **Astro Docs** | Required | Up-to-date Astro 7 docs, instead of the model's memory | Shared config (both agents). If you added it yourself before, remove your own copy (`claude mcp remove astro-docs -s user`) so it doesn't load twice |
+| **Figma** (official, `https://mcp.figma.com/mcp`) | Required | Read designs, screenshots and the component library; compare implementation with Figma | Cursor: shared config. Claude Code: claude.ai connector "Figma" (Settings → Connectors). Log in with a Figma account that can open the file |
+| **Playwright** (browser) | Required for visual checks | Opens pages in a browser: screenshots at mobile and desktop widths, compare with Figma | Per developer (the command differs per OS). Windows: `claude mcp add playwright -s user -- cmd /c npx -y @playwright/mcp@latest`. macOS/Linux: `claude mcp add playwright -s user -- npx -y @playwright/mcp@latest`. Cursor: Settings → MCP → add command `npx -y @playwright/mcp@latest` |
+| WordPress (authenticated GraphQL) | Later | Drafts and field discovery (public introspection is disabled) | When draft previews or the migration need it: application password in `.env` |
 | Linear | Maybe later | Tasks and acceptance criteria, if the team adopts it | — |
 | Hosting (Vercel or Cloudflare) | Later | Deploys and logs, once hosting is decided | — |
 
-After adding a server, start a new agent session so it loads.
+Playwright writes screenshots, page snapshots and console logs to `.playwright-mcp/` in the project
+(git-ignored; it can only write inside the project). Verified on Windows on 2026-12-14.
+
+Not needed: the Claude Code GitHub plugin (the `gh` CLI covers pull requests; disable the plugin if it shows a
+connection error).
+
+After adding or approving a server, start a new agent session so it loads.
 
 ### Claude Code skills
 

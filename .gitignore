@@ -23,3 +23,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Playwright MCP output (screenshots, page snapshots, console logs)
+.playwright-mcp/

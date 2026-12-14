@@ -34,6 +34,6 @@ Non-obvious problems already hit in this project, and how to avoid them.
 
 ## Environment
 
-- Brave/Chrome headless screenshots failed on the tech lead's Windows machine (no display): ask the developer
-  to check visuals until a browser MCP is set up (`docs/tooling.md`).
+- Brave/Chrome headless screenshots from the shell failed on the tech lead's Windows machine (no display): use
+  the Playwright MCP for screenshots (`docs/tooling.md`), or ask the developer to check visuals.
 - PHP isn't part of the local setup: the mu-plugin isn't run locally; the tech lead uploads it to staging.
