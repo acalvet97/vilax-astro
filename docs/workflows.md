@@ -98,8 +98,9 @@ Then the field is created in WordPress first, and only after that added to the G
 - Run the validation commands in AGENTS.md before saying a task is done, and report their real output.
 - Verify against the real staging (GraphQL) when the task touches WordPress data, and report concrete results.
 - If you patch code temporarily to test something, back it up, restore it, and say so.
-- Visual checks: compare with the Figma frame at mobile and desktop. Until a browser MCP is set up
-  (`docs/tooling.md`), agents can't take screenshots: they ask the developer to check.
+- Visual checks: compare with the Figma frame at mobile (375px) and desktop (1440px). Agents with the Playwright
+  MCP (`docs/tooling.md`) take screenshots of the developer's dev server and of the Figma frame (Figma MCP) and
+  compare them; without it, they ask the developer to check. The developer still has the final say on visuals.
 
 ## Keeping the docs in sync
 
