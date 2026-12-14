@@ -45,3 +45,4 @@ Records 0001–0009 were backfilled on 2026-12-14 from decisions made earlier in
 - [0007](0007-menus-per-language-custom-links.md) Menus per language with custom links, no WPML sync
 - [0008](0008-remix-icons-only.md) Remix Icon only
 - [0009](0009-author-photos-gravatar.md) Author photos from Gravatar
+- [0010](0010-header-follows-figma.md) The header follows the Figma Header

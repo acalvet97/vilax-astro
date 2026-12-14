@@ -85,6 +85,44 @@ docs/               project documentation (see AGENTS.md → Documentation)
   `src/i18n/config.ts` (`wpmlCodes`, `localeFromWpml`). Queries filter with `where: { language }`.
 - The GraphQL fields Astro depends on are listed in `docs/content-model.md`.
 
+## Environment variables
+
+Declared in `astro.config.mjs` (`env.schema`); documented for developers in `.env.example`.
+
+| Variable | Context | Default | Purpose |
+|---|---|---|---|
+| `WP_GRAPHQL_URL` | server, secret | — | WPGraphQL endpoint. Set → real WordPress data |
+| `WP_USE_MOCKS` | server, secret | `false` | Build with mock data (previews, checks without WordPress) |
+| `CONTACT_TO_EMAIL` | server, public | `vilax@vilax.es` | Inbox that receives contact form submissions |
+
+The email provider (and its API key) is not chosen yet (`src/lib/contact/notify.ts`).
+
+## Build and deploy
+
+- `astro build` prerenders every page to static HTML and bundles the `contact` Action as one serverless
+  function (`@astrojs/vercel`; output in `.vercel/output/`).
+- Integrations run at build time: `astro-icon`, `@astrojs/sitemap` and `src/integrations/link-check.ts`
+  (reports broken internal links; `failOnBrokenLinks: false` until all Astro pages exist).
+- Hosting is not decided (Vercel or Cloudflare). Once it is: set the env vars there, point
+  `VILAX_DEPLOY_HOOK_URL` in WordPress to the host's build hook (rebuild on content changes, see
+  `docs/wordpress/setup.md`), and set `VILAX_FRONTEND_URL` so public WordPress pages redirect to the site.
+- No CI yet: checks run locally (AGENTS.md → Validation commands).
+
+## Server code (Astro Actions)
+
+`src/actions/index.ts` defines the `contact` Action (decision 0005). The static page posts the form with
+`actions.contact(formData)` from `src/scripts/contact-form.ts`; the Action validates the input (honeypot +
+schema) and sends the notification through `src/lib/contact/notify.ts`.
+
+## SEO
+
+- `src/components/seo/Seo.astro` renders title, description, canonical, hreflang alternates, robots, Open
+  Graph, Twitter and JSON-LD. Canonical always comes from the Astro URL.
+- Blog posts take title, description, robots, OG image and JSON-LD from Yoast (URLs rewritten to the site).
+- `@astrojs/sitemap` generates the sitemap without its `i18n` option (it assumes identical paths per locale;
+  slugs are translated), so hreflang lives in each page's `<head>`.
+- hreflang alternates only point to pages that are generated (e.g. no Catalan blog).
+
 ## Routes
 
 - Route map with translated slugs: `src/i18n/routes.ts` (`home`, `about` sobre-nosotros/sobre-nosaltres/

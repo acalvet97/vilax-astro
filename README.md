@@ -6,6 +6,9 @@ Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`).
 
 ## Setup
 
+Before starting, install the tools and get the accesses in [docs/tooling.md](docs/tooling.md), and read
+[docs/workflows.md](docs/workflows.md) (roles, git and pull requests, how to add a page).
+
 ```sh
 cp .env.example .env   # WP_GRAPHQL_URL of the headless WordPress
 npm install

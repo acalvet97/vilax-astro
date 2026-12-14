@@ -42,12 +42,57 @@ next to their parent; `#id` = component property):
 ## Working in Figma (Plugin API)
 
 - Build components bound to the existing variables and text styles; the library is built step by step, with
-  the owner's review at each step.
+  the tech lead's review at each step.
 - Pass the resolved variable value as the fallback color in `setBoundVariableForPaint` (a black fallback can
   render black).
 - `setProperties` on an INSTANCE_SWAP with the component it already shows resets nested overrides: create
   fresh instances instead.
 - Overriding `textCase` or `textDecoration` detaches the text style (`t-label` already includes uppercase).
+
+## Figma ↔ code components
+
+| Figma component (level) | Code |
+|---|---|
+| `Icon/<remix-name>` (Basics) | `<Icon name="ri:<remix-name>" />` (astro-icon) |
+| Logo (Basics) | `layout/Logo.astro` |
+| Button (Basics) | `ui/Button.astro` |
+| NavLink (Basics) | link classes in `layout/Header.astro` + `navigation/MenuLink.astro` |
+| Pill (Small parts) | `blog/TagList.astro` |
+| PaginationItem (Small parts) | `blog/Pagination.astro` |
+| SocialTile, AiTile (Small parts) | `ui/IconTile.astro` (used by `site/SocialLinks.astro`, `site/AiLinks.astro`) |
+| AuthorByline (Small parts) | `blog/AuthorByline.astro` |
+| FaqItem (Small parts) | `ui/FaqAccordion.astro` (used by `blog/Faqs.astro`, `sections/FaqSection.astro`) |
+| FormField (Small parts) | `contact/FormField.astro` |
+| Checkbox (Small parts) | inline in `contact/ContactForm.astro` |
+| MegaMenu/Tab, /Link, /SeeAll (Small parts) | `layout/MegaMenu.astro` |
+| DrawerItem (Small parts) | `layout/MobileDrawer.astro` |
+| LanguageSwitcher (Combined parts) | `layout/LanguageSwitcher.astro` |
+| PostCard (Combined parts) | `blog/PostCard.astro` |
+| TableOfContents (Combined parts) | `blog/TableOfContents.astro` |
+| ContactForm (Combined parts) | `contact/ContactForm.astro` |
+| Header, Header/Dropdown (Sections) | `layout/Header.astro` |
+| Header/MegaMenu (Sections) | `layout/MegaMenu.astro` |
+| Header/Drawer (Sections) | `layout/MobileDrawer.astro` |
+| Footer (Sections) | `layout/Footer.astro` |
+| CtaBanner, FaqSection, ClientLogos (Sections) | `sections/CtaBanner.astro`, `sections/FaqSection.astro`, `sections/ClientLogos.astro` |
+
+When a Figma component is added or renamed, update this table (and the code component name).
+
+## Tokens
+
+Defined in `src/styles/tokens.css` (Figma variables); Tailwind defaults are reset.
+
+- **Colors**: text (`text`, `text-muted`, `text-subtle`, `text-inverse`, `text-inverse-muted`,
+  `text-on-accent`), backgrounds (`bg`, `bg-alt`, `bg-highlight`, `bg-inverse`, `bg-inverse-alt`, hover:
+  `bg-alt-hover`, `bg-inverse-alt-hover`), `accent`, borders (`border`, `border-strong`, `border-inverse`,
+  `border-inverse-strong`).
+- **Spacing**: `0`, `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` … `7xl` (Desktop/Mobile modes in Figma).
+- **Text styles**: `t-display-xl/lg/sm`, `t-heading-xl/lg/md/sm`, `t-lead`, `t-body-lg/md/sm`, `t-label`,
+  `t-label-sm`, `t-caption`.
+- **Other**: `radius-full`, `border-width-default`/`-thick`, `opacity-hover`.
+- **Breakpoints**: `md` 768px (tablet gutter), `lg` 1025px (desktop). Figma has Desktop and Mobile only.
+- **Motion** (code practice, not in Figma yet): color transitions 200ms (buttons 300ms); client logo fades
+  800ms every 2s; everything respects reduced motion.
 
 ## Foundations
 
@@ -65,10 +110,11 @@ next to their parent; `#id` = component property):
 
 ## Components and sections (current implementation)
 
-- **Header** currently replicates **production**: sticky; logo 108/124/136px (136 = Figma Logo);
-  segmented language switcher `ES · CA · EN` (same height as the medium Contact button); dark by default
-  (text `text-inverse`, as the Figma Header), **light on blog and service pages** (`headerSurface="light"`;
-  colors in `header-theme.ts`). Mega menu: category tabs (hover/click/arrow keys), services, "Ver …", 4:5
+- **Header**: follows the **Figma Header** set (`1268:15100`, decision 0010). The current code was built
+  replicating production and still has to be aligned with Figma (see `docs/roadmap.md`). Today: sticky; logo
+  108/124/136px (136 = Figma Logo); segmented language switcher `ES · CA · EN` (same height as the medium
+  Contact button); dark by default (text `text-inverse`, as the Figma Header), **light on blog, contact and
+  service pages** (`headerSurface="light"`; colors in `header-theme.ts`). Mega menu: category tabs (hover/click/arrow keys), services, "Ver …", 4:5
   image with crop position from ACF. ≤1024px: left drawer with level navigation, "Volver", scroll lock,
   CTA "Hablemos de tu proyecto".
 - **Footer**: Figma design; service columns come from the `primary` menu's Servicios subtree + `footer` menu

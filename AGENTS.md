@@ -17,7 +17,8 @@ Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`), with translated slugs.
 1. Read the relevant project documentation.
 2. Inspect existing components and patterns.
 3. Retrieve the relevant Figma design if applicable.
-4. Identify the acceptance criteria.
+4. Identify the acceptance criteria: the task description plus, for visual work, the approved Figma frame. If
+   either is missing, ask before starting (docs/workflows.md).
 
 ## Engineering constraints
 
@@ -38,7 +39,15 @@ Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`), with translated slugs.
 - Run the project validation commands.
 - Verify affected pages at mobile and desktop sizes.
 - Compare visual changes with approved Figma designs.
+- Update the docs that the change makes wrong or incomplete, in the same branch.
 - Document any relevant architectural decisions in `docs/decisions/`.
+
+## Language
+
+- Code, code comments and agent docs (`AGENTS.md`, `CLAUDE.md`, `docs/`): English.
+- `docs/wordpress/`: Spanish (for whoever edits WordPress).
+- Site copy: the 3 site languages (es, ca, en).
+- Replies to the developer: the language of their message.
 
 ## Validation commands
 
@@ -50,19 +59,20 @@ npx astro build                      # build against WordPress (WP_GRAPHQL_URL i
 
 ## Development server
 
-- The project owner runs `npm run dev` in their own terminal. Astro allows only one dev server per
-  project, so don't start a second one and never stop theirs (no `astro dev stop`).
+- The developer you work with usually runs `npm run dev` in their own terminal. Astro allows only one dev
+  server per project, so don't start a second one and never stop theirs (no `astro dev stop`).
 - `npx astro dev status` tells you whether a server is running; `npx astro dev logs` shows the output of a background server.
 - Start one yourself (`npx astro dev --background`) only if none is running and you need it; stop it when done.
 - WordPress data loads only at startup: after changes in WordPress or in the loaders, ask for a restart.
 
 ## Documentation
 
-- docs/workflows.md: collaboration with the project owner, git workflow, verification, WordPress changes. Read before starting any task.
-- docs/conventions.md: coding conventions (tokens, styling, icons, focus, i18n, WordPress data, navigation, pages). Read before writing code.
-- docs/architecture.md: stack, environments, source map, data flow, routes, images, WordPress server.
-- docs/design-system.md: Figma file map (node IDs), foundations, working in Figma, current implementation of components and sections.
-- docs/content-model.md: what lives in WordPress vs Astro, GraphQL contract, ACF groups, menus.
+- docs/workflows.md: roles, getting started, tasks and acceptance criteria, common tasks (add a page, a component, copy, WordPress fields), git and pull requests, verification, keeping the docs in sync. Read before starting any task.
+- docs/tooling.md: tools, accesses and MCP servers needed to work on the project.
+- docs/conventions.md: coding conventions (styling, components, client scripts, pages and copy, SEO, images, accessibility, WordPress data, code style). Read before writing code.
+- docs/architecture.md: stack, environments, source map, data flow, env vars, build and deploy, Actions, SEO, routes, images.
+- docs/design-system.md: Figma file map (node IDs), Figma ↔ code components, tokens, foundations, working in Figma, current implementation.
+- docs/content-model.md: what lives in WordPress vs Astro, GraphQL contract, ACF groups, planned content, menus.
 - docs/gotchas.md: known problems and how to avoid them. Check it when something behaves unexpectedly.
 - docs/roadmap.md: project status and next steps.
 - docs/decisions/: decision records (why things are the way they are). Read the index before changing architecture.
