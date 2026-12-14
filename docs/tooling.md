@@ -57,6 +57,25 @@ connection error).
 
 After adding or approving a server, start a new agent session so it loads.
 
+### Smoke test
+
+Before your first task, check that your agent can reach every tool. Start `npm run dev`, open a new agent
+session in the project, and ask it to run these four checks (read-only: nothing is written to Figma or GitHub):
+
+| # | Check | Ask the agent to… | Passes when |
+|---|---|---|---|
+| 1 | Figma | Take a screenshot of the Button component (node `2124:27`) in file `lGA43mUhbfRsDzOPQpNZfS` | It shows the Button variants |
+| 2 | Astro Docs | Search the Astro docs MCP for "content loaders" and summarize the answer | It cites docs.astro.build pages (not its memory) |
+| 3 | Playwright | Open `http://localhost:4321/` at 375px wide and take a screenshot | The home page renders; the file is in `.playwright-mcp/` |
+| 4 | GitHub | Run `gh auth status` and `gh pr list --repo acalvet97/vilax-astro` | It shows your logged-in account and the PR list (empty is fine) |
+
+Prompt you can paste: "Run the smoke test in docs/tooling.md and report pass or fail for each check."
+
+If a check fails: Figma → log in to the connector with an account that can open the file; Astro Docs or
+Playwright → the server isn't loaded (see the table above, then start a new session); Playwright can't connect
+→ the dev server isn't running or uses another port (`npx astro dev status`); GitHub → `gh auth login` and ask
+the tech lead for collaborator access. Ask the tech lead if it still fails.
+
 ### Claude Code skills
 
 Figma work in Claude Code uses the Figma plugin skills (`figma-use` before editing Figma, `figma-design-to-code`
