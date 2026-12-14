@@ -11,8 +11,8 @@ Non-obvious problems already hit in this project, and how to avoid them.
 
 ## WordPress and GraphQL
 
-- Adding a field to a GraphQL query before it exists in WordPress breaks `npm run dev` with real data: ask the
-  owner to create/import the ACF group first, then verify on staging.
+- Adding a field to a GraphQL query before it exists in WordPress breaks `npm run dev` with real data for
+  everyone: ask the tech lead to create/import the ACF group first, then verify on staging.
 - Public GraphQL introspection is disabled on staging: discover field names by querying a guess and reading
   the "Did you mean …?" suggestion in the error.
 - Images uploaded from an ACF field on a menu item are attached to the menu item, and WPGraphQL hides them
@@ -23,10 +23,10 @@ Non-obvious problems already hit in this project, and how to avoid them.
 
 ## Astro, build and preview
 
-- Astro allows only one dev server per project; the owner's `npm run dev` is the one (see AGENTS.md).
+- Astro allows only one dev server per project; the developer's own `npm run dev` is the one (see AGENTS.md).
 - The Vercel adapter doesn't support `astro preview` (it exits with "does not support the preview command",
   checked 2026-12-14). For HTML checks, read the built pages in `.vercel/output/static/` (e.g.
-  `insights/index.html`) or use the owner's dev server.
+  `insights/index.html`) or use the developer's dev server.
 - Astro registers Actions only if `src/actions/` exists when the dev server starts: restart it after creating
   that folder (otherwise `/_actions/*` returns 404).
 - To test the built Action function, import
@@ -34,5 +34,6 @@ Non-obvious problems already hit in this project, and how to avoid them.
 
 ## Environment
 
-- Brave/Chrome headless screenshots fail in this environment (no display): ask the owner to check visuals.
-- PHP isn't installed locally: the mu-plugin can't be run here; the owner uploads it to staging.
+- Brave/Chrome headless screenshots failed on the tech lead's Windows machine (no display): ask the developer
+  to check visuals until a browser MCP is set up (`docs/tooling.md`).
+- PHP isn't part of the local setup: the mu-plugin isn't run locally; the tech lead uploads it to staging.

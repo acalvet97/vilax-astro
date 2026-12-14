@@ -18,12 +18,14 @@ AGENTS.md → Documentation). This file only adds what is specific to Claude Cod
 
 ## Tools
 
+MCP servers to install: `docs/tooling.md`.
+
 - **Figma MCP**: load the `figma-use` skill before `use_figma`, and `figma-design-to-code` before
   `get_design_context`. Node IDs are in `docs/design-system.md`.
 - **Astro Docs MCP**: check Astro 7 APIs there before using them.
 
 ## Memory
 
-Project knowledge (rules, decisions, status, Figma IDs) goes in the repo docs, where every agent can read it,
-not in Claude's memory. Use memory only for how Albert likes to work with Claude and for short-lived
-reminders between sessions.
+Project knowledge (rules, decisions, status, Figma IDs) goes in the repo docs, where every developer and agent
+can read it, not in Claude's memory (which is personal to each developer). Use memory only for how the
+current developer likes to work and for short-lived reminders between sessions.

@@ -7,7 +7,7 @@
 ## Context
 
 www.vilax.es runs on WordPress + Elementor Pro + WPML + ACF + Yoast. The site is to be rebuilt with the Figma
-2026 design system. The editorial team already knows WordPress, and the blog (78 ES posts + EN translations)
+Astro design system. The editorial team already knows WordPress, and the blog (78 ES posts + EN translations)
 lives there.
 
 ## Decision

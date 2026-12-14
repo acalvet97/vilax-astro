@@ -13,18 +13,21 @@ Done (merged into `main`):
 - `components/site/`: AiLinks (`getAiLinks(locale, prompt)` + `footerAiPrompt`), SocialLinks (Remix icons).
 - Figma component library steps 1–4 (Basics, Small parts, Combined parts, Sections), code aligned with them
   (PRs #6, #8).
-- Agent harness: AGENTS.md, `docs/` (PRs #9, #10, Step 1 in progress).
+- Agent harness: AGENTS.md, `docs/`, decision records, new Figma file "VILAX WEB ASTRO" (PRs #9–#11);
+  Step 2 (filling doc gaps) in progress, then MCP connections, skills and feedback loops.
 - Wrapper max width 1440px (PR #10).
 
 In progress:
 
 - Logo 136px on desktop (Figma "Logo"): uncommitted change in `Logo.astro`, to go in the next feature branch.
 
-Pending in WordPress (owner): real categories on the test posts, TL;DR/FAQs/author on the EN test post,
+Pending in WordPress (tech lead): real categories on the test posts, TL;DR/FAQs/author on the EN test post,
 Yoast title separator `|`, fill CTA fields.
 
 ## Next steps
 
+0. Align the header (desktop, mega menu, dropdown, mobile drawer) with the Figma Header set `1268:15100`
+   (decision 0010).
 1. Blog: author pages (wait for Figma) or temporary redirects of `/author/…`; RSS feed (`/feed/`,
    `/en/feed/`); full build against WordPress; visual review (mobile is not designed).
 2. Astro-owned pages: Home, services (6 categories + sub-services), about, contact, legal.
