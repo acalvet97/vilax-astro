@@ -5,7 +5,7 @@
  *   - WPGraphQL                    → base schema
  *   - WPML (GraphQL enabled)       → where: { language }, translations
  *   - WPGraphQL Yoast SEO          → seo { … } (its canonical is not fetched: it points at the WP host)
- *   - WPGraphQL for ACF            → authorProfile, postFields, cta, megaMenu (see docs/wordpress-acf.md)
+ *   - WPGraphQL for ACF            → authorProfile, postFields, cta, megaMenu (see docs/wordpress/acf.md)
  */
 
 const SEO_FIELDS = /* GraphQL */ `

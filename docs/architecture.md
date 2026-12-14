@@ -1,0 +1,112 @@
+# Architecture
+
+Rebuild of **www.vilax.es** (today: WordPress + Elementor Pro + WPML + ACF + Yoast) as a **static Astro 7
+site** with a **headless WordPress**. The goal is the same website as production, built with the Figma 2026
+design system.
+
+## Stack
+
+- **Astro 7**, static output. The only on-demand code is the `contact` Astro Action (`src/actions/`), served
+  by the `@astrojs/vercel` adapter for now (hosting not decided; Cloudflare = swap the adapter).
+- **Tailwind CSS 4** with its defaults reset to the Figma tokens (see `docs/design-system.md`).
+- **astro-icon** + Remix Icon (`@iconify-json/ri`), **@astrojs/sitemap**.
+- **Headless WordPress**: WPML (+ String Translation), ACF Pro, WPGraphQL, WPGraphQL for ACF, Yoast +
+  WPGraphQL Yoast SEO. Permalinks "Post name".
+
+## Environments
+
+| What | Where |
+|---|---|
+| Production (reference) | https://www.vilax.es |
+| Headless WordPress (staging) | https://vilaxheadless.staging.vilax.es (GraphQL: `/graphql`) |
+| Repo | github.com/acalvet97/vilax-astro (private), default branch `main` |
+| Production header code | `wordpress/reference/production-header/` (reference only) |
+
+## Source map
+
+```
+src/
+  pages/            index.astro, ca/index.astro, en/index.astro (Home placeholder)
+                    contacto.astro, ca/contacte.astro, en/contact.astro
+                    [...path].astro → every WordPress-driven blog URL (see lib/blog.ts)
+  templates/        HomePage (placeholder), ContactPage, BlogArchive, BlogPost
+  actions/          index.ts → Astro Actions (`contact`; the only on-demand code)
+  content/          Astro-owned copy: contact.ts (Contact page per locale), clients.ts (client logos)
+  layouts/          BaseLayout (fonts, <Seo>, Header, <main>, Footer; head slot; headerSurface prop)
+  components/
+    layout/         Header, MegaMenu, MobileDrawer, LanguageSwitcher, Logo, Footer, header-theme.ts
+    blog/           PostCard, AuthorByline, TableOfContents, Faqs, TagList, Pagination
+    content/        Prose (WordPress HTML, scoped :global styles)
+    sections/       CtaBanner (dark band with dotted map; reusable), ClientLogos (rotating), FaqSection
+    contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
+    ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
+                    light/dark; used by the header Contact (medium), CtaBanner and forms),
+                    FaqAccordion (shared by blog Faqs and FaqSection),
+                    IconTile (40px icon link, `tone` accent/inverse; used by SocialLinks and AiLinks)
+    site/           AiLinks ("Ask AI" tiles, takes a prompt), SocialLinks
+    navigation/     MenuLink (one WP menu item → link)
+    seo/            Seo (title, canonical, hreflang, OG, JSON-LD)
+  lib/
+    wp/             client.ts (GraphQL), queries.ts, normalize.ts, loaders.ts, source.ts, mocks/
+    blog.ts         blog queries + getBlogPaths()
+    navigation.ts   getMenu(), isMegaItem(), getServiceGroups()
+    faq.ts          FaqItem + buildFaqJsonLd() (FAQPage JSON-LD)
+    contact/        notify.ts (notification email; provider pending)
+  i18n/             config.ts (locales, WPML codes), routes.ts (route map), ui.ts (UI strings, default copy)
+  config/site.ts    address, email, phone, social links, "Ask AI" prompt + getAiLinks()
+  scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts
+  styles/           tokens.css (Figma variables), global.css (wrapper, --gutter, --header-height)
+  integrations/     link-check.ts (broken internal links after build; warn-only for now)
+  assets/           brand/ (production logo PNGs), clients/ (production client logos), decor/map-dots.svg
+wordpress/
+  mu-plugins/vilax-headless.php   installed on the WP server (wp-content/mu-plugins/)
+  acf-json/                       exports of the ACF groups Astro depends on (import in ACF → Tools)
+  reference/                      production code kept as reference (never installed)
+docs/               project documentation (see AGENTS.md → Documentation)
+```
+
+## Data flow (WordPress → Astro)
+
+- **Source** (`src/lib/wp/source.ts`): `WP_USE_MOCKS=true` → mocks; `WP_GRAPHQL_URL` set → WordPress;
+  `astro dev` without it → mocks; `astro build`/`astro check` without it → error. `.env` (git-ignored) has
+  `WP_GRAPHQL_URL=https://vilaxheadless.staging.vilax.es/graphql`.
+- **Mocks** (`src/lib/wp/mocks/`) use the raw WPGraphQL shapes, so they go through the same normalization.
+  Menu mocks mirror production menus (incl. the 5 mega-menu images); post mocks are 3 ES + 1 EN sample posts.
+- **Collections** (`src/content.config.ts`): `posts`, `authors`, `categories` (ids `<locale>/<slug>`) and
+  `menus` (ids `<location>/<locale>`). Posts are fetched once per locale and shared by the posts and authors
+  loaders; an author exists in a locale only if they have posts there.
+- **Normalization** (`normalize.ts`): WP links → site-relative paths (media `/wp-content/` stays on the WP
+  host); Yoast canonical ignored (canonical comes from the Astro URL); Yoast JSON-LD URLs rewritten;
+  `<h2>` get ids + TOC list; reading time (~200 wpm); entities decoded; menu URLs normalized (internal hosts →
+  relative path with trailing slash; a host without a dot, e.g. `http://ca/…`, fails the build).
+- **Failure policy**: GraphQL errors or an empty menu location in any locale fail `astro build` and
+  `astro dev` (no per-menu mock fallback; mocks are only used when the whole source is `mock`).
+- **WPML**: language codes `es`, `ca`, **`en-us`** (English URL dir is still `/en/`); mapping in
+  `src/i18n/config.ts` (`wpmlCodes`, `localeFromWpml`). Queries filter with `where: { language }`.
+- The GraphQL fields Astro depends on are listed in `docs/content-model.md`.
+
+## Routes
+
+- Route map with translated slugs: `src/i18n/routes.ts` (`home`, `about` sobre-nosotros/sobre-nosaltres/
+  about-us, `contact` contacto/contacte/contact, `blog` insights, `category`, `author`, `cases` casos/casos/cases).
+  Trailing slashes always (`trailingSlash: 'always'`), ES at the root.
+- Blog URLs (`getBlogPaths()` in `src/lib/blog.ts`, rendered by `src/pages/[...path].astro`):
+  `/insights/`, `/insights/page/N/` (8 per page), `/category/<slug>/` (+ pages), `/<post-slug>/`, with
+  `/ca/` `/en/` prefixes. A locale gets a blog only if it has posts (production has **no Catalan blog**).
+  Post slugs colliding with fixed routes fail the build. hreflang alternates only point to generated pages.
+  WP default categories ("Sin categoría"/"Uncategorized") are hidden.
+- Astro-owned pages: thin route file per locale → template.
+
+## Images
+
+WP media is optimized at build (`image.domains`: staging host + `www.vilax.es`); Gravatar via
+`remotePatterns`. Logos are production PNGs (TODO: SVG). `map-dots.svg` is the Figma dots layer only.
+
+## WordPress server
+
+- **mu-plugin `wordpress/mu-plugins/vilax-headless.php` (v0.4.0)**, installed in `wp-content/mu-plugins/`:
+  registers menu locations `primary` / `footer` / `legal`; ACF Local JSON in `wp-content/acf-json/`; makes
+  images attached to menu items public in GraphQL; debounced rebuild webhook (`VILAX_DEPLOY_HOOK_URL`, not
+  set yet); optional frontend redirect (`VILAX_FRONTEND_URL`, not set).
+- Public GraphQL **introspection is disabled** on staging: discover field names by querying a guess and
+  reading the "Did you mean …?" suggestion in the error.

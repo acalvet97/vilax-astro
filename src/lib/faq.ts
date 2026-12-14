@@ -1,5 +1,5 @@
 /**
- * FAQs: shared by blog articles (ACF repeater, see docs/wordpress-acf.md) and
+ * FAQs: shared by blog articles (ACF repeater, see docs/wordpress/acf.md) and
  * Astro-owned pages (copy in src/content/). `answer` is HTML.
  */
 import { stripHtml } from './wp/normalize';

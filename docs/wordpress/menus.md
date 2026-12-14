@@ -39,7 +39,7 @@ Hay **3 menús**, cada uno en **3 idiomas** (9 menús en total):
 
 Cada categoría de «Servicios» (Estrategia & Growth, Performance Marketing…) lleva una imagen en el mega
 menú. Se pone en *Apariencia → Menús*, desplegando el elemento de la categoría: campos **Imagen** y
-**Encuadre** (grupo ACF «Menú: imagen de categoría», ver `docs/wordpress-acf.md`). Hay que ponerla en el
+**Encuadre** (grupo ACF «Menú: imagen de categoría», ver `docs/wordpress/acf.md`). Hay que ponerla en el
 menú de cada idioma. Imágenes y encuadres actuales de producción:
 
 | Categoría | Imagen (biblioteca de producción) | Encuadre |
