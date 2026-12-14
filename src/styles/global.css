@@ -18,13 +18,13 @@
 }
 
 /*
- * Page wrapper: content is at most 1600px wide and centered, with side
- * padding (gutter) of 1rem on mobile, 2rem on tablet and 4rem on desktop
- * (same as the production site). Full-bleed backgrounds go on an outer
- * element; the content goes inside a `wrapper`.
+ * Page wrapper: content is at most 1440px wide (Figma) and centered, with side
+ * padding (gutter) of 1rem on mobile, 2rem on tablet and 4rem on desktop.
+ * Full-bleed backgrounds go on an outer element; the content goes inside a
+ * `wrapper`.
  */
 :root {
-  --wrapper-max: 100rem; /* 1600px of content */
+  --wrapper-max: 90rem; /* 1440px of content */
   --gutter: var(--spacing-sm); /* 1rem */
   /* Height of the sticky header bar (Figma Header: 80px at every width): used by
      the header itself, sticky elements below it and anchor scroll offsets. */

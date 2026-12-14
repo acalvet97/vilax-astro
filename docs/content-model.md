@@ -10,7 +10,7 @@ ACF Pro UI.
 
 ## Where content lives
 
-- **WordPress** manages only: blog posts, authors, categories, case studies (future), navigation menus and
+- **WordPress** manages only: blog posts, authors, categories, case studies (planned), navigation menus and
   the ACF fields listed below.
 - **Astro** owns everything else: Home, services, about, contact, legal pages and landings (copy in Astro,
   3 languages):

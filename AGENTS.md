@@ -1,7 +1,7 @@
 # VILAX website — Astro frontend + headless WordPress
 
 Static Astro site for www.vilax.es. WordPress (WPML + ACF + Yoast + WPGraphQL) is used only for
-blog posts, authors, case studies and navigation menus. All other pages live in Astro. Figma is the source of truth for all visual design decisions.
+blog posts, authors, categories, case studies (planned) and navigation menus. All other pages live in Astro. Figma is the source of truth for all visual design decisions.
 Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`), with translated slugs.
 
 ## Sources of truth
@@ -22,7 +22,8 @@ Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`), with translated slugs.
 
 - Reuse existing components before creating new ones.
 - Design tokens and Figma text styles (`t-*`) only. Tailwind's default palette, spacing and type scale are
-  reset, so default utilities and arbitrary values are not allowed.
+  reset. Colors, spacing and typography always come from tokens; arbitrary values (`w-[…]`) only for Figma
+  dimensions that have no token (widths, grid templates, aspect ratios) and for `calc()` with token variables.
 - Icons: Remix Icon only, through `astro-icon`. No custom SVG icon files.
 - Never hard-code localized URLs: use `src/i18n/routes.ts`.
 - Astro components only: no UI framework (React, Vue, Svelte…) is installed. Only introduce client-side
@@ -64,12 +65,5 @@ npx astro build                      # build against WordPress (WP_GRAPHQL_URL i
 - docs/wordpress/: WordPress setup specs, in Spanish, for whoever edits WordPress (`acf.md`: ACF field groups; `menus.md`: menus).
 - docs/decisions/: architectural decision records.
 
-Full Astro documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+Astro: this project uses Astro 7. Before using an Astro API, check it in the Astro Docs MCP server (or
+https://docs.astro.build if it isn't available) instead of relying on memory.
