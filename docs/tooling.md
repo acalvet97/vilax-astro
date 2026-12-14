@@ -82,7 +82,21 @@ Playwright → the server isn't loaded (see the table above, then start a new se
 → the dev server isn't running or uses another port (`npx astro dev status`); GitHub → `gh auth login` and ask
 the tech lead for collaborator access. Ask the tech lead if it still fails.
 
-### Claude Code skills
+### Project skills
 
-Figma work in Claude Code uses the Figma plugin skills (`figma-use` before editing Figma, `figma-design-to-code`
-before reading a design for implementation). Project skills will be listed here once they exist.
+Procedures for the most common tasks, in `.claude/skills/<name>/SKILL.md`. Claude Code and Cursor both load
+skills from that folder: the agent picks one when the request matches, or you call it by name (`/vilax-…` in
+Claude Code, `/` menu or by name in Cursor). Skills follow the docs; they don't replace them (decision 0011).
+
+| Skill | Use it to |
+|---|---|
+| `vilax-visual-review` | Compare a page or component with its Figma frame and get findings by severity, with evidence and fixes |
+| `vilax-implement-figma` | Build an approved Figma frame, section or component with the design system, then validate and fix deviations (up to 3 review cycles) |
+| `vilax-create-page` | Create an Astro-owned page in es/ca/en: slugs, copy, template, route files, SEO and hreflang, validated as a whole |
+| `vilax-review-pr` | Review a PR or branch against the decision records, conventions and acceptance criteria, on the PR's own revision |
+
+Test cases for the skills (trigger, gate and functional checks): `.claude/skills/EVALS.md`. Skills for
+components and WordPress fields are deferred: the workflows in `docs/workflows.md` cover them for now.
+
+Figma work in Claude Code also uses the Figma plugin skills (`figma-use` before editing Figma,
+`figma-design-to-code` before reading a design for implementation).

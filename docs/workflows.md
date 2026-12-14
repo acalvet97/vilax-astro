@@ -38,6 +38,8 @@ Anyone can propose a change to the architecture, the content model or these rule
 
 ### Add an Astro page (e.g. "Sobre nosotros")
 
+Agents: skill `vilax-create-page` runs these steps.
+
 1. Approved Figma frame for the page (desktop and mobile, or agreed responsive behavior).
 2. Route: add the slug per locale to `src/i18n/routes.ts` (production slugs when the page already exists on
    www.vilax.es, to keep SEO).
@@ -53,7 +55,7 @@ Anyone can propose a change to the architecture, the content model or these rule
 
 ### Add or change a component
 
-Check the Figma component first. Reuse or extend an existing component (variants as props) before creating
+Check the Figma component first (agents implementing from Figma: skill `vilax-implement-figma`). Reuse or extend an existing component (variants as props) before creating
 one; place it as `docs/conventions.md` says and update the Figma ↔ code table. A visual change that Figma
 doesn't have goes to the designers first.
 
@@ -76,7 +78,8 @@ Then the field is created in WordPress first, and only after that added to the G
 - Before opening a PR, update your branch with `main` and resolve conflicts.
 - Agents commit and push only when the developer asks; then they open a pull request into `main` with
   `gh pr create`. Agents never merge.
-- **Review**: the tech lead reviews and merges every PR on GitHub (or a reviewer the tech lead names).
+- **Review**: the tech lead reviews and merges every PR on GitHub (or a reviewer the tech lead names). Agents can
+  pre-review a PR or branch with skill `vilax-review-pr` (it reviews the PR's own revision and never merges).
   Address review comments with new commits on the same branch.
 - Commit messages: imperative summary line in English (e.g. "Align code with the Figma component library"),
   then a blank line and a short list of what changed and why when it isn't obvious.
@@ -100,9 +103,55 @@ Then the field is created in WordPress first, and only after that added to the G
 - Run the validation commands in AGENTS.md before saying a task is done, and report their real output.
 - Verify against the real staging (GraphQL) when the task touches WordPress data, and report concrete results.
 - If you patch code temporarily to test something, back it up, restore it, and say so.
-- Visual checks: compare with the Figma frame at mobile (375px) and desktop (1440px). Agents with the Playwright
-  MCP (`docs/tooling.md`) take screenshots of the developer's dev server and of the Figma frame (Figma MCP) and
-  compare them; without it, they ask the developer to check. The developer still has the final say on visuals.
+- Visual checks: compare with the Figma frame at the viewports in "Findings and visual review" below. Agents
+  with the Playwright MCP (`docs/tooling.md`) take screenshots of the developer's dev server and of the Figma
+  frame (Figma MCP) and compare them (skill `vilax-visual-review`); without it, they ask the developer to check.
+  The developer still has the final say on visuals.
+
+## Findings and visual review
+
+Shared by visual reviews and code reviews, by people and agents (skills `vilax-visual-review` and
+`vilax-review-pr`).
+
+### Severity
+
+| Severity | Meaning | Action |
+|---|---|---|
+| **blocking** | Breaks the acceptance criteria, a decision record, the build, accessibility, SEO or i18n, or the layout is visibly wrong | Fix before merging (or before reporting a task as done) |
+| **major** | A deviation from the conventions or from Figma that a user or reviewer would notice | Fix in the same task |
+| **minor** | Polish with no user impact | Report; fixing it is optional |
+
+A **Figma gap** is not a severity: it means the design doesn't specify enough to judge what is correct (a
+missing state, breakpoint or value), or a design frame contradicts the component library or an agreed decision
+in `docs/design-system.md` → Foundations (the code follows the library; the frame needs updating). Figma gaps are
+listed apart, for the designers, and marked "blocks" when the work can't go on without an answer.
+
+### Evidence
+
+Each visual finding says how it was established:
+
+- **Measured**: a numeric or structural comparison (computed style, box size, DOM structure vs the Figma value).
+- **Visual**: a screenshot comparison interpreted by the reviewer; lower confidence, say so.
+- **Figma gap**: see above.
+
+Token compliance needs both the **source** and the **computed result**: the source shows which token or `t-*`
+style is used (two tokens can resolve to the same value), the computed style shows that it applies. The right
+value through the wrong token is a finding (major).
+
+### Tolerances (not findings)
+
+- Sizes and spacing within ±1px of Figma (subpixel rounding), when the source uses the right token.
+- Font rendering and antialiasing.
+- Line-break positions in running text, unless they change the layout (e.g. a button label wraps).
+- Real content vs Figma placeholder content (text length, images), as long as overflow behaves.
+
+### Viewports
+
+- Always 375px (mobile) and 1440px (desktop).
+- Also the width of each approved Figma frame when it differs: compare a 1920px frame at 1920px, not against a
+  1440px screenshot.
+- 1024px and 1025px (both sides of the `lg` breakpoint) when the header, the navigation or any `lg:` change is
+  affected; 768px when an `md:` change is affected.
 
 ## Keeping the docs in sync
 
@@ -110,6 +159,9 @@ Then the field is created in WordPress first, and only after that added to the G
   the doc in the same branch.
 - New decisions get a record in `docs/decisions/` (approved by the tech lead in the PR).
 - Whoever finishes a roadmap step updates `docs/roadmap.md` in the same PR.
+- Project skills (`.claude/skills/`) hold procedures and link to these docs for the rules; they don't copy
+  rules (decision 0011). When a procedure changes, update the skill in the same branch; when a rule changes,
+  update the doc only. After changing a skill, rerun its cases in `.claude/skills/EVALS.md`.
 
 ## WordPress changes
 
