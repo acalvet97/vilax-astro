@@ -23,11 +23,13 @@ AGENTS.md → Documentation). This file adds a quick reference, gotchas and the 
 - WP turns a relative custom link typed without the leading slash into `http://ca/…`.
 - Adding a field to a GraphQL query before it exists in WP breaks `npm run dev` with real data: ask Albert to
   create/import the ACF group first, then verify on staging.
-- Brave/Chrome headless screenshots fail here (no display); `astro preview` works for HTML checks.
+- Brave/Chrome headless screenshots fail here (no display).
+- The Vercel adapter doesn't support `astro preview` (it exits with "does not support the preview command",
+  checked 2026-12-14). For HTML checks, read the built pages in `.vercel/output/static/` (e.g.
+  `insights/index.html`) or use the owner's dev server.
 - Astro registers Actions only if `src/actions/` exists when the dev server starts: restart it after
-  creating that folder (otherwise `/_actions/*` returns 404). The Vercel adapter doesn't support `astro preview`;
-  test the built function by importing `.vercel/output/functions/_render.func/.vercel/output/server/entry.mjs`
-  and calling its `fetch(request)`.
+  creating that folder (otherwise `/_actions/*` returns 404). To test the built Action function, import
+  `.vercel/output/functions/_render.func/.vercel/output/server/entry.mjs` and call its `fetch(request)`.
 
 ## Status (2026-11-09)
 

@@ -1,7 +1,7 @@
 # VILAX website
 
 Static [Astro](https://astro.build) site for [www.vilax.es](https://www.vilax.es) with a headless
-WordPress (WPML + ACF + Yoast + WPGraphQL) for blog posts, authors, categories, case studies and menus.
+WordPress (WPML + ACF + Yoast + WPGraphQL) for blog posts, authors, categories, case studies (planned) and menus.
 Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`).
 
 ## Setup
@@ -23,7 +23,8 @@ npm run dev
 
 ## Documentation
 
-- [AGENTS.md](AGENTS.md): conventions (design tokens, styling, i18n, WordPress data, navigation, pages).
-- [CLAUDE.md](CLAUDE.md): architecture map, decisions, gotchas and status.
-- [docs/](docs/): WordPress menus and ACF field groups.
+- [AGENTS.md](AGENTS.md): rules for AI coding agents and the index of the project documentation.
+- [CLAUDE.md](CLAUDE.md): Claude Code extras (quick reference, gotchas, status).
+- [docs/](docs/): architecture, conventions, design system, content model, workflows, decisions, and the
+  WordPress setup specs ([docs/wordpress/](docs/wordpress/)).
 - [wordpress/](wordpress/): mu-plugin and ACF JSON exports for the headless WordPress.

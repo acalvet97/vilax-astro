@@ -6,6 +6,10 @@ Coding conventions for the VILAX Astro frontend. Read this before writing or cha
   (file `g5P0oB7Hi3HO2zHTx7bV11`). Tailwind's default palette/spacing/type scale is reset:
   use only tokens (`text-text-muted`, `bg-bg-inverse`, `p-xl`, `gap-sm`…) and the Figma text
   styles as utilities (`t-display-xl`, `t-heading-lg`, `t-body-md`, `t-label`, `t-caption`…).
+  **Arbitrary values**: never for colors, spacing or typography. Allowed only for Figma dimensions that have
+  no token (e.g. `w-[49.375rem]`, `h-[2px]`, `grid-cols-[minmax(0,925fr)_minmax(0,520fr)]`, `aspect-[4/5]`),
+  for `calc()` built from token variables (`top-[calc(var(--header-height)+var(--spacing-xl))]`) and for
+  attribute variants (`aria-[current=page]:`).
   Page content goes in a `wrapper` (max 1440px of content, centered; gutter 1rem mobile / 2rem tablet ≥768px /
   4rem desktop ≥1025px). Full-bleed backgrounds on an outer element. `lg` = 1025px (desktop, as production).
 - **Styling**: Tailwind classes in components. Scoped `<style>` only where markup can't take classes
