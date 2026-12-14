@@ -65,11 +65,17 @@ session in the project, and ask it to run these four checks (read-only: nothing 
 | # | Check | Ask the agent to… | Passes when |
 |---|---|---|---|
 | 1 | Figma | Take a screenshot of the Button component (node `2124:27`) in file `lGA43mUhbfRsDzOPQpNZfS` | It shows the Button variants |
-| 2 | Astro Docs | Search the Astro docs MCP for "content loaders" and summarize the answer | It cites docs.astro.build pages (not its memory) |
+| 2 | Astro Docs | Search the Astro docs MCP for "content loaders" and summarize the answer | The Astro Docs MCP returns a successful search result, and the agent summarizes it with at least one source URL returned by the tool. |
 | 3 | Playwright | Open `http://localhost:4321/` at 375px wide and take a screenshot | The home page renders; the file is in `.playwright-mcp/` |
 | 4 | GitHub | Run `gh auth status` and `gh pr list --repo acalvet97/vilax-astro` | It shows your logged-in account and the PR list (empty is fine) |
 
-Prompt you can paste: "Run the smoke test in docs/tooling.md and report pass or fail for each check."
+Prompt you can paste: 
+"Run the smoke test in docs/tooling.md. For each check, report:
+- PASS or FAIL.
+- Tool used.
+- Evidence of successful execution.
+- Recommended resolution if it fails.
+Do not mark a check as passed based on existing knowledge. Execute the actual tool. Do not modify project code, Figma or GitHub."
 
 If a check fails: Figma → log in to the connector with an account that can open the file; Astro Docs or
 Playwright → the server isn't loaded (see the table above, then start a new session); Playwright can't connect
