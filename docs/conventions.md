@@ -3,7 +3,7 @@
 Coding conventions for the VILAX Astro frontend. Read this before writing or changing code.
 
 - **Design tokens**: `src/styles/tokens.css` mirrors the Figma variables collection
-  (file `g5P0oB7Hi3HO2zHTx7bV11`). Tailwind's default palette/spacing/type scale is reset:
+  (file `lGA43mUhbfRsDzOPQpNZfS`, "VILAX WEB ASTRO"). Tailwind's default palette/spacing/type scale is reset:
   use only tokens (`text-text-muted`, `bg-bg-inverse`, `p-xl`, `gap-sm`…) and the Figma text
   styles as utilities (`t-display-xl`, `t-heading-lg`, `t-body-md`, `t-label`, `t-caption`…).
   **Arbitrary values**: never for colors, spacing or typography. Allowed only for Figma dimensions that have

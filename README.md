@@ -24,7 +24,7 @@ npm run dev
 ## Documentation
 
 - [AGENTS.md](AGENTS.md): rules for AI coding agents and the index of the project documentation.
-- [CLAUDE.md](CLAUDE.md): Claude Code extras (quick reference, gotchas, status).
-- [docs/](docs/): architecture, conventions, design system, content model, workflows, decisions, and the
-  WordPress setup specs ([docs/wordpress/](docs/wordpress/)).
+- [CLAUDE.md](CLAUDE.md): Claude Code extras (imports AGENTS.md).
+- [docs/](docs/): architecture, conventions, design system, content model, workflows, gotchas, roadmap,
+  decisions, and the WordPress setup specs ([docs/wordpress/](docs/wordpress/)).
 - [wordpress/](wordpress/): mu-plugin and ACF JSON exports for the headless WordPress.
