@@ -25,10 +25,13 @@ Assume standalone unless the calling workflow says delegated.
 
 - The node must be in file `lGA43mUhbfRsDzOPQpNZfS`, in page "Dissenys per maquetar · Sistema" `2034:684` or the
   component library. "Dissenys en procés" `0:1` or the old file → stop and ask for an approved frame.
-- Restate the acceptance criteria in 2–4 lines (what, where in the site, breakpoints and states covered, which
-  locales get copy) and proceed. Stop and ask only when: the criteria are ambiguous, there is no mobile design
-  and no agreed responsive behavior, a Figma gap blocks the work, or the task needs a new route, a new
-  dependency or an architectural change.
+- Restate the acceptance criteria in 2–4 lines, in your message and **before editing any file**: what, where in
+  the site, breakpoints and states covered, which locales get copy, and **the shared components you will change
+  with every page that uses them** (search the imports). Required even when the task looks small: it is how
+  the developer learns what else changes before it changes. Then proceed without waiting for an answer.
+- Stop and ask only when: the criteria are ambiguous, there is no mobile design and no agreed responsive
+  behavior, a Figma gap blocks the work, or the task needs a new route, a new dependency or an architectural
+  change.
 - Check `docs/roadmap.md` and open PRs (`gh pr list`) for overlapping work.
 
 ## 2. Read the design
@@ -53,7 +56,8 @@ Write a mapping table and include it in your report:
 - Code components come from the Figma ↔ code table in `docs/design-system.md`; read the component's props
   before using it. Reuse or extend with a variant prop before creating a new component.
 - Every color, spacing and type value maps to a token or `t-*` style. A value with no token is either an
-  allowed arbitrary value (`docs/conventions.md` → Styling) or a **Figma gap**: flag it, don't invent it.
+  allowed arbitrary value (`docs/conventions.md` → Styling) or a **Figma gap**: flag it, don't invent it, and
+  don't swap it for the nearest token without saying so (e.g. a raw `#181818` is not `bg-inverse`).
 - A layer that is not a library component and appears on more than one page should probably be a component in
   Figma first: flag it.
 
@@ -80,7 +84,8 @@ cycle = 1
 loop:
   WP_USE_MOCKS=true npx astro check   → fix errors
   WP_USE_MOCKS=true npx astro build   → fix errors, read link-checker output for new links
-  vilax-visual-review on the implemented node(s)
+  vilax-visual-review on the implemented node(s), on every page that shows them
+    (viewports: 375 and 1440 always, the frame width, 1024 + 1025 when `lg:` classes change)
   no blocking or major findings → exit loop
   cycle == 3 → exit loop with findings unresolved
   fix blocking and major findings; cycle += 1
@@ -93,6 +98,8 @@ loop:
   token, and report it with what you tried.
 
 ## 6. Report (standalone)
+
+Use this format as written: every line is required, including the criteria verdict and the review cycle count.
 
 ```md
 ## Implemented: <node name> (<node id>) → <files>

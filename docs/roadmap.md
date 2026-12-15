@@ -2,7 +2,7 @@
 
 Project status and next steps. Update it when a step is done or plans change.
 
-## Status (2026-12-14)
+## Status (2026-12-15)
 
 Done (merged into `main`):
 
@@ -14,12 +14,9 @@ Done (merged into `main`):
 - Figma component library steps 1–4 (Basics, Small parts, Combined parts, Sections), code aligned with them
   (PRs #6, #8).
 - Agent harness: AGENTS.md, `docs/`, decision records, new Figma file "VILAX WEB ASTRO" (PRs #9–#11);
-  doc gaps, tooling and shared MCP configs (PRs #12–#15); project skills (decision 0011). Next: feedback loops.
-- Wrapper max width 1440px (PR #10).
-
-In progress:
-
-- Logo 136px on desktop (Figma "Logo"): uncommitted change in `Logo.astro`, to go in the next feature branch.
+  doc gaps, tooling and shared MCP configs (PRs #12–#15); project skills (decision 0011, PR #16), tested at
+  levels 1–3 (`.claude/skills/EVALS.md`). Next: level 4 (with vs without skills), then feedback loops.
+- Wrapper max width 1440px (PR #10). Logo 136px on desktop (PR #17). Windows-safe lockfile (PR #18).
 
 Pending in WordPress (tech lead): real categories on the test posts, TL;DR/FAQs/author on the EN test post,
 Yoast title separator `|`, fill CTA fields.
@@ -27,7 +24,8 @@ Yoast title separator `|`, fill CTA fields.
 ## Next steps
 
 0. Align the header (desktop, mega menu, dropdown, mobile drawer) with the Figma Header set `1268:15100`
-   (decision 0010).
+   (decision 0010). Waiting for the header redesign in Figma. Known bug: at 1025px the Contact button and
+   the language switcher overflow by ~40px (the page scrolls sideways).
 1. Blog: author pages (wait for Figma) or temporary redirects of `/author/…`; RSS feed (`/feed/`,
    `/en/feed/`); full build against WordPress; visual review (mobile is not designed).
 2. Astro-owned pages: Home, services (6 categories + sub-services), about, contact, legal.
@@ -44,3 +42,8 @@ Yoast title separator `|`, fill CTA fields.
 ## Open minor issues
 
 - `/en/web-developement/` typo kept from production URLs.
+- Large buttons are 51.2px tall vs 53px in Figma: Figma counts the 1px border in the size, `Button.astro` draws
+  it as an inset ring. Affects every button: decide which one is right.
+- `text-muted` (#414141 in Figma, #5a5a5a in code) and `t-heading-sm` line height (1.32 in Figma, 1.2 in code):
+  confirm the right values with design, then align the tokens or Figma.
+- Figma "Trabaja con nosotros" (2034:8489): the "Experiencia" field shows "Teléfono de contacto" as placeholder.
