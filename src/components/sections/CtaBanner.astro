@@ -1,7 +1,9 @@
 ---
 /**
- * CTA band (Figma VILAX_2026_ArtículoBlog_dk_v3.3 → Insight_CTA, 2034:922): dark band
- * with a dotted world map. Reused across the site; only eyebrow, title and text change:
+ * CTA band (Figma component "CtaBanner" on "Components · Sections", 2151:211): dark band
+ * with a dotted world map. Figma has desktop only; the mobile layout (stacked, py-4xl,
+ * t-heading-lg title) is the agreed behavior, kept from production.
+ * Reused across the site; only eyebrow, title and text change:
  *   - blog articles (and cases later): ACF group "CTA" (`cta { eyebrow title text }`)
  *   - Astro-owned pages (services, landings): copy from each page's own content
  * Any empty field falls back to the default copy in src/i18n/ui.ts (cta.*).
