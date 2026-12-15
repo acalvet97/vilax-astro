@@ -1,8 +1,8 @@
 ---
 /**
  * VILAX wordmark (production logo files, tightly cropped, ratio ≈ 4.1:1).
- * Same size everywhere (header, mobile menu, footer), as in production:
- * 108px mobile → 124px tablet → 135px desktop.
+ * Same size everywhere (header, mobile menu, footer):
+ * 108px mobile → 124px tablet → 136px desktop (Figma "Logo").
  * TODO: replace with an SVG logo when available (sharper, lighter).
  */
 import { Image } from 'astro:assets';
@@ -23,9 +23,9 @@ const src = color === 'white' ? logoWhite : logoBlack;
 <Image
   src={src}
   alt="VILAX"
-  width={135}
+  width={136}
   densities={[1, 2]}
   loading={loading}
   fetchpriority={loading === 'eager' ? 'high' : undefined}
-  class:list={['block h-auto w-[108px] md:w-[124px] lg:w-[135px]', className]}
+  class:list={['block h-auto w-[108px] md:w-[124px] lg:w-[136px]', className]}
 />
