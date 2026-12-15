@@ -36,8 +36,8 @@ Non-obvious problems already hit in this project, and how to avoid them.
 
 - Brave/Chrome headless screenshots from the shell failed on the tech lead's Windows machine (no display): use
   the Playwright MCP for screenshots (`docs/tooling.md`), or ask the developer to check visuals.
-- On Windows, a clean install from `main`'s `package-lock.json` (rolldown 1.3.0) breaks every Astro command with
-  "Cannot find native binding" (rolldown falls back to `@rolldown/binding-wasm32-wasi`); `npm install` doesn't fix
-  it. A lockfile that pins rolldown 1.2.19 works (seen on 2026-12-14). Until the lockfile is fixed on `main`,
-  install a fresh checkout or worktree from a working lockfile, then restore the committed one.
+- On Windows, a clean install from a lockfile with rolldown 1.3.0 breaks every Astro command with "Cannot find
+  native binding" (rolldown falls back to `@rolldown/binding-wasm32-wasi`); `npm install` doesn't fix it. `main`'s
+  lockfile was fixed on 2026-12-15 (rolldown 1.4.0 and 1.2.19). A branch created before that still has the broken
+  lockfile: rebase it on `main`.
 - PHP isn't part of the local setup: the mu-plugin isn't run locally; the tech lead uploads it to staging.

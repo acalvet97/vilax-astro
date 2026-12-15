@@ -28,8 +28,8 @@ The review must evaluate the PR's head commit, not whatever is checked out local
      git worktree add --detach ../vilax-astro-pr-N <head SHA>
      cd ../vilax-astro-pr-N && cp .env.example .env && npm ci
      ```
-     If Astro commands then fail with "Cannot find native binding", follow `docs/gotchas.md` → Environment
-     (install from a working lockfile, then `git checkout package-lock.json` so the reviewed tree stays as submitted).
+     If Astro commands then fail with "Cannot find native binding", the branch predates the lockfile fix
+     (`docs/gotchas.md` → Environment): report it as a finding (rebase on `main`) instead of changing the lockfile.
      Run the validation commands there. For visual checks, start a dev server inside the worktree
      (`npx astro dev --background --port 4322`), point the visual review at `http://localhost:4322`, then stop it
      (`npx astro dev stop` *inside the worktree*) and remove the worktree (`git worktree remove ../vilax-astro-pr-N`).
