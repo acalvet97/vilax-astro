@@ -14,6 +14,9 @@
       "Bash(npx astro dev logs)",
       "Bash(npx astro dev logs *)",
       "Bash(npm ci)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npx eslint *)",
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",
@@ -35,6 +38,9 @@
       "PowerShell(npx astro dev logs)",
       "PowerShell(npx astro dev logs *)",
       "PowerShell(npm ci)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npm run lint *)",
+      "PowerShell(npx eslint *)",
       "PowerShell(git status *)",
       "PowerShell(git diff *)",
       "PowerShell(git log *)",
@@ -59,6 +65,33 @@
       "mcp__claude_ai_Figma__get_libraries",
       "mcp__claude_ai_Figma__search_design_system",
       "mcp__claude_ai_Figma__get_code_connect_map"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint-edited.mjs\"",
+            "timeout": 60,
+            "statusMessage": "Token lint on the edited file"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-on-stop.mjs\"",
+            "timeout": 600,
+            "statusMessage": "astro check + mock build (src/ changed)"
+          }
+        ]
+      }
     ]
   }
 }
