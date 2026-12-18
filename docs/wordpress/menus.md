@@ -148,12 +148,12 @@ Los elementos en **negrita** son los niveles 1 y 2 (Servicios, categorías y enl
     - Strategic Branding → `/en/brand-experience/branding-agency-we-build-brands-to-connect-differentiate-and-grow/`
     - Graphic Design & Packaging → `/en/brand-experience/graphic-design-for-businesses-visual-pieces-that-reinforce-brand-value/`
     - Content Marketing & Storytelling → `/en/brand-experience/content-marketing-and-storytelling-content-that-builds-brand-awareness-and-connects-with-your-audience/`
-  - **Web Development** → `/en/web-developement/`
-    - eCommerce & Shopify → `/en/web-developement/ecommerce-shopify-agency/`
-    - Corporate Websites → `/en/web-developement/corporate-website-design-and-development/`
-    - Conversion-Oriented Landing Pages → `/en/web-developement/conversion-oriented-landing-pages/`
-    - Custom Platforms → `/en/web-developement/custom-digital-platforms/`
-    - Maintenance & Upgrades → `/en/web-developement/website-maintenance-and-upgrades/`
+  - **Web Development** → `/en/web-development/`
+    - eCommerce & Shopify → `/en/web-development/ecommerce-shopify-agency/`
+    - Corporate Websites → `/en/web-development/corporate-website-design-and-development/`
+    - Conversion-Oriented Landing Pages → `/en/web-development/conversion-oriented-landing-pages/`
+    - Custom Platforms → `/en/web-development/custom-digital-platforms/`
+    - Maintenance & Upgrades → `/en/web-development/website-maintenance-and-upgrades/`
   - **Creative Media** → `/en/creative-media/`
     - Audiovisual Production → `/en/creative-media/audiovisual-production-for-companies-content-that-communicates-and-connects-with-your-audience/`
     - Podcast Production → `https://vilaxpodcast.com/`

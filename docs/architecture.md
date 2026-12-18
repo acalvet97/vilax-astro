@@ -56,7 +56,7 @@ src/
   config/site.ts    address, email, phone, social links, "Ask AI" prompt + getAiLinks()
   scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts
   styles/           tokens.css (Figma variables), global.css (wrapper, --gutter, --header-height)
-  integrations/     link-check.ts (broken internal links after build; warn-only for now)
+  integrations/     link-check.ts (broken internal links fail the build), planned-pages.ts (pages linked, not built yet)
   assets/           brand/ (production logo PNGs), clients/ (production client logos), decor/map-dots.svg
 wordpress/
   mu-plugins/vilax-headless.php   installed on the WP server (wp-content/mu-plugins/)
@@ -102,7 +102,9 @@ The email provider (and its API key) is not chosen yet (`src/lib/contact/notify.
 - `astro build` prerenders every page to static HTML and bundles the `contact` Action as one serverless
   function (`@astrojs/vercel`; output in `.vercel/output/`).
 - Integrations run at build time: `astro-icon`, `@astrojs/sitemap` and `src/integrations/link-check.ts`
-  (reports broken internal links; `failOnBrokenLinks: false` until all Astro pages exist).
+  (fails the build on broken internal links, except the exact paths in `src/integrations/planned-pages.ts`:
+  pages that are linked but not built yet; decision 0013). The mock build checks the links in code and in the
+  mock menus; the weekly `wordpress-contract` build checks the staging WordPress menus and posts.
 - Hosting is not decided (Vercel or Cloudflare). Once it is: set the env vars there, point
   `VILAX_DEPLOY_HOOK_URL` in WordPress to the host's build hook (rebuild on content changes, see
   `docs/wordpress/setup.md`), and set `VILAX_FRONTEND_URL` so public WordPress pages redirect to the site.

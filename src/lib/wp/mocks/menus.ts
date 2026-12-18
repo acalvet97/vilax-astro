@@ -189,13 +189,13 @@ const primary: Record<Locale, MockItem[]> = {
         },
         {
           label: 'Web Development',
-          url: '/en/web-developement/',
+          url: '/en/web-development/',
           children: [
-            { label: 'eCommerce & Shopify', url: '/en/web-developement/ecommerce-shopify-agency/' },
-            { label: 'Corporate Websites', url: '/en/web-developement/corporate-website-design-and-development/' },
-            { label: 'Conversion-Oriented Landing Pages', url: '/en/web-developement/conversion-oriented-landing-pages/' },
-            { label: 'Custom Platforms', url: '/en/web-developement/custom-digital-platforms/' },
-            { label: 'Maintenance & Upgrades', url: '/en/web-developement/website-maintenance-and-upgrades/' },
+            { label: 'eCommerce & Shopify', url: '/en/web-development/ecommerce-shopify-agency/' },
+            { label: 'Corporate Websites', url: '/en/web-development/corporate-website-design-and-development/' },
+            { label: 'Conversion-Oriented Landing Pages', url: '/en/web-development/conversion-oriented-landing-pages/' },
+            { label: 'Custom Platforms', url: '/en/web-development/custom-digital-platforms/' },
+            { label: 'Maintenance & Upgrades', url: '/en/web-development/website-maintenance-and-upgrades/' },
           ],
         },
         {

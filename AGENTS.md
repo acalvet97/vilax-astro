@@ -54,7 +54,7 @@ Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`), with translated slugs.
 ```
 npm run lint                         # token lint: no default Tailwind classes, arbitrary colors or hex in src/
 WP_USE_MOCKS=true npx astro check    # types (mock data, no WordPress needed)
-WP_USE_MOCKS=true npx astro build    # build with mock data; the link checker reports broken internal links
+WP_USE_MOCKS=true npx astro build    # build with mock data; fails on broken internal links (except src/integrations/planned-pages.ts)
 npx astro build                      # build against WordPress (WP_GRAPHQL_URL in .env); fails if data is missing
 ```
 
