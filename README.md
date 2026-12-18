@@ -20,6 +20,7 @@ npm run dev
 | Command                               | Action                                                         |
 | :------------------------------------ | :------------------------------------------------------------- |
 | `npm run dev`                         | Dev server (mock WordPress data when `WP_GRAPHQL_URL` is unset) |
+| `npm run lint`                        | Token lint (no default Tailwind classes, arbitrary colors or hex) |
 | `WP_USE_MOCKS=true npx astro check`   | Type check with mock data                                      |
 | `WP_USE_MOCKS=true npx astro build`   | Build with mock data                                           |
 | `npm run build`                       | Production build against WordPress (fails if data is missing)  |

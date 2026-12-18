@@ -84,6 +84,7 @@ Go through the diff file by file:
 ## 5. Run the checks (on the revision chosen in step 1)
 
 ```
+npm run lint                         # token lint (cite it for token violations)
 WP_USE_MOCKS=true npx astro check
 WP_USE_MOCKS=true npx astro build    # read the link checker output
 ```
@@ -111,7 +112,7 @@ Revision: <SHA> · Checks ran: in place | worktree | not run (diff only)
 - …
 
 ### Checks
-- astro check: … · build: … · link checker: … · visual review: <verdict or "not needed">
+- lint: … · astro check: … · build: … · link checker: … · visual review: <verdict or "not needed">
 ```
 
 Verdict: "ready to merge" only with no blocking or major findings and all checks run on the PR revision. Keep
