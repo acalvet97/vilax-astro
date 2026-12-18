@@ -57,6 +57,19 @@ connection error).
 
 After adding or approving a server, start a new agent session so it loads.
 
+### Shared permissions (Claude Code)
+
+`.claude/settings.json` pre-approves what agents run all the time, so they don't ask each time:
+
+- The validation commands: `astro check` and `astro build`, with or without `WP_USE_MOCKS=true`.
+- `astro dev status` and `astro dev logs`, and `npm ci`.
+- Read-only `git` and `gh pr` commands.
+- The Astro Docs and Playwright MCP servers, and the read-only Figma tools.
+
+Writing to Figma (`use_figma`), committing, pushing and starting a dev server still ask. The rules apply once you
+trust the folder. Personal additions go in `.claude/settings.local.json` (git-ignored): its rules are added to the
+shared ones, not swapped for them. Cursor doesn't read this file.
+
 ### Smoke test
 
 Before your first task, check that your agent can reach every tool. Start `npm run dev`, open a new agent
