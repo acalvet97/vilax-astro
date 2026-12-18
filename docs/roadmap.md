@@ -2,7 +2,7 @@
 
 Project status and next steps. Update it when a step is done or plans change.
 
-## Status (2026-12-15)
+## Status (2026-12-18)
 
 Done (merged into `main`):
 
@@ -15,7 +15,9 @@ Done (merged into `main`):
   (PRs #6, #8).
 - Agent harness: AGENTS.md, `docs/`, decision records, new Figma file "VILAX WEB ASTRO" (PRs #9–#11);
   doc gaps, tooling and shared MCP configs (PRs #12–#15); project skills (decision 0011, PR #16), tested at
-  levels 1–3 (`.claude/skills/EVALS.md`). Next: level 4 (with vs without skills), then feedback loops.
+  levels 1–4 (`.claude/skills/EVALS.md`, PRs #16–#23). Feedback loops: shared Claude Code permissions, token lint
+  (decision 0012), CI with a weekly WordPress build, failing link checker (decision 0013), Claude Code hooks
+  (PRs #24–#28).
 - Wrapper max width 1440px (PR #10). Logo 136px on desktop (PR #17). Windows-safe lockfile (PR #18).
 
 Pending in WordPress (tech lead): real categories on the test posts, TL;DR/FAQs/author on the EN test post,

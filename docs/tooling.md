@@ -61,7 +61,8 @@ After adding or approving a server, start a new agent session so it loads.
 
 `.claude/settings.json` pre-approves what agents run all the time, so they don't ask each time:
 
-- The validation commands: `astro check` and `astro build`, with or without `WP_USE_MOCKS=true`.
+- The validation commands: `npm run lint` (and `npx eslint`), `astro check` and `astro build`, with or without
+  `WP_USE_MOCKS=true`.
 - `astro dev status` and `astro dev logs`, and `npm ci`.
 - Read-only `git` and `gh pr` commands.
 - The Astro Docs and Playwright MCP servers, and the read-only Figma tools.
@@ -69,6 +70,23 @@ After adding or approving a server, start a new agent session so it loads.
 Writing to Figma (`use_figma`), committing, pushing and starting a dev server still ask. The rules apply once you
 trust the folder. Personal additions go in `.claude/settings.local.json` (git-ignored): its rules are added to the
 shared ones, not swapped for them. Cursor doesn't read this file.
+
+### Hooks (Claude Code)
+
+The same file runs two hooks (Node scripts in `.claude/hooks/`), so Claude finds and fixes errors in its own
+turn instead of leaving them for CI:
+
+- **After each Edit/Write** of a lintable file in `src/` (`lint-edited.mjs`): the token lint on that file. Errors
+  go back to Claude.
+- **When Claude finishes a turn** (`check-on-stop.mjs`): if the uncommitted code in `src/` or `astro.config.mjs`
+  changed since its last run, `astro check` and the mock build (link checker included), with
+  `WP_USE_MOCKS=true`. A failure goes back to Claude to fix; if the same failure comes back, Claude stops and
+  you see a message. The last result is cached in `node_modules/.cache/vilax-hooks/`; a turn that doesn't touch
+  the code costs nothing. It writes `dist/` (same as any build) and works while your dev server runs.
+
+Both skip quietly if something is missing (no `node_modules`, no git) and never block work. Review or disable them
+with `/hooks`; to turn them off for yourself only, set `"disableAllHooks": true` in `.claude/settings.local.json`.
+Cursor doesn't run them: run the validation commands yourself.
 
 ### Smoke test
 
