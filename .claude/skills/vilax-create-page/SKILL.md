@@ -75,8 +75,8 @@ an editor or the tech lead: menu location, label and URL per language (`docs/wor
 
 Run once, on the whole page, after all sections are in place:
 
-1. `WP_USE_MOCKS=true npx astro check` and `WP_USE_MOCKS=true npx astro build`; the link checker must not report
-   links from or to the new page.
+1. `npm run lint`, `WP_USE_MOCKS=true npx astro check` and `WP_USE_MOCKS=true npx astro build`; the link
+   checker must not report links from or to the new page.
 2. Built HTML in `.vercel/output/static/` for each locale (`<slug>/index.html`, `ca/<slug>/index.html`,
    `en/<slug>/index.html`): `<html lang>`, `<title>`, meta description, canonical (own URL, trailing slash),
    hreflang alternates to the three locales plus `x-default`, one `<h1>`, JSON-LD if expected.
@@ -95,7 +95,7 @@ Run once, on the whole page, after all sections are in place:
 Criteria: <restated in step 1> — met / partially met
 Figma: <frame> (<id>) · Slugs: <source: production / approved>
 Files: <list>
-Validation: astro check … · build … · link checker … · HTML per locale: lang/title/description/canonical/hreflang ✓/✗
+Validation: lint … · astro check … · build … · link checker … · HTML per locale: lang/title/description/canonical/hreflang ✓/✗
 Visual review: <verdict>, <N> cycles; remaining findings: …
 Figma gaps: … · Needs translation: … · Menu links to request: …
 ```

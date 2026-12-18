@@ -14,6 +14,12 @@ existing code when something isn't covered here, and add the rule here when you 
   no token (e.g. `w-[49.375rem]`, `h-[2px]`, `grid-cols-[minmax(0,925fr)_minmax(0,520fr)]`, `aspect-[4/5]`),
   for `calc()` built from token variables (`top-[calc(var(--header-height)+var(--spacing-xl))]`) and for
   attribute variants (`aria-[current=page]:`).
+- **Token lint** (`npm run lint`, `eslint.config.mjs`): fails on classes Tailwind doesn't generate (default
+  palette, spacing or type scale, e.g. `text-gray-500`, `p-4`), arbitrary colors (`text-[#7a7a7a]`), conflicting
+  classes (`text-text text-text-muted`) and hex colors in any string in `src/`. It checks `class` and
+  `class:list` attributes, variables named `…Class` / `…Classes`, and the `looks`, `tones`, `sizes`, `variants`
+  and `surfaces` objects: keep class strings in those so they get checked. A valid token used in the wrong place
+  (e.g. `text-text-on-accent` on a light surface) still needs review against Figma.
 - **Layout**: page content goes in a `wrapper` (max 1440px of content, centered; gutter 1rem mobile / 2rem
   tablet ≥768px / 4rem desktop ≥1025px). Full-bleed backgrounds on an outer element. Breakpoints: `md` = 768px,
   `lg` = 1025px (desktop, as production). Mobile first: base classes for mobile, `md:`/`lg:` for larger screens.

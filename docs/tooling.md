@@ -11,7 +11,7 @@ date when a tool or MCP server is added or removed.
 | npm | bundled with Node | Dependencies (`package-lock.json` is committed: use `npm install`, not another package manager) |
 | Git | any recent | Version control |
 | GitHub CLI (`gh`) | any recent, logged in (`gh auth login`) | Opening pull requests from the terminal (agents use it) |
-| Editor | VS Code or Cursor + the Astro extension (`astro-build.astro-vscode`, recommended in `.vscode/extensions.json`) | Astro syntax, types and diagnostics |
+| Editor | VS Code or Cursor + the Astro and ESLint extensions (`astro-build.astro-vscode`, `dbaeumer.vscode-eslint`, recommended in `.vscode/extensions.json`) | Astro syntax, types and diagnostics; token lint errors inline |
 
 Not needed locally: PHP (the WordPress mu-plugin is uploaded by the tech lead) and a local WordPress (the site
 reads the staging WordPress, or mock data).

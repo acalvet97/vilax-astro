@@ -82,6 +82,7 @@ Bounded loop, at most **3 review cycles**:
 ```
 cycle = 1
 loop:
+  npm run lint                        → fix errors (token lint)
   WP_USE_MOCKS=true npx astro check   → fix errors
   WP_USE_MOCKS=true npx astro build   → fix errors, read link-checker output for new links
   vilax-visual-review on the implemented node(s), on every page that shows them
@@ -106,7 +107,7 @@ Use this format as written: every line is required, including the criteria verdi
 
 Criteria: <restated> — met / partially met
 Mapping: <table from step 3>
-Validation: astro check ✓/✗ · build ✓/✗ (link checker: …)
+Validation: lint ✓/✗ · astro check ✓/✗ · build ✓/✗ (link checker: …)
 Visual review: <verdict>, <N> cycles; remaining findings: <table or "none">
 Figma gaps: <list or "none">
 Docs updated: <files>
