@@ -78,6 +78,8 @@ Then the field is created in WordPress first, and only after that added to the G
 - Before opening a PR, update your branch with `main` and resolve conflicts.
 - Agents commit and push only when the developer asks; then they open a pull request into `main` with
   `gh pr create`. Agents never merge.
+- **CI**: every PR runs the `checks` job (token lint, `astro check`, mock build; `docs/architecture.md` → Build
+  and deploy). A red check is fixed in the same PR before review.
 - **Review**: the tech lead reviews and merges every PR on GitHub (or a reviewer the tech lead names). Agents can
   pre-review a PR or branch with skill `vilax-review-pr` (it reviews the PR's own revision and never merges).
   Address review comments with new commits on the same branch.

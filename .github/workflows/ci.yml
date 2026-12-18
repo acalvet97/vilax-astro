@@ -1,0 +1,58 @@
+# Checks (docs/architecture.md → CI):
+# - checks: on every pull request and push to main, the validation commands with mock data.
+# - wordpress-contract: weekly and on demand, a build against the staging WordPress. It fails if WordPress no
+#   longer returns what the GraphQL queries expect (src/lib/wp/), before a real deploy hits it.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WP_USE_MOCKS: 'true'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Token lint
+        run: npm run lint
+      - name: Type check
+        run: npx astro check
+      - name: Build with mock data
+        run: npx astro build
+
+  wordpress-contract:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Public endpoint (also in .env.example). Change it here when WordPress moves.
+      WP_GRAPHQL_URL: https://vilaxheadless.staging.vilax.es/graphql
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build against the staging WordPress
+        run: npx astro build

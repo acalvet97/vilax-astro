@@ -4,12 +4,16 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import icon from 'astro-icon';
+import { loadEnv } from 'vite';
 import { site } from './src/config/site.ts';
 import { defaultLocale, locales } from './src/i18n/config.ts';
 import { linkCheck } from './src/integrations/link-check.ts';
 
-// Host that serves WordPress media (used for build-time image optimization).
-const WP_MEDIA_HOST = 'vilaxheadless.staging.vilax.es';
+// Host that serves WordPress media (used for build-time image optimization): the WordPress host from
+// WP_GRAPHQL_URL, so moving WordPress only changes that variable. `.env` isn't loaded in the config, hence
+// loadEnv. Mock builds without the variable fall back to staging, where the mock images live.
+const { WP_GRAPHQL_URL } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+const WP_MEDIA_HOST = WP_GRAPHQL_URL ? new URL(WP_GRAPHQL_URL).hostname : 'vilaxheadless.staging.vilax.es';
 
 export default defineConfig({
   site: site.url,

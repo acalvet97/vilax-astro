@@ -106,7 +106,14 @@ The email provider (and its API key) is not chosen yet (`src/lib/contact/notify.
 - Hosting is not decided (Vercel or Cloudflare). Once it is: set the env vars there, point
   `VILAX_DEPLOY_HOOK_URL` in WordPress to the host's build hook (rebuild on content changes, see
   `docs/wordpress/setup.md`), and set `VILAX_FRONTEND_URL` so public WordPress pages redirect to the site.
-- No CI yet: checks run locally (AGENTS.md → Validation commands).
+- **CI** (`.github/workflows/ci.yml`, GitHub Actions):
+  - `checks`: on every pull request and push to `main`, the validation commands with mock data (token lint,
+    `astro check`, build). Pull requests are merged only when it passes.
+  - `wordpress-contract`: Mondays and on demand (Actions → CI → Run workflow), a build against the staging
+    WordPress. It fails when WordPress stops returning what the queries in `src/lib/wp/` expect (failure policy
+    above). When WordPress moves, change `WP_GRAPHQL_URL` in the workflow.
+- The WordPress media host allowed for image optimization (`image.domains`) comes from `WP_GRAPHQL_URL`
+  (staging when it's unset).
 
 ## Server code (Astro Actions)
 
