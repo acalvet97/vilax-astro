@@ -8,6 +8,7 @@ import { loadEnv } from 'vite';
 import { site } from './src/config/site.ts';
 import { defaultLocale, locales } from './src/i18n/config.ts';
 import { linkCheck } from './src/integrations/link-check.ts';
+import { plannedPages } from './src/integrations/planned-pages.ts';
 
 // Host that serves WordPress media (used for build-time image optimization): the WordPress host from
 // WP_GRAPHQL_URL, so moving WordPress only changes that variable. `.env` isn't loaded in the config, hence
@@ -79,8 +80,8 @@ export default defineConfig({
     // No sitemap `i18n` option: it assumes identical paths per locale, but our
     // slugs are translated. hreflang alternates are emitted in each page <head>.
     sitemap(),
-    // TODO: set failOnBrokenLinks: true once all Astro pages exist (before launch).
-    linkCheck({ failOnBrokenLinks: false }),
+    // Fails the build on broken internal links, except links to pages not built yet (planned-pages.ts).
+    linkCheck({ planned: plannedPages }),
   ],
 
   vite: {

@@ -50,7 +50,8 @@ Agents: skill `vilax-create-page` runs these steps.
    `locale`.
 6. Menus: if the page needs a menu link, ask an editor or the tech lead to add it in WordPress (all 3 languages,
    `docs/wordpress/menus.md`).
-7. Check: validation commands (the link checker must not report the new page's links), visual check at mobile
+7. Check: validation commands (remove the page's paths from `src/integrations/planned-pages.ts`: the build fails
+   while a built page is still listed), visual check at mobile
    and desktop against Figma, docs updated (routes in `docs/architecture.md` if relevant, roadmap).
 
 ### Add or change a component

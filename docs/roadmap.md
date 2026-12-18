@@ -35,13 +35,13 @@ Yoast title separator `|`, fill CTA fields.
    are Gutenberg blocks inside an Elementor single template; their TL;DR/FAQs come from ACF (Dynamic Content
    for Elementor): confirm field names match "Artículos Insights". Redirects: `/category/contenido/` →
    `/insights/`, `/category/seo/` → SEO service page, hidden default categories, Yoast sitemaps, author pages,
-   feeds if not kept.
-5. Before launch: link checker `failOnBrokenLinks: true`; decide the per-service CPTs (`agencia-seo`, …);
+   feeds if not kept, `/en/web-developement/…` → `/en/web-development/…` (production typo, fixed in the new
+   site).
+5. Before launch: `src/integrations/planned-pages.ts` empty (every linked page built, or its link removed); decide the per-service CPTs (`agencia-seo`, …);
    service pages use the light header.
 
 ## Open minor issues
 
-- `/en/web-developement/` typo kept from production URLs.
 - Large buttons are 51.2px tall vs 53px in Figma: Figma counts the 1px border in the size, `Button.astro` draws
   it as an inset ring. Affects every button: decide which one is right.
 - `text-muted` (#414141 in Figma, #5a5a5a in code) and `t-heading-sm` line height (1.32 in Figma, 1.2 in code):
