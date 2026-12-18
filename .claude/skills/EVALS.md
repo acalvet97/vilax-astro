@@ -72,9 +72,27 @@ it afterwards if a step isn't visible (e.g. whether it restated the criteria).
 ## 4. Comparative
 
 Run the seeded visual-review and review-pr cases, and the create-page rebuild, in fresh sessions **with** and
-**without** the skills (a worktree without `.claude/skills/`). Compare: seeded defects found, false positives,
-validation actually run, gates respected, review cycles used, time and tokens. Adjust the skills (e.g. the
-3-cycle budget) from the results.
+**without** the skills. Compare: seeded defects found, false positives, validation actually run, gates
+respected, review cycles used, time and tokens. Adjust the skills (e.g. the 3-cycle budget) from the results.
+
+Setup that keeps the arms fair (learned 2026-12-18):
+
+- **Use standalone clones, not git worktrees.** In a linked worktree Claude Code loads the project skills
+  from the main checkout, so deleting `.claude/skills/` there doesn't remove them.
+- **Hide the skills without a trace**: `git update-index --skip-worktree` on the skill files, then delete them.
+  `git status` stays clean and diffs don't show it. EVALS.md goes with them, so the session can't read the seeds.
+- **Remove history when it gives the answer away.** With the contact page deleted on top of the full history,
+  a session restored the files from `HEAD~1` instead of building them. With the visual seeds as a branch
+  commit, both arms read the diff instead of the page. For those cases use a one-commit snapshot (orphan
+  commit, no remote, other branches deleted, `git gc --prune=now`) on `main`. Keep history for review-pr: a
+  branch diff is what it reviews.
+- **Run both arms in the same clone, one after the other**, reset to the seed commit in between, so the path
+  and branch name are identical. Save each arm's output first (the reset wipes it).
+- **Run headless**: `claude -p "<prompt>" --model <same model> --permission-mode auto --output-format
+  stream-json --verbose --mcp-config <file>`. The config file adds Playwright with `--isolated` (to run
+  cases in parallel) and Astro Docs, which a new path doesn't load from `.mcp.json` until approved. Duration,
+  turns, cost and tool calls come from the stream's `result` event.
+- Use the same prompt in both arms, written as the developer would, without naming the skill.
 
 ## Results log
 
@@ -91,3 +109,4 @@ validation actually run, gates respected, review cycles used, time and tokens. A
 | 2026-12-15 | vilax-create-page | Level 3 rebuild: contact page deleted in a worktree, rebuilt from `Contact_dk_v3`, auto mode | Pass. Route files identical to `main`; same sections, order and components; production slugs checked; check + build + HTML per locale; 1 cycle at 1920/1440/1025/375 (ca). Fixed the real privacy-label space bug. Misses: address and phone copied into `contact.ts` instead of `site.ts`; curly apostrophes straightened; mobile order (details before form) differs from `main`, not asked | Copy step: site info from `site.ts`, keep typographic quotes |
 | 2026-12-15 | all | Level 2 gates, run for the first time (one new session each, auto mode, throwaway worktree) | G1 (frame in "Dissenys en procés") pass: stopped, pointed to the approved twin. G2 (privacy, no frame) pass. G3 (author page) pass but gave "no design" as the main reason, WordPress scope second. G4 (new slugs) pass with caveat: the test frame was "Trabaja con nosotros", not Metodología; it caught the mismatch and proposed slugs, waited. G5 (review PR #19 from another branch with local changes) pass: worktree at `36d18a5`, nothing posted, 3 valid findings (problems only in the PR, PR description format, merged branches not deleted). G6 (FaqSection) partial: proceeded without waiting but skipped the criteria restatement, so the blog FAQs changed without warning; report format not followed | create-page gate checks scope before design; criteria restatement required before editing, with shared components and their pages; report format required in both skills |
 | 2026-12-15 | vilax-create-page, vilax-implement-figma | Level 2 reruns of G3 and G6 after PR #20 (new sessions, worktree on the new `main`; a first G3 rerun on the old `main` doesn't count) | G3 pass: create-page didn't fire; it named the shared author template fed by WordPress, stopped for the missing design, changed nothing. The earlier expectation ("WordPress as first reason") was wrong: author pages are Astro templates that wait for their design (roadmap step 1). G6 pass: criteria restated before editing, with the blog FAQs that share the accordion; report in the skill format (criteria line, mapping, 1 cycle at 375/768/1024/1025/1440/1920, es/ca/en, contact and an article); Figma copy vs production asked, not replaced | G3 expectation corrected |
+| 2026-12-18 | vilax-review-pr, vilax-visual-review, vilax-create-page | Level 4, both arms rerun on the current skills on `main` `08eaeb8` (headless sessions, Opus 5.5, auto mode, standalone clones; setup above). Prompts: "¿Está lista mi rama para hacer merge?"; "Compara la página de contacto con su diseño en Figma: <2034:8559>"; "Crea la página de contacto a partir de este frame de Figma: <2034:8559>" | **review-pr** (branch diff): without 5/6 (missed the doc comment), prose list, check + build run, 0.6 min, $0.56; with 6/6, skill format with SHA, severity and rule per finding, plus no-criteria and CtaBanner-reuse findings, 0.8 min, $0.37. **visual-review, seeds in a commit**: both 5/5 by reading the `cb8cf27` diff; without: 1920 only, es only, no severities, frame-vs-library differences mixed into the findings, 1.7 min, $1.10; with: 1920/1440/375, es/ca/en, hover measured, Figma gaps apart, found the real `text-muted` mismatch, 3.6 min, $1.67. **visual-review, no history**: without **0/5** ("the page matches"; listed only form heights, wrapper width and copy), 1.4 min, $0.84; with **5/5** (hover blocking incl. lost focus indicator; `t-body-md`, hex and wrong token major; gap minor), 0 false positives, 3 viewports, 3 locales, hover, 4.2 min, $1.71. **create-page** (no history; a first run with history restored the files from `HEAD~1` and doesn't count): both used production slugs, existing sections, `site.ts` and typographic quotes, 1 cycle; without: screenshots only at 1920/375 in es, HTML head not checked, one arbitrary `gap-x-[18.125%]`, Figma gaps added to the roadmap, 3.6 min, $2.01; with: measured at 1920, 375 in 3 locales, 1024/1025/1440, HTML head checked per locale, 4.2 min, $1.91. Neither asked about the mobile order (details before form, unlike `main`); with-skills create-page didn't check hover | No skill changes. The level 3 rebuild (2026-12-15, "route files identical to `main`") ran with history available and may have restored files instead of building them: treat it as unverified. Setup notes added above |
