@@ -6,7 +6,7 @@ existing code when something isn't covered here, and add the rule here when you 
 ## Styling
 
 - **Design tokens**: `src/styles/tokens.css` mirrors the Figma variables collection
-  (file `lGA43mUhbfRsDzOPQpNZfS`, "VILAX WEB ASTRO"). Tailwind's default palette/spacing/type scale is reset:
+  (file `ApPqvsOYopHJrV7zmD39IF`, "VILAX ASTRO"). Tailwind's default palette/spacing/type scale is reset:
   use only tokens (`text-text-muted`, `bg-bg-inverse`, `p-xl`, `gap-sm`…) and the Figma text
   styles as utilities (`t-display-xl`, `t-heading-lg`, `t-body-md`, `t-label`, `t-caption`…). Token catalog:
   `docs/design-system.md`.
@@ -20,25 +20,27 @@ existing code when something isn't covered here, and add the rule here when you 
   `class:list` attributes, variables named `…Class` / `…Classes`, and the `looks`, `tones`, `sizes`, `variants`
   and `surfaces` objects: keep class strings in those so they get checked. A valid token used in the wrong place
   (e.g. `text-text-on-accent` on a light surface) still needs review against Figma.
-- **Layout**: page content goes in a `wrapper` (max 1440px of content, centered; gutter 1rem mobile / 2rem
-  tablet ≥768px / 4rem desktop ≥1025px). Full-bleed backgrounds on an outer element. Breakpoints: `md` = 768px,
+- **Layout**: page content goes in a `wrapper` (max 1440px of content, centered; gutter 24px mobile / 32px
+  tablet ≥768px / 48px desktop ≥1025px). Full-bleed backgrounds on an outer element. Breakpoints: `md` = 768px,
   `lg` = 1025px (desktop, as production). Mobile first: base classes for mobile, `md:`/`lg:` for larger screens.
 - **Tailwind classes in components**. Scoped `<style>` only where markup can't take classes
   (e.g. WordPress HTML in `src/components/content/Prose.astro`, using `:global()` + `var(--…)` tokens).
 - **Icons**: Remix Icon only, via `astro-icon` (`<Icon name="ri:arrow-right-line" />`), brand/social icons
   included (`ri:linkedin-fill`…). No custom SVG icon files. In Figma they are the `Icon/<name>` components.
   Decorative icons get `aria-hidden="true"`.
-- **Focus**: no focus outline. Every `hover:` utility also applies on `:focus-visible` (custom `hover` variant
-  in `global.css`), so keyboard focus looks like hover; form fields switch to `border-border-strong` on focus.
+- **Responsive tokens**: spacing and `t-*` sizes change by themselves at `md` and `lg`, as the Figma modes. Don't pair
+  text styles or spacing per breakpoint (`t-heading-xl lg:t-display-lg`) unless Figma really uses another style.
+- **Focus**: a visible ring on `:focus-visible` for everything interactive (decision 0015, values in
+  `docs/design-system.md` → Foundations). Never remove it without an equivalent indicator.
 - **Motion**: color changes use `transition-colors duration-200` (buttons `duration-300`). Anything that moves
   or fades by itself respects reduced motion (`motion-reduce:` classes, or `prefers-reduced-motion` in scripts).
 
 ## Components
 
 - **Where a component goes** (`src/components/`):
-  - `ui/`: generic building blocks with no page knowledge (Figma "Basics" and generic "Small parts":
-    Button, IconTile, FaqAccordion).
-  - `sections/`: full-width blocks reused across pages (Figma "Sections": CtaBanner, FaqSection, ClientLogos).
+  - `ui/`: generic building blocks with no page knowledge (Figma Atoms and generic Molecules:
+    Button, IconTile, SectionHeading).
+  - `sections/`: full-width blocks reused across pages (Figma Organisms: CtaBanner, FaqSection, ClientLogos).
   - `layout/`: the page shell (Header, Footer, MegaMenu, MobileDrawer, LanguageSwitcher, Logo).
   - `site/`: site-wide pieces driven by `src/config/site.ts` (SocialLinks, AiLinks).
   - Feature folders for parts of one area: `blog/`, `contact/`, `content/` (WordPress HTML), `navigation/`,

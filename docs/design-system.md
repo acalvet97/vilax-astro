@@ -1,134 +1,170 @@
 # Design system
 
-**Figma is the source of truth for visual design** (decision 0003): no style in code that isn't in Figma
-(variables, `t-*` text styles, components). When a value is missing in Figma, flag it and add it to Figma
+**Figma is the source of truth for visual design** (decisions 0003 and 0014): no style in code that isn't in
+Figma (variables, `t-*` text styles, components). When a value is missing in Figma, flag it and add it to Figma
 first. The coding rules that follow from it are in `docs/conventions.md`.
+
+> **Migration in progress** (`docs/roadmap.md` → Next steps). This doc describes the new design. Code that hasn't
+> been migrated yet still follows the previous Figma file: bring it to this doc, don't copy its styles.
 
 ## Figma file
 
-File **`lGA43mUhbfRsDzOPQpNZfS` ("VILAX WEB ASTRO")**:
-https://www.figma.com/design/lGA43mUhbfRsDzOPQpNZfS/VILAX-WEB-ASTRO. Always work with this file. It started
-on 2026-12-14 as a clone of "VILAX WEB 2026" (`g5P0oB7Hi3HO2zHTx7bV11`, now outdated: don't use it) and
-will change. The clone kept the node IDs below (checked 2026-12-14); if one is not found, search by name.
+File **`ApPqvsOYopHJrV7zmD39IF` ("VILAX ASTRO")**:
+https://www.figma.com/design/ApPqvsOYopHJrV7zmD39IF/VILAX-ASTRO. It is the only file to work with. Earlier files
+("VILAX WEB ASTRO", "VILAX WEB 2026") are obsolete, and so are their node IDs. If a node ID below is not found,
+search by name.
 
-The file also has the legacy page "Estils" `312:598` (don't use) and "Dissenys en procés" `0:1` (work in
-progress, not approved for implementation).
+| Page | Node | Contents |
+|---|---|---|
+| Foundations | `9:140` | Color, type, spacing, grid, borders and focus, usage rules (documented on the canvas, in Spanish) |
+| Atoms | `9:141` | Smallest components and icons |
+| Molecules | `9:142` | Combinations of atoms |
+| Organisms | `9:143` | Full-width sections |
+| Templates | `9:144` | Page types filled from data or repeated |
+| Pages | `0:1` | Individual pages |
+| Explorations | `2172:6` | Only section "01 Vigente · Referencias para desarrollo" `2389:7452` is a reference (table below) |
 
-**Pages**: designs "Dissenys per maquetar · Sistema" `2034:684` · Components · Basics `2122:2` ·
-Small parts `2122:3` · Combined parts `2122:4` · Sections `16:2`.
+**Approved for implementation**: everything on Foundations, Atoms, Molecules, Organisms, Templates and Pages, plus
+section 01 of Explorations. **Not approved**: the other Explorations sections ("En curso", "Por decidir",
+"Material", "Archivo") and components marked "por decidir" (ServicesGrid, ServiceCard, NumberBadge).
 
-**Variables**: collections Color, Paleta, Tipografía (Desktop/Mobile), Espaciado (Desktop/Mobile), Bordes,
-Opacidad (`opacity-hover` VariableID:2133:3); bg hover tokens VariableID:2133:4 / 2133:5.
+**Variables**: collections Primitivos (never used directly), Color, Espaciado, Tipografía (Desktop / Tablet / Mobile
+modes) and Bordes.
 
-**Component library** (levels: each one only uses the levels above it; building blocks `Name/Item` stay
-next to their parent; `#id` = component property):
+### Designs
 
-- **Basics** (no library component inside): `Icon/<remix-name>` (Icons section 2123:2), Logo set 2123:62,
-  Button 2124:27 (Label#2124:0; Style × Size × Surface × State), NavLink 2125:35 (Label#2125:0,
-  Chevron#2125:9).
-- **Small parts** (one element using Basics): Pill 2129:87, PaginationItem 2129:100, SocialTile 2134:16
-  (Icon#2134:0), AiTile 2129:117 (Icon#2129:16), AuthorByline 2142:11, FaqItem 2141:59 (Question#2141:0,
-  Answer#2141:9), FormField 2130:66 (Label#2130:0, Value#2130:7), Checkbox 2130:83 (Label#2130:21),
-  MegaMenu/Tab 2143:47 (Label#2143:0), MegaMenu/Link 2143:68 (Label#2143:7), MegaMenu/SeeAll 2143:93
-  (Label#2143:14), DrawerItem 2143:141 (Label#2143:19, Chevron#2143:30).
-- **Combined parts** (groups of parts): LanguageSwitcher 2129:76 (+ /Option 2129:53), PostCard 2142:35,
-  TableOfContents 2142:42 (+ /Item 2142:39), ContactForm 2151:2699.
-- **Sections** (full-width blocks): Header 1268:15100 (Surface × Display Desktop/Mobile), Header/MegaMenu
-  2150:109, Header/Dropdown 2150:129, Header/Drawer 2150:289 (Surface × Level), Footer 1428:2349,
-  CtaBanner 2151:211, FaqSection 2151:2633, ClientLogos 2151:2672.
+| Design | Desktop (1920) | Mobile (390) |
+|---|---|---|
+| Home | `2233:2353` | `2233:2810` |
+| Servicio (template) | `14:862` | `14:1284` |
+| Webs Corporativas | `2212:920` | `2212:1399` |
+| Paid Media | `2212:2125` | `2212:2609` |
+| Área de servicio (template) | `2218:1472` | `2218:1952` |
+| Proyectos | `2264:3721` | `2264:4045` |
+| Caso visual (template) | `2262:3721` | `2262:4064` |
+| Caso artículo (template) | `2262:4383` | `2262:4723` |
+| Insights | `2298:3359` | `2298:4438` |
+| Categoría de Insights (template) | `2298:5397` | `2298:5714` |
+| Artículo (template) | `2300:4525` | `2300:5753` |
+| Autor (template) | `2298:6012` | `2298:6372` |
+| Localidad (template) | `2358:5639` | `2358:6877` |
+| Contacto | `2264:4344` | `2264:4687` |
 
-**Designs**: ArchivoBlog 2034:3381, ArtículoBlog v3.3 2034:823, Contact_dk_v3 2034:8559.
+Other widths (Explorations, section 01): Home at 1440 `2369:11562`, Home at 768 `2383:7309`, Webs Corporativas at
+768 `2383:7975`. Each organism's description in Figma says which variant it uses at 768.
 
-## Working in Figma (Plugin API)
+Without an approved design yet: About (two options in Explorations, `2293:1074` and `2293:2731`), Trabaja con
+nosotros, legal pages, 404, the open mega menu and mobile submenus (decision 0016).
 
-- Build components bound to the existing variables and text styles; the library is built step by step, with
-  the tech lead's review at each step.
-- Pass the resolved variable value as the fallback color in `setBoundVariableForPaint` (a black fallback can
-  render black).
-- `setProperties` on an INSTANCE_SWAP with the component it already shows resets nested overrides: create
-  fresh instances instead.
-- Overriding `textCase` or `textDecoration` detaches the text style (`t-label` already includes uppercase).
+## Usage rules
+
+From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to break one is discussed first.
+
+- **Signals**: a plus expands content on the same page; an arrow links to another page (no link, no arrow); a number
+  means the order matters (e.g. process steps).
+- **Hover**: the primary button goes from accent to black on light surfaces and to white on dark ones. In rows and
+  cards with a link only the arrow button changes, to accent (PostListItem also gets a gray background).
+- **Black hero and dark header**: Home only.
+- **Lists**: the first item has no line above. They are repeaters, without a fixed number of items.
+- **Accent** is never used for text.
+- **Automatic motion** stops on touch, on mouse over, with focus inside and with `prefers-reduced-motion`.
+- **Calls to action**: one contact CTA per page.
+  - `CtaBanner`: the person is considering working with VILAX (Home, Servicio, Área, Proyectos, Casos, Localidad,
+    About). Never next to a black block, except the footer: reorder the sections if they meet.
+  - `CtaCard`: reading pages (Insights, Categoría, Artículo, Autor), or an action other than contact, with the
+    secondary button.
+  - None: Contacto, Trabaja con nosotros, legal pages.
+- **CtaMosaic**: the white square never touches the top or bottom edge.
+- **Form fields**: FormRow in Contact; FormField (box) for filters and other forms. Never both in one form.
 
 ## Figma ↔ code components
 
-| Figma component (level) | Code |
-|---|---|
-| `Icon/<remix-name>` (Basics) | `<Icon name="ri:<remix-name>" />` (astro-icon) |
-| Logo (Basics) | `layout/Logo.astro` |
-| Button (Basics) | `ui/Button.astro` |
-| NavLink (Basics) | link classes in `layout/Header.astro` + `navigation/MenuLink.astro` |
-| Pill (Small parts) | `blog/TagList.astro` |
-| PaginationItem (Small parts) | `blog/Pagination.astro` |
-| SocialTile, AiTile (Small parts) | `ui/IconTile.astro` (used by `site/SocialLinks.astro`, `site/AiLinks.astro`) |
-| AuthorByline (Small parts) | `blog/AuthorByline.astro` |
-| FaqItem (Small parts) | `ui/FaqAccordion.astro` (used by `blog/Faqs.astro`, `sections/FaqSection.astro`) |
-| FormField (Small parts) | `contact/FormField.astro` |
-| Checkbox (Small parts) | inline in `contact/ContactForm.astro` |
-| MegaMenu/Tab, /Link, /SeeAll (Small parts) | `layout/MegaMenu.astro` |
-| DrawerItem (Small parts) | `layout/MobileDrawer.astro` |
-| LanguageSwitcher (Combined parts) | `layout/LanguageSwitcher.astro` |
-| PostCard (Combined parts) | `blog/PostCard.astro` |
-| TableOfContents (Combined parts) | `blog/TableOfContents.astro` |
-| ContactForm (Combined parts) | `contact/ContactForm.astro` |
-| Header, Header/Dropdown (Sections) | `layout/Header.astro` |
-| Header/MegaMenu (Sections) | `layout/MegaMenu.astro` |
-| Header/Drawer (Sections) | `layout/MobileDrawer.astro` |
-| Footer (Sections) | `layout/Footer.astro` |
-| CtaBanner, FaqSection, ClientLogos (Sections) | `sections/CtaBanner.astro`, `sections/FaqSection.astro`, `sections/ClientLogos.astro` |
+"Phase" is the step of `docs/roadmap.md` that builds or restyles the code component.
+
+| Figma component | Code | Phase |
+|---|---|---|
+| `Icon/<remix-name>` (Atoms) | `<Icon name="ri:<remix-name>" />` (astro-icon) | done |
+| Logo `9:451` | `layout/Logo.astro` | 1 |
+| Button `10:188` | `ui/Button.astro` | 1 |
+| IconTile `10:263` | `ui/IconTile.astro` (used by `site/SocialLinks.astro`, `site/AiLinks.astro`) | 1 |
+| NavLink `10:230`, LanguageOption `10:243`, LanguageSwitcher `11:227` | `layout/Header.astro`, `layout/LanguageSwitcher.astro` | 1 |
+| FooterLink `11:160`, FooterColumn `11:252` | `layout/Footer.astro` | 1 |
+| TextLink `10:197`, BackLink `2322:289`, Eyebrow `10:244`, Tag `10:247`, FilterTag `2297:778`, PlayButton `10:270` | `ui/<Name>.astro` (new) | 1 |
+| Checkbox `2156:1480` | `ui/Checkbox.astro` (new; today inline in `contact/ContactForm.astro`) | 1 |
+| SectionHeading `11:176` | `ui/SectionHeading.astro` (new) | 1 |
+| AccordionItem `11:205`, AreaItem `2232:74` | `ui/Accordion.astro` (new, from `ui/FaqAccordion.astro`) | 1 |
+| CarouselNav `11:206` | `ui/Carousel.astro` (new) | 1 |
+| Header `12:214`, MobileMenu `12:215` | `layout/Header.astro`, `layout/MegaMenu.astro`, `layout/MobileDrawer.astro` | 1 |
+| Footer `14:836` | `layout/Footer.astro` | 1 |
+| HomeHero `2256:3663`, HomeAbout `2256:3704`, HomeAreas `2256:3731`, HomeSectors `2256:3759` (SectorTabs `2254:1272`, SectorItem `2239:241`), PartnerRow `2256:3880` | `sections/<Name>.astro` (new) | 2 |
+| CasesCarousel `12:462` (CaseCard `11:242`), InsightsCarousel `2256:3907` (PostCard `2239:82`) | `sections/<Name>.astro` (new), `blog/PostCard.astro` | 2 |
+| CtaBanner `14:447` (CtaMosaic `2192:807`) | `sections/CtaBanner.astro` | 2 |
+| LogoTile `10:283` | `sections/ClientLogos.astro` | 2 |
+| Hero `12:298`, ServiceList `2180:713` (ServiceListItem `2177:493`), MediaText `12:513` (ChecklistItem `11:187`), Process `14:393` (Step `11:183`), ServiceVideo `14:421` (VideoThumb `11:243`, SpeakerCard `11:247`), PartnerStrip `2211:829` | `sections/<Name>.astro` (new) | 3 |
+| Faqs `14:518` | `sections/FaqSection.astro` | 3 |
+| PostListItem `2297:500`, PostListHeader `2311:565`, SearchField `2311:656`, AuthorCard `2297:501` | `blog/<Name>.astro` (new) | 4 |
+| Pagination `2297:523` | `blog/Pagination.astro` | 4 |
+| ArticleIndex `2328:574` | `blog/TableOfContents.astro` | 4 |
+| CtaCard `2360:1479` | `sections/CtaCard.astro` (new) | 4 |
+| ContactForm `2270:1555` (FormRow `2270:104`) | `contact/ContactForm.astro`, `contact/FormRow.astro` (new, replaces `contact/FormField.astro`) | 4 |
+| FormField `2157:203` | `ui/FormField.astro` (new, Proyectos filters) | 5 |
 
 When a Figma component is added or renamed, update this table (and the code component name).
 
 ## Tokens
 
-Defined in `src/styles/tokens.css` (Figma variables); Tailwind defaults are reset.
+Defined in `src/styles/tokens.css` with the Figma variable names; Tailwind defaults are reset. The value of a token
+changes with the mode (Desktop / Tablet / Mobile), so components don't switch text styles or spacing per breakpoint.
 
-- **Colors**: text (`text`, `text-muted`, `text-subtle`, `text-inverse`, `text-inverse-muted`,
-  `text-on-accent`), backgrounds (`bg`, `bg-alt`, `bg-highlight`, `bg-inverse`, `bg-inverse-alt`, hover:
-  `bg-alt-hover`, `bg-inverse-alt-hover`), `accent`, borders (`border`, `border-strong`, `border-inverse`,
-  `border-inverse-strong`).
-- **Spacing**: `0`, `3xs`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` … `7xl` (Desktop/Mobile modes in Figma).
-- **Text styles**: `t-display-xl/lg/sm`, `t-heading-xl/lg/md/sm`, `t-lead`, `t-body-lg/md/sm`, `t-label`,
-  `t-label-sm`, `t-caption`.
-- **Other**: `radius-full`, `border-width-default`/`-thick`, `opacity-hover`.
-- **Breakpoints**: `md` 768px (tablet gutter), `lg` 1025px (desktop). Figma has Desktop and Mobile only.
-- **Motion** (code practice, not in Figma yet): color transitions 200ms (buttons 300ms); client logo fades
-  800ms every 2s; everything respects reduced motion.
+- **Text colors**: `text`, `text-muted`, `text-subtle`, `text-error`, `text-on-accent`, `text-inverse`,
+  `text-inverse-muted`, `text-inverse-subtle`.
+- **Backgrounds**: `bg`, `bg-alt`, `bg-inverse`, `bg-inverse-alt`, `bg-inverse-alt-hover`, `accent`.
+- **Borders and focus**: `border`, `border-medium`, `border-strong`, `border-control` (fields, 3:1), `border-error`,
+  `border-inverse`, `border-inverse-strong`, `focus`, `focus-inverse`.
+- **Spacing** (desktop / tablet / mobile px): `3xs` 4, `2xs` 8, `xs` 12, `sm` 16, `md` 20, `lg` 24 (same in all modes),
+  `xl` 32/28/28, `2xl` 48/40/32, `3xl` 64/48/40, `4xl` 80/64/48, `5xl` 96/72/56, `6xl` 128/96/64, `7xl` 160/120/80.
+- **Section spacing** (above and below each section): `section-space-sm` (= `3xl`) between two sections with the same
+  background, `section-space-md` (= `5xl`, the default) when the background changes or there is a dividing line,
+  `section-space-lg` (= `7xl`) for highlights.
+- **Text styles** (Geist, Regular unless noted; px desktop / tablet / mobile):
+
+  | Style | Size | Line height | Tracking | Use |
+  |---|---|---|---|---|
+  | `t-display-xl` | 84/64/48 | 90% | -5% | Full-width banner title |
+  | `t-display-lg` | 68/52/40 | 100% | -4% | Page H1 |
+  | `t-heading-xl` | 52/42/34 | 110% | -2% | Section title |
+  | `t-heading-md` | 32/28/24 | 120% | 0 | Card or step title |
+  | `t-heading-sm` | 24/24/22 | 130% | 0 | Section subtitle, article H3 |
+  | `t-heading-xs` | 20 | 132% | 0 | Case title, small titles |
+  | `t-body-md` | 18 | 150% | 0 | Lead, quotes, questions |
+  | `t-body-sm`, `t-body-sm-medium` | 16 | 150% | 0 | Base text (Medium: emphasis) |
+  | `t-label` | 16, uppercase | 120% | 0 | Column titles, mobile menu |
+  | `t-nav` | 14, uppercase | 120% | 0 | Main menu, language |
+  | `t-button-lg` / `t-button-md` | 16 / 14, Medium, uppercase | 120% | 0 | Large button / small and medium button, links |
+  | `t-caption`, `t-caption-medium` | 14 | 120% | 0 | Navigation, numbering (Medium: carousel counter) |
+  | `t-eyebrow` | 12, uppercase | 120% | 0 | Eyebrow, tags, numbers |
+
+- **Radius**: square corners; `radius-full` only for Tag, FilterTag and small author photos.
 
 ## Foundations
 
-- **Agreed Figma decisions** (2026-11-09): focus = hover look, no outline (custom `hover` variant in
-  `global.css`); form fields/checkbox: `border-border` at rest, `border-border-strong` on focus; hover
-  backgrounds use `bg-alt-hover` / `bg-inverse-alt-hover`; dimmed hover = `opacity-(--opacity-hover)`.
-- **Tokens** (`src/styles/tokens.css`): Figma variables collection, Geist font. Tailwind defaults are reset;
-  `--spacing-0` exists so zero utilities (`inset-0`, `top-0`, `min-h-0`) are generated.
-- **Text styles**: always the project `t-*` utilities, no fluid type (production uses clamp(); Figma will be
-  aligned later).
-- **Layout**: `wrapper` (max width `--wrapper-max` in `global.css`), gutter 1/2/4rem (mobile / ≥768px /
-  ≥1025px; Figma `layout-gutter` Mobile 16 / Desktop 64, no tablet mode); `lg` = 1025px;
-  `--header-height` 5rem (80px, as Figma) at every width (used by the header, drawer, sticky TOC and heading
-  `scroll-margin-top`).
+- **Layout**: `wrapper` (content max 1440px, `layout-container-max`), gutter 24 / 32 / 48px (mobile / tablet /
+  desktop). Desktop grid: 12 columns, 24px gap.
+- **Breakpoints**: `md` 768px (Tablet mode), `lg` 1025px (Desktop mode).
+- **Focus** (decision 0015): 2px ring, 4px from the element, `focus` on light and `focus-inverse` on dark; on fields
+  and checkboxes the ring touches the border. FormRow marks focus with a thicker black bottom line instead.
+- **Type**: sizes change at the breakpoints, no fluid type (decision 0006).
+- **Motion** (code practice, not in Figma): color transitions 200ms (buttons 300ms). Sectors advance every 5s.
+- **Carousels**: desktop shows 2 whole cases, card width `(container - 24) / 2`, or 3 whole articles,
+  `(container - 48) / 3`, with the next one peeking; mobile and tablet use 300px cards 12px apart.
 
-## Components and sections (current implementation)
+## Working in Figma (Plugin API)
 
-- **Header**: follows the **Figma Header** set (`1268:15100`, decision 0010). The current code was built
-  replicating production and still has to be aligned with Figma (see `docs/roadmap.md`). Today: sticky; logo
-  108/124/136px (136 = Figma Logo); segmented language switcher `ES · CA · EN` (same height as the medium
-  Contact button); dark by default (text `text-inverse`, as the Figma Header), **light on blog, contact and
-  service pages** (`headerSurface="light"`; colors in `header-theme.ts`). Mega menu: category tabs (hover/click/arrow keys), services, "Ver …", 4:5
-  image with crop position from ACF. ≤1024px: left drawer with level navigation, "Volver", scroll lock,
-  CTA "Hablemos de tu proyecto".
-- **Footer**: Figma design; service columns come from the `primary` menu's Servicios subtree + `footer` menu
-  ("About") + `legal` menu; same logo size as the header; social tiles and "Ask AI" buttons in
-  `components/site/`.
-- **Blog** (Figma ArchivoBlog 2034:3381, ArtículoBlog v3.3 2034:823): archive with category pills and
-  2-column cards; article with categories, reading time, author byline (Gravatar, optimized at build),
-  TOC from h2 (12px between items, sticky below the header, scrolls if too tall), TL;DR, Prose content,
-  FAQ accordion + `FAQPage` JSON-LD, **CtaBanner**, related insights (same category first). No featured images.
-- **CtaBanner** is shared: articles (and cases later) pass ACF copy (default copy `cta.*` in `ui.ts` when
-  empty; button fixed → Contact); Astro pages pass their own copy.
-- **Contact** (Figma Contact_dk_v3 2034:8559): static page; the form posts to the `contact` Astro Action.
-  Kept simple on purpose: honeypot + server validation only, no captcha until spam shows up. Email provider
-  not chosen: `lib/contact/notify.ts` prints to the terminal in dev and fails (form shows the email address)
-  in production. Client logos: 10 production PNGs, 4 slots, slots change in shuffled rounds every 2s (800ms
-  fades; static with reduced motion). FAQs: production ES copy, CA/EN translated (pending review). Map:
-  lazy-loaded Google Maps embed.
+- Build components bound to the existing variables and text styles; library changes are reviewed step by step by the
+  tech lead.
+- Pass the resolved variable value as the fallback color in `setBoundVariableForPaint` (a black fallback can
+  render black).
+- `setProperties` on an INSTANCE_SWAP with the component it already shows resets nested overrides: create
+  fresh instances instead.
+- Overriding `textCase` or `textDecoration` detaches the text style (`t-label`, `t-nav`, `t-eyebrow` and `t-button-*`
+  already include uppercase).

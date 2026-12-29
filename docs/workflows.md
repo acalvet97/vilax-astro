@@ -9,7 +9,7 @@ developer who runs them ("the developer" below).
 |---|---|---|
 | Tech lead | Albert | Architecture and decision records, WordPress content model (fields, taxonomies, menus, ACF groups), mu-plugin uploads, Figma component library, final review and merge of pull requests |
 | Developers | VILAX team | Tasks: pages, components, fixes, docs. Open pull requests for review |
-| Designers | VILAX team | Figma designs in "VILAX WEB ASTRO"; approve the frames that can be implemented |
+| Designers | VILAX team | Figma designs in "VILAX ASTRO"; approve the frames that can be implemented |
 | Editors | VILAX team | Content in WordPress (posts, authors, categories, menus), following `docs/wordpress/` |
 
 Anyone can propose a change to the architecture, the content model or these rules; the tech lead decides.
@@ -28,9 +28,9 @@ Anyone can propose a change to the architecture, the content model or these rule
 
 - Tasks are assigned by the tech lead. There is no issue tracker for now (Linear may be added later).
 - Acceptance criteria come from the task description plus, for visual work, the approved Figma frame in
-  "VILAX WEB ASTRO" (page "Dissenys per maquetar · Sistema" and the component library; not "Dissenys en procés").
+  "VILAX ASTRO" (what counts as approved: `docs/design-system.md` → Figma file).
 - If the task has no clear criteria, or visual work has no approved Figma frame, ask before starting. Pages
-  without a Figma design are not built (e.g. the author page waits for its design).
+  without a Figma design are not built (e.g. the legal pages wait for theirs).
 - Agents restate the criteria briefly before implementing, so the developer can correct them.
 - Before starting, check `docs/roadmap.md` and the open pull requests so two people don't work on the same thing.
 
@@ -150,11 +150,11 @@ value through the wrong token is a finding (major).
 
 ### Viewports
 
-- Always 375px (mobile) and 1440px (desktop).
+- Always 375px (mobile), 768px (tablet mode of the tokens) and 1440px (desktop).
 - Also the width of each approved Figma frame when it differs: compare a 1920px frame at 1920px, not against a
   1440px screenshot.
 - 1024px and 1025px (both sides of the `lg` breakpoint) when the header, the navigation or any `lg:` change is
-  affected; 768px when an `md:` change is affected.
+  affected.
 
 ## Keeping the docs in sync
 

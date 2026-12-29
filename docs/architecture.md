@@ -1,7 +1,7 @@
 # Architecture
 
 Rebuild of **www.vilax.es** (today: WordPress + Elementor Pro + WPML + ACF + Yoast) as a **static Astro 7
-site** with a **headless WordPress**. The goal is the same website as production, built with the Figma 2026
+site** with a **headless WordPress**. The goal is the content and URLs of production with the redesign in the Figma
 design system.
 
 ## Stack

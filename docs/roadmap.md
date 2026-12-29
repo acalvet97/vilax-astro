@@ -2,9 +2,12 @@
 
 Project status and next steps. Update it when a step is done or plans change.
 
-## Status (2026-12-18)
+## Status (2026-12-29)
 
-Done (merged into `main`):
+The site is being rebuilt on the new Figma file "VILAX ASTRO" (decision 0014). What was built before (header, blog,
+contact) works, but follows the previous design until its phase below.
+
+Done (merged into `main`, previous design):
 
 - Foundation: tokens, layout, i18n route map, WordPress loaders + mocks, SEO component, link checker.
 - Header (mega menu, mobile drawer, language switcher), footer.
@@ -25,27 +28,47 @@ Yoast title separator `|`, fill CTA fields.
 
 ## Next steps
 
-0. Align the header (desktop, mega menu, dropdown, mobile drawer) with the Figma Header set `1268:15100`
-   (decision 0010). Waiting for the header redesign in Figma. Known bug: at 1025px the Contact button and
-   the language switcher overflow by ~40px (the page scrolls sideways).
-1. Blog: author pages (wait for Figma) or temporary redirects of `/author/…`; RSS feed (`/feed/`,
-   `/en/feed/`); full build against WordPress; visual review (mobile is not designed).
-2. Astro-owned pages: Home, services (6 categories + sub-services), about, contact, legal.
-3. Case studies (`casos` CPT, taxonomies tipo_de_caso/sector/area/servicio/target), hosting + rebuild
-   webhook, contact email provider, draft previews.
-4. Migration: 78 ES posts + EN translations, authors, categories, Yoast meta, inline images. Production posts
+Small pull requests, one branch each. Every phase deletes the components and styles it replaces, after checking that
+nothing imports them. Node IDs: `docs/design-system.md`.
+
+1. **Foundation**: tokens with three modes and text styles, focus ring (0015), Button, IconTile, header with mega menu
+   and drawer (0016), footer, new `ui/` components, shared scripts for carousels and automatic motion. Fixes the
+   header overflow at 1025px (~40px).
+2. **Home**: its sections, CasesCarousel (mock cases until phase 5), InsightsCarousel, CtaBanner.
+3. **Services**: Servicio and Área templates. First Webs Corporativas, Paid Media and Performance Marketing (copy in
+   Figma), then the other services and areas by area, with production copy.
+4. **Insights and Contact**: list, category and article with the new design, author pages (new), search, CtaCard; Contact
+   with the new form. RSS feed (`/feed/`, `/en/feed/`) and a full build against WordPress.
+5. **Cases** (0017): post type and fields in WordPress (tech lead), then listing with filters and the two templates.
+6. **Locations** (0018): post type, taxonomies and fields in WordPress (tech lead), import of the production content,
+   template.
+7. **Pages waiting for an approved design**: About, Trabaja con nosotros, legal pages, 404.
+8. **Migration**: 78 ES posts + EN translations, authors, categories, Yoast meta, inline images. Production posts
    are Gutenberg blocks inside an Elementor single template; their TL;DR/FAQs come from ACF (Dynamic Content
-   for Elementor): confirm field names match "Artículos Insights". Redirects: `/category/contenido/` →
-   `/insights/`, `/category/seo/` → SEO service page, hidden default categories, Yoast sitemaps, author pages,
-   feeds if not kept, `/en/web-developement/…` → `/en/web-development/…` (production typo, fixed in the new
-   site).
-5. Before launch: `src/integrations/planned-pages.ts` empty (every linked page built, or its link removed); decide the per-service CPTs (`agencia-seo`, …);
-   service pages use the light header.
+   for Elementor): confirm field names match "Artículos Insights". Check the counts first: on 2026-12-29 the production
+   sitemap also lists Catalan posts. Redirects: `/category/contenido/` → `/insights/`, `/category/seo/` → SEO service
+   page, hidden default categories, Yoast sitemaps, feeds if not kept, `/en/web-developement/…` →
+   `/en/web-development/…` (production typo, fixed in the new site).
+9. **Before launch**: hosting + rebuild webhook, contact email provider, draft previews;
+   `src/integrations/planned-pages.ts` empty (every linked page built, or its link removed); every URL in the
+   production sitemaps exists or redirects.
 
-## Open minor issues
+## Open questions
 
-- Large buttons are 51.2px tall vs 53px in Figma: Figma counts the 1px border in the size, `Button.astro` draws
-  it as an inset ring. Affects every button: decide which one is right.
-- `text-muted` (#414141 in Figma, #5a5a5a in code) and `t-heading-sm` line height (1.32 in Figma, 1.2 in code):
-  confirm the right values with design, then align the tokens or Figma.
-- Figma "Trabaja con nosotros" (2034:8489): the "Experiencia" field shows "Teléfono de contacto" as placeholder.
+Decide before the phase in brackets:
+
+- [2] A pause button for automatic motion (WCAG 2.2.2: anything that moves longer than 5 seconds can be paused; hover and
+  focus may not be enough on touch screens).
+- [3] Where service videos are hosted.
+- [4] WordPress fields for the FAQ title of an article and the author's quote; where "Añadir como fuente" links to.
+- [6] About 34 production URLs in `motion-graphics`, `videomarketing` and `fotografia-marketing` don't look like
+  locations: keep or redirect.
+
+## To fix or add in Figma
+
+- Footer: "Estrategia y Growth" appears twice and Brand Experience is missing; "Producto Digital" vs "Desarrollo Web"
+  elsewhere; year 2025; content wider than the 1440px container. Until then the columns come from the menu, the year is
+  automatic and the width follows Figma.
+- Address: "C/ Sant Climent 34" (footer) vs "Ctra. de Sant Climent, 34" (Contacto).
+- Paid Media: PartnerStrip comes after the cases on desktop and before them on mobile (the code uses the desktop order).
+- Missing: open mega menu and mobile submenus, form sending and success states, empty results of search and filters.

@@ -23,7 +23,7 @@ Ask the tech lead for:
 | Access | Why |
 |---|---|
 | GitHub repo `acalvet97/vilax-astro` (collaborator) | Clone, push branches, open pull requests |
-| Figma file "VILAX WEB ASTRO" (`lGA43mUhbfRsDzOPQpNZfS`) | Designs and component library (view for developers, edit for designers) |
+| Figma file "VILAX ASTRO" (`ApPqvsOYopHJrV7zmD39IF`) | Designs and component library (view for developers, edit for designers) |
 | WordPress staging (https://vilaxheadless.staging.vilax.es/wp-admin/) | Only if you edit content or need to check fields; not needed to run the site |
 
 The `.env` file only needs `WP_GRAPHQL_URL` (public endpoint, in `.env.example`); no secrets are needed today.
@@ -95,7 +95,7 @@ session in the project, and ask it to run these four checks (read-only: nothing 
 
 | # | Check | Ask the agent to… | Passes when |
 |---|---|---|---|
-| 1 | Figma | Take a screenshot of the Button component (node `2124:27`) in file `lGA43mUhbfRsDzOPQpNZfS` | It shows the Button variants |
+| 1 | Figma | Take a screenshot of the Button component (node `10:188`) in file `ApPqvsOYopHJrV7zmD39IF` | It shows the Button variants |
 | 2 | Astro Docs | Search the Astro docs MCP for "content loaders" and summarize the answer | The Astro Docs MCP returns a successful search result, and the agent summarizes it with at least one source URL returned by the tool. |
 | 3 | Playwright | Open `http://localhost:4321/` at 375px wide and take a screenshot | The home page renders; the file is in `.playwright-mcp/` |
 | 4 | GitHub | Run `gh auth status` and `gh pr list --repo acalvet97/vilax-astro` | It shows your logged-in account and the PR list (empty is fine) |
