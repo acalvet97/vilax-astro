@@ -8,7 +8,7 @@ existing code when something isn't covered here, and add the rule here when you 
 - **Design tokens**: `src/styles/tokens.css` mirrors the Figma variables collection
   (file `ApPqvsOYopHJrV7zmD39IF`, "VILAX ASTRO"). Tailwind's default palette/spacing/type scale is reset:
   use only tokens (`text-text-muted`, `bg-bg-inverse`, `p-xl`, `gap-sm`…) and the Figma text
-  styles as utilities (`t-display-xl`, `t-heading-lg`, `t-body-md`, `t-label`, `t-caption`…). Token catalog:
+  styles as utilities (`t-display-xl`, `t-heading-xl`, `t-body-md`, `t-label`, `t-caption`…). Token catalog:
   `docs/design-system.md`.
   **Arbitrary values**: never for colors, spacing or typography. Allowed only for Figma dimensions that have
   no token (e.g. `w-[49.375rem]`, `h-[2px]`, `grid-cols-[minmax(0,925fr)_minmax(0,520fr)]`, `aspect-[4/5]`),
@@ -31,7 +31,9 @@ existing code when something isn't covered here, and add the rule here when you 
 - **Responsive tokens**: spacing and `t-*` sizes change by themselves at `md` and `lg`, as the Figma modes. Don't pair
   text styles or spacing per breakpoint (`t-heading-xl lg:t-display-lg`) unless Figma really uses another style.
 - **Focus**: a visible ring on `:focus-visible` for everything interactive (decision 0015, values in
-  `docs/design-system.md` → Foundations). Never remove it without an equivalent indicator.
+  `docs/design-system.md` → Foundations). Never remove it without an equivalent indicator. `global.css` draws it: components
+  add nothing, except `focus-ring-inverse` on every dark surface (`focus-ring-base` on a light one inside it). `hover:` is
+  mouse only. A container with `overflow` needs at least 6px of inner padding, or it clips the ring.
 - **Motion**: color changes use `transition-colors duration-200` (buttons `duration-300`). Anything that moves
   or fades by itself respects reduced motion (`motion-reduce:` classes, or `prefers-reduced-motion` in scripts).
 

@@ -1,51 +1,34 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
-/*
- * Keyboard focus looks like hover (Figma rule: no focus outline). Every `hover:`
- * utility also applies on :focus-visible, so components don't repeat
- * `focus-visible:` classes. Mouse hover stays limited to devices that can hover.
- */
-@custom-variant hover {
-  @media (hover: hover) {
-    &:hover {
-      @slot;
-    }
-  }
-  &:focus-visible {
-    @slot;
-  }
-}
-
-/*
- * Page wrapper: content is at most 1440px wide (Figma) and centered, with side
- * padding (gutter) of 1rem on mobile, 2rem on tablet and 4rem on desktop.
- * Full-bleed backgrounds go on an outer element; the content goes inside a
- * `wrapper`.
- */
 :root {
-  --wrapper-max: 90rem; /* 1440px of content */
-  --gutter: var(--spacing-sm); /* 1rem */
-  /* Height of the sticky header bar (Figma Header: 80px at every width): used by
-     the header itself, sticky elements below it and anchor scroll offsets. */
+  /* Height of the sticky header bar: used by the header itself, sticky elements
+     below it and anchor scroll offsets. */
   --header-height: 5rem;
 }
-@media (width >= 48rem) {
-  :root {
-    --gutter: var(--spacing-xl); /* 2rem */
-  }
-}
-@media (width >= 64.0625rem) {
-  :root {
-    --gutter: var(--spacing-3xl); /* 4rem */
-  }
-}
 
+/*
+ * Page wrapper: content is at most 1440px wide (Figma layout-container-max) and
+ * centered, with the layout-gutter on the sides. Full-bleed backgrounds go on an
+ * outer element; the content goes inside a `wrapper`.
+ */
 @utility wrapper {
   width: 100%;
-  max-width: calc(var(--wrapper-max) + 2 * var(--gutter));
+  max-width: calc(var(--layout-container-max) + 2 * var(--layout-gutter));
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: var(--layout-gutter);
+}
+
+/*
+ * Color of the focus ring for everything inside (decision 0015). Light is the
+ * default: put `focus-ring-inverse` on dark surfaces, and `focus-ring-base` on a
+ * light surface inside a dark one.
+ */
+@utility focus-ring-base {
+  --focus-color: var(--color-focus);
+}
+@utility focus-ring-inverse {
+  --focus-color: var(--color-focus-inverse);
 }
 
 @layer base {
@@ -60,9 +43,19 @@
     @apply t-body-sm;
   }
 
-  /* No focus outline: focus shows as the hover look (see the `hover` variant above);
-     form fields change their border color on focus. */
+  /* Set on every element, not only on focus: transition-colors also animates the outline,
+     and the ring would fade in from the text color. */
+  * {
+    outline-color: var(--focus-color, var(--color-focus));
+  }
+
   :focus-visible {
-    outline: none;
+    outline: var(--focus-width) solid var(--focus-color, var(--color-focus));
+    outline-offset: var(--focus-offset);
+  }
+
+  /* On fields and checkboxes the ring touches the border. */
+  :is(input, textarea, select):focus-visible {
+    outline-offset: 0;
   }
 }

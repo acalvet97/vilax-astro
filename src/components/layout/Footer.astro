@@ -40,10 +40,10 @@ const columns: Column[] = [
 const year = new Date().getFullYear();
 
 const linkClass = 'hover:text-text-inverse-muted';
-const headingClass = 't-caption lg:t-label uppercase text-text-subtle';
+const headingClass = 't-caption uppercase text-text-inverse-subtle lg:t-label';
 ---
 
-<footer class="bg-bg-inverse text-text-inverse">
+<footer class="bg-bg-inverse text-text-inverse focus-ring-inverse">
   <div class="wrapper flex flex-col gap-3xl py-3xl lg:grid lg:grid-cols-4 lg:gap-md lg:py-6xl">
     <!-- Left column: brand, contact, social, Ask AI -->
     <div class="flex flex-col gap-3xl lg:justify-between">
@@ -102,7 +102,7 @@ const headingClass = 't-caption lg:t-label uppercase text-text-subtle';
           }
         </ul>
       </nav>
-      <p class="t-caption lg:t-body-sm text-text-subtle">{year} © {site.name}. {t('footer.rights')}</p>
+      <p class="t-caption lg:t-body-sm text-text-inverse-subtle">{year} © {site.name}. {t('footer.rights')}</p>
     </div>
   </div>
 </footer>

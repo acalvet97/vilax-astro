@@ -33,10 +33,11 @@ const t = useTranslations(locale);
             aria-selected={i === 0 ? 'true' : 'false'}
             tabindex={i === 0 ? 0 : -1}
             class:list={[
-              't-heading-md relative text-left text-text-subtle transition-colors duration-200',
+              't-heading-md relative text-left transition-colors duration-200',
+              theme.muted,
               theme.hoverFg,
               theme.selectedFg,
-              // Yellow triangle marker on the selected tab and on hover/focus
+              // Yellow triangle marker on the selected tab and on hover
               'before:absolute before:top-1/2 before:-left-sm before:h-[0.6rem] before:w-[0.4rem] before:-translate-y-1/2 before:bg-accent before:[clip-path:polygon(0_0,100%_50%,0_100%)]',
               'before:hidden aria-selected:before:block hover:before:block',
             ]}
@@ -64,7 +65,8 @@ const t = useTranslations(locale);
                     item={link}
                     currentPath={currentPath}
                     class:list={[
-                      't-heading-sm text-text-subtle transition-colors duration-200',
+                      't-heading-sm transition-colors duration-200',
+                      theme.muted,
                       theme.hoverFg,
                       theme.currentFg,
                     ]}
@@ -75,7 +77,7 @@ const t = useTranslations(locale);
             {group.href && (
               <a
                 href={group.href}
-                class:list={['t-label inline-flex items-center gap-3xs uppercase transition-colors duration-200', theme.hoverMuted]}
+                class:list={['t-label inline-flex items-center gap-3xs transition-colors duration-200', theme.hoverMuted]}
               >
                 {t('nav.see')} {group.label}
                 <Icon name="ri:arrow-right-s-line" class="size-md" aria-hidden="true" />

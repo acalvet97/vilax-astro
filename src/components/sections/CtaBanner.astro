@@ -2,7 +2,7 @@
 /**
  * CTA band (Figma component "CtaBanner" on "Components · Sections", 2151:211): dark band
  * with a dotted world map. Figma has desktop only; the mobile layout (stacked, py-4xl,
- * t-heading-lg title) is the agreed behavior, kept from production.
+ * t-heading-xl title) is the agreed behavior, kept from production.
  * Reused across the site; only eyebrow, title and text change:
  *   - blog articles (and cases later): ACF group "CTA" (`cta { eyebrow title text }`)
  *   - Astro-owned pages (services, landings): copy from each page's own content
@@ -29,7 +29,7 @@ const title = copy.title || t('cta.title');
 const text = copy.text || t('cta.text');
 ---
 
-<section aria-labelledby="cta-banner-title" class="relative overflow-hidden bg-bg-inverse">
+<section aria-labelledby="cta-banner-title" class="relative overflow-hidden bg-bg-inverse focus-ring-inverse">
   <!-- Decorative map: same position as in Figma (x=767 at 1920px = 193px left of the center, y=-110px) -->
   <img
     src={mapDots.src}
@@ -45,12 +45,12 @@ const text = copy.text || t('cta.text');
   <div class="wrapper relative flex flex-col gap-2xl py-4xl lg:flex-row lg:items-center lg:justify-between lg:py-7xl">
     <div class="flex max-w-[49.375rem] flex-col gap-lg">
       <div class="flex flex-col gap-sm">
-        <p class="t-label uppercase text-accent">{eyebrow}</p>
-        <h2 id="cta-banner-title" class="t-heading-lg text-text-inverse-muted lg:t-heading-xl">
+        <p class="t-label text-accent">{eyebrow}</p>
+        <h2 id="cta-banner-title" class="t-heading-xl text-text-inverse-muted">
           {title}
         </h2>
       </div>
-      <p class="t-body-lg max-w-[45.9375rem] text-text-inverse-muted">{text}</p>
+      <p class="t-body-md max-w-[45.9375rem] text-text-inverse-muted">{text}</p>
     </div>
 
     <Button href={getRoutePath('contact', locale)} surface="dark" class="shrink-0 self-start lg:self-auto">

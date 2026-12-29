@@ -34,6 +34,7 @@ nothing imports them. Node IDs: `docs/design-system.md`.
 1. **Foundation**: tokens with three modes and text styles, focus ring (0015), Button, IconTile, header with mega menu
    and drawer (0016), footer, new `ui/` components, shared scripts for carousels and automatic motion. Fixes the
    header overflow at 1025px (~40px).
+   - Done: tokens, text styles, focus ring.
 2. **Home**: its sections, CasesCarousel (mock cases until phase 5), InsightsCarousel, CtaBanner.
 3. **Services**: Servicio and Área templates. First Webs Corporativas and Paid Media (approved copy in
    Figma) and Performance Marketing (production copy: its Figma text is a template example), then the other services
@@ -75,4 +76,5 @@ None of these block the code: for menus, contact details and texts the owners in
 - Address: "C/ Sant Climent 34" (footer) vs "Ctra. de Sant Climent, 34" (Contacto). The code uses
   `src/config/site.ts`.
 - Paid Media: PartnerStrip comes after the cases on desktop and before them on mobile (the code uses the desktop order).
+- Artículo: H3 uses `t-heading-xs`, but Foundations says article H3 is `t-heading-sm` (the code follows Foundations).
 - Missing: open mega menu and mobile submenus, form sending and success states, empty results of search and filters.

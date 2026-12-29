@@ -13,7 +13,7 @@ import AuthorByline from './AuthorByline.astro';
 type Props = {
   card: PostCard;
   locale: Locale;
-  /** `archive`: 40px title, subtle meta. `related`: 32px title, muted meta. */
+  /** `archive`: subtle meta. `related`: muted meta. */
   variant?: 'archive' | 'related';
   headingLevel?: 'h2' | 'h3';
 };
@@ -40,7 +40,7 @@ const archive = variant === 'archive';
         )
       }
     </p>
-    <Heading class:list={[archive ? 't-heading-md lg:t-heading-lg' : 't-heading-md']}>
+    <Heading class="t-heading-md">
       <a href={card.path} class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4">
         {card.title}
       </a>

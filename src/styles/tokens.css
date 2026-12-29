@@ -1,20 +1,20 @@
 /*
- * VILAX design tokens — mirror of the Figma variables collection
- * (file lGA43mUhbfRsDzOPQpNZfS, "VILAX WEB ASTRO").
+ * VILAX design tokens — mirror of the Figma variables
+ * (file ApPqvsOYopHJrV7zmD39IF, "VILAX ASTRO", page Foundations 9:140).
  *
  * Naming follows Figma 1:1, mapped to Tailwind v4 theme namespaces:
- *   Figma --color-text        → --color-text        → text-text, bg-text, border-text
- *   Figma --space-xl          → --spacing-xl        → p-xl, gap-xl, mt-xl
- *   Figma --font-size-5xl     → --text-5xl          → text-5xl
- *   Figma --radius-full       → --radius-full       → rounded-full
- *   Figma text style t-*      → @utility t-*        → t-heading-xl, t-body-md
+ *   Figma color-text          → --color-text               → text-text, bg-text, border-text
+ *   Figma space-xl            → --spacing-xl               → p-xl, gap-xl, mt-xl
+ *   Figma section-space-md    → --spacing-section-space-md → py-section-space-md
+ *   Figma font-size-5xl       → --text-5xl                 → use the t-* styles instead
+ *   Figma radius-full         → --radius-full              → rounded-full
+ *   Figma text style t-*      → @utility t-*               → t-heading-xl, t-body-md
+ *
+ * Modes: the @theme values are Figma's Mobile mode; the media queries below it set the
+ * Tablet (md, 768px) and Desktop (lg, 1025px) modes. Components don't switch per breakpoint.
  *
  * Tailwind's default palette, spacing scale and type scale are reset on purpose:
- * only design-system values exist. Use an arbitrary value ([…]) only for true one-offs.
- *
- * Checked against a full export of the Figma variables (2026-11-09). Not mirrored yet:
- * the Mobile modes of Tipografía/Espaciado and layout-gutter (pending decision), and the
- * unused font weights light/medium/bold.
+ * only design-system values exist.
  */
 
 @theme {
@@ -33,56 +33,49 @@
   --default-font-family: var(--font-base);
 
   --font-weight-regular: 400;
+  --font-weight-medium: 500;
 
   --text-xs: 0.75rem; /* 12 */
   --text-sm: 0.875rem; /* 14 */
   --text-md: 1rem; /* 16 */
   --text-lg: 1.125rem; /* 18 */
   --text-xl: 1.25rem; /* 20 */
-  --text-2xl: 1.5rem; /* 24 */
-  --text-3xl: 2rem; /* 32 */
-  --text-4xl: 2.5rem; /* 40 */
-  --text-5xl: 3.25rem; /* 52 */
-  --text-6xl: 4rem; /* 64 */
-  --text-7xl: 5rem; /* 80 */
-  --text-8xl: 6rem; /* 96 */
-
-  --leading-none: 1;
-  --leading-tight: 1.1;
-  --leading-snug: 1.2;
-  --leading-normal: 1.5;
-
-  --tracking-tight: -0.02em; /* Figma −2% */
-  --tracking-normal: 0;
+  --text-2xl: 1.375rem; /* 22 */
+  --text-3xl: 1.5rem; /* 24 */
+  --text-5xl: 2.125rem; /* 34 */
+  --text-7xl: 2.5rem; /* 40 */
+  --text-8xl: 3rem; /* 48 */
 
   /* ---------- Color: text ---------- */
   --color-text: #181818;
-  --color-text-muted: #5a5a5a;
-  --color-text-subtle: #848484;
+  --color-text-muted: #414141;
+  --color-text-subtle: #6b6b6b;
+  --color-text-error: #c4281c;
+  --color-text-on-accent: #181818;
   --color-text-inverse: #ffffff;
   --color-text-inverse-muted: #eaeaea;
-  --color-text-on-accent: #181818;
+  --color-text-inverse-subtle: #848484;
 
   /* ---------- Color: background ---------- */
   --color-bg: #ffffff;
   --color-bg-alt: #f3f3f3;
-  --color-bg-highlight: #fffcec;
   --color-bg-inverse: #040404;
   --color-bg-inverse-alt: #2c2c2c;
-  /* Hover backgrounds of elements sitting on bg-alt / bg-inverse-alt (pills, Ask-AI tiles). */
-  --color-bg-alt-hover: #d7d7d7;
   --color-bg-inverse-alt-hover: #414141;
-
-  /* ---------- Color: accent ---------- */
   --color-accent: #ffe843;
 
-  /* ---------- Color: border ---------- */
+  /* ---------- Color: border and focus ---------- */
   --color-border: #d7d7d7;
+  --color-border-medium: #bdbdbd;
   --color-border-strong: #181818;
+  --color-border-control: #848484;
+  --color-border-error: #c4281c;
   --color-border-inverse: #414141;
   --color-border-inverse-strong: #ffffff;
+  --color-focus: #848484;
+  --color-focus-inverse: #bdbdbd;
 
-  /* ---------- Spacing (Figma --space-*) ---------- */
+  /* ---------- Spacing (Figma space-*) ---------- */
   /* 0 is needed for utilities like inset-0, top-0, left-0, min-h-0 (the
      default numeric scale is reset, so Tailwind can't compute "0" otherwise). */
   --spacing-0: 0rem;
@@ -92,13 +85,18 @@
   --spacing-sm: 1rem; /* 16 */
   --spacing-md: 1.25rem; /* 20 */
   --spacing-lg: 1.5rem; /* 24 */
-  --spacing-xl: 2rem; /* 32 */
-  --spacing-2xl: 3rem; /* 48 */
-  --spacing-3xl: 4rem; /* 64 */
-  --spacing-4xl: 5rem; /* 80 */
-  --spacing-5xl: 6rem; /* 96 */
-  --spacing-6xl: 8rem; /* 128 */
-  --spacing-7xl: 10rem; /* 160 */
+  --spacing-xl: 1.75rem; /* 28 */
+  --spacing-2xl: 2rem; /* 32 */
+  --spacing-3xl: 2.5rem; /* 40 */
+  --spacing-4xl: 3rem; /* 48 */
+  --spacing-5xl: 3.5rem; /* 56 */
+  --spacing-6xl: 4rem; /* 64 */
+  --spacing-7xl: 5rem; /* 80 */
+
+  /* Space above and below each section; aliases, so they follow the modes. */
+  --spacing-section-space-sm: var(--spacing-3xl);
+  --spacing-section-space-md: var(--spacing-5xl);
+  --spacing-section-space-lg: var(--spacing-7xl);
 
   /* ---------- Radius ---------- */
   --radius-full: 9999px;
@@ -107,103 +105,180 @@
      md = tablet from 768px; lg = desktop from 1025px (same switch point as the
      production header: ≤1024px uses the mobile menu). Others: Tailwind defaults. */
   --breakpoint-lg: 64.0625rem;
+
+  /* ---------- Previous design ----------
+     Not in the new Figma file. Delete with the last component that uses it. */
+  --color-bg-alt-hover: #d7d7d7; /* blog/TagList.astro */
 }
 
-/*
- * Border widths (Figma --border-width-*). Tailwind has no theme namespace for
- * these: use `border` (1px = default) and `border-4` (= thick).
- * Opacity (Figma collection "Opacidad"): no theme namespace either; use
- * `opacity-(--opacity-hover)`.
- */
+/* Figma variables without a Tailwind namespace. Border width: `border` (1px). */
 :root {
+  --layout-container-max: 90rem; /* 1440 */
+  --layout-gutter: 1.5rem; /* 24 */
   --border-width-default: 1px;
-  --border-width-thick: 4px;
-  --opacity-hover: 0.8;
+  --focus-width: 2px;
+  --focus-offset: 4px;
+
+  /* Previous design, as above. */
+  --border-width-thick: 4px; /* content/Prose.astro */
+  --opacity-hover: 0.8; /* ui/IconTile.astro */
+}
+
+/* ---------- Tablet mode ---------- */
+@media (width >= 48rem) {
+  :root {
+    --text-2xl: 1.5rem; /* 24 */
+    --text-3xl: 1.75rem; /* 28 */
+    --text-5xl: 2.625rem; /* 42 */
+    --text-7xl: 3.25rem; /* 52 */
+    --text-8xl: 4rem; /* 64 */
+
+    --spacing-2xl: 2.5rem; /* 40 */
+    --spacing-3xl: 3rem; /* 48 */
+    --spacing-4xl: 4rem; /* 64 */
+    --spacing-5xl: 4.5rem; /* 72 */
+    --spacing-6xl: 6rem; /* 96 */
+    --spacing-7xl: 7.5rem; /* 120 */
+
+    --layout-gutter: 2rem; /* 32 */
+  }
+}
+
+/* ---------- Desktop mode ---------- */
+@media (width >= 64.0625rem) {
+  :root {
+    --text-3xl: 2rem; /* 32 */
+    --text-5xl: 3.25rem; /* 52 */
+    --text-7xl: 4.25rem; /* 68 */
+    --text-8xl: 5.25rem; /* 84 */
+
+    --spacing-xl: 2rem; /* 32 */
+    --spacing-2xl: 3rem; /* 48 */
+    --spacing-3xl: 4rem; /* 64 */
+    --spacing-4xl: 5rem; /* 80 */
+    --spacing-5xl: 6rem; /* 96 */
+    --spacing-6xl: 8rem; /* 128 */
+    --spacing-7xl: 10rem; /* 160 */
+
+    --layout-gutter: 3rem; /* 48 */
+  }
 }
 
 /* ---------- Text styles (Figma t-*) ---------- */
 
 @utility t-display-xl {
   font-size: var(--text-8xl);
-  line-height: var(--leading-none);
-  letter-spacing: var(--tracking-tight);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
   font-weight: var(--font-weight-regular);
 }
+
 @utility t-display-lg {
   font-size: var(--text-7xl);
-  line-height: var(--leading-none);
-  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+  letter-spacing: -0.04em;
   font-weight: var(--font-weight-regular);
 }
-@utility t-display-sm {
-  font-size: var(--text-6xl);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  font-weight: var(--font-weight-regular);
-}
+
 @utility t-heading-xl {
   font-size: var(--text-5xl);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   font-weight: var(--font-weight-regular);
 }
-@utility t-heading-lg {
-  font-size: var(--text-4xl);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
-  font-weight: var(--font-weight-regular);
-}
+
 @utility t-heading-md {
   font-size: var(--text-3xl);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
+  letter-spacing: 0;
   font-weight: var(--font-weight-regular);
 }
+
 @utility t-heading-sm {
   font-size: var(--text-2xl);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
+  line-height: 1.3;
+  letter-spacing: 0;
   font-weight: var(--font-weight-regular);
 }
-@utility t-lead {
-  font-size: var(--text-2xl);
-  line-height: var(--leading-normal);
-  letter-spacing: var(--tracking-normal);
-  font-weight: var(--font-weight-regular);
-}
-@utility t-body-lg {
+
+@utility t-heading-xs {
   font-size: var(--text-xl);
-  line-height: var(--leading-normal);
-  letter-spacing: var(--tracking-normal);
+  line-height: 1.32;
+  letter-spacing: 0;
   font-weight: var(--font-weight-regular);
 }
+
 @utility t-body-md {
   font-size: var(--text-lg);
-  line-height: var(--leading-normal);
-  letter-spacing: var(--tracking-normal);
+  line-height: 1.5;
+  letter-spacing: 0;
   font-weight: var(--font-weight-regular);
 }
+
 @utility t-body-sm {
   font-size: var(--text-md);
-  line-height: var(--leading-normal);
-  letter-spacing: var(--tracking-normal);
+  line-height: 1.5;
+  letter-spacing: 0;
   font-weight: var(--font-weight-regular);
 }
+
+@utility t-body-sm-medium {
+  font-size: var(--text-md);
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-medium);
+}
+
 @utility t-label {
   font-size: var(--text-md);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-normal);
+  line-height: 1.2;
+  letter-spacing: 0;
   font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
 }
-@utility t-label-sm {
-  font-size: var(--text-xs);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-normal);
+
+@utility t-nav {
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  letter-spacing: 0;
   font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
 }
+
+@utility t-button-lg {
+  font-size: var(--text-md);
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+}
+
+@utility t-button-md {
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+}
+
 @utility t-caption {
   font-size: var(--text-sm);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-normal);
+  line-height: 1.2;
+  letter-spacing: 0;
   font-weight: var(--font-weight-regular);
+}
+
+@utility t-caption-medium {
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+@utility t-eyebrow {
+  font-size: var(--text-xs);
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
 }

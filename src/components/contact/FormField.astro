@@ -1,8 +1,8 @@
 ---
 /**
  * Form field with the label sitting on the top border (Figma "FormField";
- * design "Formulario", 2034:8593). Light border at rest, strong border on focus
- * (no outline). The error message stays hidden until the form script
+ * design "Formulario", 2034:8593). The focus ring touches
+ * the border (global.css). The error message stays hidden until the form script
  * (src/scripts/contact-form.ts) shows it.
  */
 import { Icon } from 'astro-icon/components';
@@ -24,12 +24,12 @@ const { name, label, error, type = 'text', multiline = false, ...attrs } = Astro
 const id = `contact-${name}`;
 const errorId = `${id}-error`;
 const fieldClass =
-  't-body-md block w-full border border-border bg-bg px-xl py-sm text-text transition-colors duration-200 placeholder:text-text-subtle focus:border-border-strong';
+  't-body-md block w-full border border-border-control bg-bg px-xl py-sm text-text placeholder:text-text-subtle';
 ---
 
 <div>
   <div class="relative">
-    <label for={id} class="t-label-sm absolute top-[-0.5rem] left-[0.625rem] bg-bg px-2xs uppercase">
+    <label for={id} class="t-eyebrow absolute top-[-0.5rem] left-[0.625rem] bg-bg px-2xs">
       {label}
     </label>
     {
