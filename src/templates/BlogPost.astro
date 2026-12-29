@@ -14,6 +14,7 @@ import TableOfContents from '../components/blog/TableOfContents.astro';
 import TagList from '../components/blog/TagList.astro';
 import Prose from '../components/content/Prose.astro';
 import CtaBanner from '../components/sections/CtaBanner.astro';
+import Button from '../components/ui/Button.astro';
 import { site } from '../config/site';
 import { getRoutePath } from '../i18n/routes';
 import { formatDate, useTranslations } from '../i18n/ui';
@@ -106,12 +107,7 @@ const faqSchema = buildFaqJsonLd(data.faqs);
           <h2 id="related-title" class="t-heading-xl">
             {t('blog.related')}
           </h2>
-          <a
-            href={getRoutePath('blog', locale)}
-            class="t-label inline-flex items-center bg-accent px-lg py-xs text-text-on-accent"
-          >
-            {t('blog.viewAll')}
-          </a>
+          <Button href={getRoutePath('blog', locale)}>{t('blog.viewAll')}</Button>
         </div>
         <div class="grid gap-x-md gap-y-3xl md:grid-cols-2 lg:grid-cols-3">
           {relatedCards.map((c) => (

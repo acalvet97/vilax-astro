@@ -121,7 +121,6 @@
 
   /* Previous design, as above. */
   --border-width-thick: 4px; /* content/Prose.astro */
-  --opacity-hover: 0.8; /* ui/IconTile.astro */
 }
 
 /* ---------- Tablet mode ---------- */
