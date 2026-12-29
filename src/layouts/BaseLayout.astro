@@ -16,8 +16,8 @@ type Props = SeoProps & {
   headerSurface?: HeaderSurface;
 };
 
-// Header is dark by default (as in production); blog templates pass 'light'.
-const { headerSurface = 'dark', ...seo } = Astro.props;
+// The header is light on every page; only Home passes 'dark' (decision 0016).
+const { headerSurface = 'light', ...seo } = Astro.props;
 ---
 
 <!doctype html>

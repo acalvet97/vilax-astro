@@ -4,7 +4,12 @@
 :root {
   /* Height of the sticky header bar: used by the header itself, sticky elements
      below it and anchor scroll offsets. */
-  --header-height: 5rem;
+  --header-height: 4.625rem; /* 74px, bottom border included (Figma Header) */
+}
+@media (width >= 48rem) {
+  :root {
+    --header-height: 4.75rem; /* 76px */
+  }
 }
 
 /*

@@ -1,13 +1,14 @@
 /**
- * Header behavior — same as production (wordpress/reference/production-header/vilax-header/assets/js/header.js).
+ * Header behavior (Header.astro, MegaMenu.astro, MobileDrawer.astro).
  *
  * Desktop dropdowns / mega menu ([data-nav-item] = li with button[data-nav-toggle] + panel):
  *   - open on hover (mouse/trackpad only, 200ms delay to close) or click
  *   - close on Escape (focus back to the button), click outside or focus leaving
  *   - mega menu tabs: switch on click, hover or ArrowUp/ArrowDown
  * Mobile panel ([data-drawer]):
- *   - burger opens it on the main level and locks page scroll
- *   - buttons with data-target open a level; "Volver" goes back one level
+ *   - the menu button opens it on the main level and locks page scroll
+ *   - buttons with data-target open a level; "Volver" goes back one level; focus follows
+ *   - Tab stays inside while it is open
  *   - closes with the X, Escape, click outside, or when resizing to desktop
  */
 
@@ -88,6 +89,8 @@ const drawer = document.querySelector<HTMLElement>('[data-drawer]');
 const back = drawer?.querySelector<HTMLButtonElement>('[data-drawer-back]');
 const closeButton = drawer?.querySelector<HTMLButtonElement>('[data-drawer-close]');
 let stack = ['main'];
+// Buttons that opened each level, to return focus to them.
+let openers: HTMLElement[] = [];
 
 function showPanel(key: string) {
   if (!drawer) return;
@@ -100,6 +103,7 @@ function showPanel(key: string) {
 function openDrawer() {
   if (!drawer || !burger) return;
   stack = ['main'];
+  openers = [];
   showPanel('main');
   drawer.hidden = false;
   burger.setAttribute('aria-expanded', 'true');
@@ -122,13 +126,27 @@ if (burger && drawer) {
     if (stack.length > 1) {
       stack.pop();
       showPanel(stack[stack.length - 1]);
+      openers.pop()?.focus();
     }
   });
   drawer.addEventListener('click', (event) => {
     const target = (event.target as Element).closest<HTMLElement>('[data-target]');
     if (target?.dataset.target) {
       stack.push(target.dataset.target);
+      openers.push(target);
       showPanel(target.dataset.target);
+      back?.focus();
+    }
+  });
+  drawer.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const focusable = [...drawer.querySelectorAll<HTMLElement>('a[href], button')].filter((el) => el.offsetParent);
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    const active = document.activeElement;
+    if (event.shiftKey ? active === first || active === drawer : active === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
     }
   });
   desktop.addEventListener('change', (event) => {

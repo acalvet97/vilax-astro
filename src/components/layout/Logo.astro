@@ -1,8 +1,7 @@
 ---
 /**
  * VILAX wordmark (production logo files, tightly cropped, ratio ≈ 4.1:1).
- * Same size everywhere (header, mobile menu, footer):
- * 108px mobile → 124px tablet → 136px desktop (Figma "Logo").
+ * `size` is where it sits: `header` (also the mobile menu, Figma Header 12:214) or `footer`.
  * TODO: replace with an SVG logo when available (sharper, lighter).
  */
 import { Image } from 'astro:assets';
@@ -11,13 +10,19 @@ import logoWhite from '../../assets/brand/logo-white.png';
 
 type Props = {
   color?: 'black' | 'white';
+  size?: 'header' | 'footer';
   /** `eager` only for the header logo (above the fold). */
   loading?: 'eager' | 'lazy';
   class?: string;
 };
 
-const { color = 'black', loading = 'eager', class: className } = Astro.props;
+const { color = 'black', size = 'header', loading = 'eager', class: className } = Astro.props;
 const src = color === 'white' ? logoWhite : logoBlack;
+
+const sizes = {
+  header: 'w-[96px] lg:w-[120px]',
+  footer: 'w-[108px] md:w-[124px] lg:w-[136px]',
+};
 ---
 
 <Image
@@ -27,5 +32,5 @@ const src = color === 'white' ? logoWhite : logoBlack;
   densities={[1, 2]}
   loading={loading}
   fetchpriority={loading === 'eager' ? 'high' : undefined}
-  class:list={['block h-auto w-[108px] md:w-[124px] lg:w-[136px]', className]}
+  class:list={['block h-auto', sizes[size], className]}
 />
