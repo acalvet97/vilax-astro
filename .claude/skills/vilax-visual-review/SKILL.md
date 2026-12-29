@@ -85,6 +85,8 @@ For each difference:
 - Check source *and* computed result: the right value through the wrong token is a finding (major).
 - Assign severity from the shared table. Find the fix: the file and line, and the token, `t-*` style or
   component that should be used.
+- Text: a difference is a finding only against approved copy (a finished page on the Figma page "Pages"). Menus, contact
+  details, posts, cases and template texts in Figma are sample data (AGENTS.md → Sources of truth).
 
 Don't report the same root cause several times: group, and list the affected viewports.
 

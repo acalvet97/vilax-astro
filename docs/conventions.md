@@ -70,7 +70,8 @@ existing code when something isn't covered here, and add the rule here when you 
   `buildPath`, `getRouteAlternates`), UI strings in `src/i18n/ui.ts` (`useTranslations(locale)`), WPML codes in
   `src/i18n/config.ts` (`en` = `en-us` in WPML).
 - **Copy of Astro-owned pages**: `src/content/<page>.ts`, typed, as `Record<Locale, …>` with the 3 languages.
-  The file's comment says where the copy comes from (Figma, production, translated). Interface strings shared
+  Which text to use: AGENTS.md → Sources of truth. The file's comment says where the copy comes from (approved Figma
+  page, production, translated). Interface strings shared
   across pages go in `ui.ts`, site info (address, email, phone, social links) in `src/config/site.ts`.
 
 ## SEO

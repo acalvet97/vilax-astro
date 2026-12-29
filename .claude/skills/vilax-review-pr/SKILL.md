@@ -59,8 +59,8 @@ and section in each finding.
 
 Go through the diff file by file:
 
-- **Decisions**: nothing contradicts an accepted record (e.g. WordPress scope 0002, Figma source of truth 0003,
-  build-time failure policy 0004, Remix icons 0008, header follows Figma 0010). A new architectural choice
+- **Decisions**: nothing contradicts an accepted record (e.g. WordPress scope 0002, Figma source of truth for design 0003 and 0014,
+  build-time failure policy 0004, Remix icons 0008, header and mega menu 0016). A new architectural choice
   without a record is a finding.
 - **Styling**: tokens and `t-*` styles only; no default Tailwind palette/spacing/type, no raw hex/px; arbitrary
   values only in the allowed cases; mobile first; `wrapper`; visible focus ring (decision 0015).

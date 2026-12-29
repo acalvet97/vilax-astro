@@ -1,15 +1,25 @@
 # VILAX website — Astro frontend + headless WordPress
 
 Static Astro site for www.vilax.es. WordPress (WPML + ACF + Yoast + WPGraphQL) is used only for
-blog posts, authors, categories, case studies and location pages (both planned) and navigation menus. All other pages live in Astro. Figma is the source of truth for all visual design decisions.
+blog posts, authors, categories, case studies and location pages (both planned) and navigation menus. All other pages live in Astro. Figma is the source of truth for design only.
 Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`), with translated slugs.
 
 ## Sources of truth
 
-- Design: Figma file "VILAX ASTRO" (`ApPqvsOYopHJrV7zmD39IF`, map in docs/design-system.md): design system,
-  templates and pages. It is the only design source: anything from another Figma file is wrong by default.
-- Architecture: docs/architecture.md.
-- Content: docs/content-model.md and WordPress.
+Each topic has one owner. Figma owns the design, nothing else.
+
+| What | Source of truth |
+|---|---|
+| Design (tokens, components, layout, visual states, motion) | Figma file "VILAX ASTRO" (`ApPqvsOYopHJrV7zmD39IF`, map in docs/design-system.md). The only one for design: a design from another Figma file is wrong by default |
+| Texts of fixed pages (Spanish) | Approved copy: the finished pages on the Figma page "Pages", except obvious placeholders. Pages that aren't there: www.vilax.es. The final text lives in `src/content/` |
+| Catalan and English texts | Production's translation if it still matches the Spanish text; otherwise flag "needs translation" |
+| Posts, authors, categories, cases, locations, menus | WordPress (docs/content-model.md). In Figma they are sample data |
+| Contact details, social links | `src/config/site.ts` |
+| URLs and slugs | `src/i18n/routes.ts` and the WordPress slugs, following production |
+| Architecture, data, SEO, accessibility | docs/ and docs/decisions/ |
+
+- Texts in Figma's Templates, Organisms and smaller components are examples, not copy.
+- When Figma disagrees with the owner of something that isn't design, the owner wins: report the difference.
 - Implementation: https://github.com/acalvet97/vilax-astro.git
 
 ## Before implementing a task
