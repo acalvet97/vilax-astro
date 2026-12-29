@@ -29,15 +29,16 @@ src/
   pages/            index.astro, ca/index.astro, en/index.astro (Home placeholder)
                     contacto.astro, ca/contacte.astro, en/contact.astro
                     [...path].astro → every WordPress-driven blog URL (see lib/blog.ts)
-  templates/        HomePage (placeholder), ContactPage, BlogArchive, BlogPost
+  templates/        HomePage (in progress), ContactPage, BlogArchive, BlogPost
   actions/          index.ts → Astro Actions (`contact`; the only on-demand code)
-  content/          Astro-owned copy: contact.ts (Contact page per locale), clients.ts (client logos)
+  content/          Astro-owned copy: home.ts, contact.ts (page copy per locale), clients.ts (client logos)
   layouts/          BaseLayout (fonts, <Seo>, Header, <main>, Footer; head slot; headerSurface prop)
   components/
     layout/         Header, MegaMenu, MobileDrawer, LanguageSwitcher, Logo, Footer, header-theme.ts
     blog/           PostCard, AuthorByline, TableOfContents, Faqs, TagList, Pagination
     content/        Prose (WordPress HTML, scoped :global styles)
-    sections/       CtaBanner (dark band with dotted map; reusable), ClientLogos (rotating), FaqSection
+    sections/       CtaBanner (dark band with dotted map; reusable), ClientLogos (rotating; goes inside
+                    a `wrapper`), FaqSection, HomeHero (moving project photos, CSS only), HomeAbout
     contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
     ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
                     light/dark; used by the header Contact (medium), CtaBanner and forms),
@@ -59,7 +60,7 @@ src/
                     (timer for anything that moves by itself)
   styles/           tokens.css (Figma variables), global.css (wrapper, focus ring, --header-height)
   integrations/     link-check.ts (broken internal links fail the build), planned-pages.ts (pages linked, not built yet)
-  assets/           brand/ (production logo PNGs), clients/ (production client logos), decor/map-dots.svg
+  assets/           brand/ (production logo PNGs), clients/ (white client logos, trimmed), home/ (hero photos), decor/map-dots.svg
 wordpress/
   mu-plugins/vilax-headless.php   installed on the WP server (wp-content/mu-plugins/)
   acf-json/                       exports of the ACF groups Astro depends on (import in ACF → Tools)
