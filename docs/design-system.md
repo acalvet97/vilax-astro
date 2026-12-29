@@ -129,7 +129,8 @@ changes with the mode (Desktop / Tablet / Mobile), so components don't switch te
 - **Section spacing** (above and below each section): `section-space-sm` (= `3xl`) between two sections with the same
   background, `section-space-md` (= `5xl`, the default) when the background changes or there is a dividing line,
   `section-space-lg` (= `7xl`) for highlights.
-- **Text styles** (Geist, Regular unless noted; px desktop / tablet / mobile):
+- **Text styles** (Geist, Regular unless noted. Geist Mono only for data and eyebrows: never in buttons, menus, tags,
+  large figures or numbers inside a sentence; px desktop / tablet / mobile):
 
   | Style | Size | Line height | Tracking | Use |
   |---|---|---|---|---|
@@ -144,8 +145,11 @@ changes with the mode (Desktop / Tablet / Mobile), so components don't switch te
   | `t-label` | 16, uppercase | 120% | 0 | Column titles, mobile menu |
   | `t-nav` | 14, uppercase | 120% | 0 | Main menu, language |
   | `t-button-lg` / `t-button-md` | 16 / 14, Medium, uppercase | 120% | 0 | Large button / small and medium button, links |
-  | `t-caption`, `t-caption-medium` | 14 | 120% | 0 | Navigation, numbering (Medium: carousel counter) |
-  | `t-eyebrow` | 12, uppercase | 120% | 0 | Eyebrow, tags, numbers |
+  | `t-caption`, `t-caption-medium` | 14 | 120% | 0 | Categories, job titles, notes, table headers (Medium: field labels) |
+  | `t-tag` | 12, uppercase | 120% | 0 | Tags |
+  | `t-eyebrow` | 12, Geist Mono, uppercase | 120% | 4% | Eyebrow |
+  | `t-data-sm`, `t-data-sm-medium` | 14, Geist Mono | 120% | 0 | Dates, reading time, step numbers (Medium: carousel counter) |
+  | `t-data-md` | 16, Geist Mono | 150% | 0 | Pagination, article date, figures in tables |
 
 - **Radius**: square corners; `radius-full` only for Tag, FilterTag and small author photos.
 
@@ -169,5 +173,5 @@ changes with the mode (Desktop / Tablet / Mobile), so components don't switch te
   render black).
 - `setProperties` on an INSTANCE_SWAP with the component it already shows resets nested overrides: create
   fresh instances instead.
-- Overriding `textCase` or `textDecoration` detaches the text style (`t-label`, `t-nav`, `t-eyebrow` and `t-button-*`
+- Overriding `textCase` or `textDecoration` detaches the text style (`t-label`, `t-nav`, `t-tag`, `t-eyebrow` and `t-button-*`
   already include uppercase).

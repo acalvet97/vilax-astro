@@ -58,8 +58,8 @@ const faqSchema = buildFaqJsonLd(data.faqs);
         <div class="flex flex-col gap-2xl">
           <TagList items={categories.map((c) => ({ label: c.data.name, href: c.data.path }))} label={t('blog.categories')} />
           <h1 class="t-display-lg">{data.title}</h1>
-          <p class="t-body-sm text-text-muted">
-            <time datetime={data.date.toISOString()}>{formatDate(data.date, locale)}</time>
+          <p class="t-data-sm text-text-muted">
+            <time class="t-data-md" datetime={data.date.toISOString()}>{formatDate(data.date, locale)}</time>
             <span aria-hidden="true">&nbsp;·&nbsp;</span>
             {data.readingMinutes} {t('blog.minutesRead')}
           </p>
