@@ -1,0 +1,31 @@
+---
+/**
+ * Checkbox with its label (Figma "Checkbox", 2156:1480), for consents and multiple choices.
+ * The label goes in the slot and can contain links. Other attributes go to the <input>.
+ * Error state: `aria-invalid="true"` on the input (forms set it from their script); the
+ * message belongs to the form, linked with `aria-describedby`.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { Icon } from 'astro-icon/components';
+
+type Props = Omit<HTMLAttributes<'input'>, 'type'> & { id: string; name: string };
+
+const { id, class: className, ...attrs } = Astro.props;
+---
+
+<div class:list={['flex items-start gap-xs', className]}>
+  <span class="relative flex size-lg shrink-0 items-center justify-center">
+    <input
+      id={id}
+      type="checkbox"
+      class="peer absolute inset-0 cursor-pointer appearance-none border border-border-control bg-bg transition-colors duration-200 checked:border-border-strong checked:bg-bg-inverse hover:border-border-strong disabled:cursor-default disabled:border-border disabled:bg-bg-alt aria-[invalid=true]:border-border-error"
+      {...attrs}
+    />
+    <Icon
+      name="ri:check-line"
+      class="pointer-events-none relative size-sm text-text-inverse opacity-0 peer-checked:opacity-100 peer-disabled:text-text-subtle"
+      aria-hidden="true"
+    />
+  </span>
+  <label for={id} class:list={['t-body-sm', attrs.disabled ? 'text-text-subtle' : 'cursor-pointer text-text']}><slot /></label>
+</div>

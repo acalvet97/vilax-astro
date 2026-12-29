@@ -1,0 +1,14 @@
+---
+/**
+ * Sector label on cases (Figma "Tag", 10:247). Not interactive: for category links use FilterTag.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'span'>;
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<span class:list={['t-tag inline-flex items-center rounded-full bg-bg-alt px-sm py-2xs text-text-muted', className]} {...attrs}
+  ><slot /></span
+>

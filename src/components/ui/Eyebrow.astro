@@ -1,0 +1,21 @@
+---
+/**
+ * Short text above a title (Figma "Eyebrow", 10:244). Plain text, not a heading.
+ * With a title below, use SectionHeading.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'p'> & {
+  /** Background it sits on. */
+  surface?: 'light' | 'dark';
+};
+
+const { surface = 'light', class: className, ...attrs } = Astro.props;
+
+const surfaces = {
+  light: 'text-text-subtle',
+  dark: 'text-text-inverse-subtle',
+};
+---
+
+<p class:list={['t-eyebrow', surfaces[surface], className]} {...attrs}><slot /></p>

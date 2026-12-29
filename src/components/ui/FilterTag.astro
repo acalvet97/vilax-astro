@@ -1,0 +1,29 @@
+---
+/**
+ * Insights category (Figma "FilterTag", 2297:778): a link to the page of that category.
+ * `current` marks the category being shown.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'> & { href: string; current?: boolean };
+
+const { current = false, class: className, ...attrs } = Astro.props;
+
+const state = current ? 'current' : 'default';
+const looks = {
+  default: 'border-bg-alt bg-bg-alt text-text hover:border-border-strong',
+  current: 'border-border-strong bg-bg-inverse text-text-inverse',
+};
+---
+
+<a
+  aria-current={current ? 'page' : undefined}
+  class:list={[
+    't-caption inline-flex items-center rounded-full border px-md py-xs transition-colors duration-200',
+    looks[state],
+    className,
+  ]}
+  {...attrs}
+>
+  <slot />
+</a>

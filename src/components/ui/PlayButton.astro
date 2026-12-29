@@ -1,0 +1,27 @@
+---
+/**
+ * Play button over a video (Figma "PlayButton", 10:270). It always sits on an image, so its
+ * focus ring is the one for dark surfaces.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { Icon } from 'astro-icon/components';
+
+type Props = Omit<HTMLAttributes<'button'>, 'type' | 'aria-label'> & {
+  /** Accessible name (the button has no visible text). */
+  label: string;
+};
+
+const { label, class: className, ...attrs } = Astro.props;
+---
+
+<button
+  type="button"
+  aria-label={label}
+  class:list={[
+    'flex size-[4rem] items-center justify-center bg-bg text-text transition-colors duration-300 focus-ring-inverse hover:bg-accent',
+    className,
+  ]}
+  {...attrs}
+>
+  <Icon name="ri:play-fill" class="size-[2.5rem]" aria-hidden="true" />
+</button>
