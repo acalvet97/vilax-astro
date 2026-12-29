@@ -21,7 +21,7 @@ const t = useTranslations(locale);
 {
   items.length > 0 && (
     <section aria-labelledby="faqs-title" class:list={['flex flex-col gap-xl bg-bg-alt p-xl lg:p-2xl', className]}>
-      <h2 id="faqs-title" class="t-heading-lg lg:t-heading-xl">
+      <h2 id="faqs-title" class="t-heading-xl">
         {t('blog.faqs')}
       </h2>
       <FaqAccordion items={items} surface="alt" />

@@ -2,7 +2,7 @@
 /**
  * FAQ accordion (Figma "FAQs", 2034:714 and 2034:8633). Native <details>/<summary>:
  * accessible and works without JavaScript. The first question starts open,
- * as in the design. Hovering or focusing the question row turns the toggle
+ * as in the design. Hovering the question row turns the toggle
  * square accent (library "FaqItem").
  *
  * `surface` is the background the accordion sits on:
@@ -40,7 +40,7 @@ const { items, surface = 'alt', class: className } = Astro.props;
           </span>
         </summary>
         <div
-          class:list={['t-body-lg mt-xl [&_a]:underline [&_p+p]:mt-sm', surface === 'base' && 'text-text-muted']}
+          class:list={['t-body-md mt-xl [&_a]:underline [&_p+p]:mt-sm', surface === 'base' && 'text-text-muted']}
           set:html={item.answer}
         />
       </details>

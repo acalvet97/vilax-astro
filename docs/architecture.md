@@ -55,7 +55,7 @@ src/
   i18n/             config.ts (locales, WPML codes), routes.ts (route map), ui.ts (UI strings, default copy)
   config/site.ts    address, email, phone, social links, "Ask AI" prompt + getAiLinks()
   scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts
-  styles/           tokens.css (Figma variables), global.css (wrapper, --gutter, --header-height)
+  styles/           tokens.css (Figma variables), global.css (wrapper, focus ring, --header-height)
   integrations/     link-check.ts (broken internal links fail the build), planned-pages.ts (pages linked, not built yet)
   assets/           brand/ (production logo PNGs), clients/ (production client logos), decor/map-dots.svg
 wordpress/

@@ -17,13 +17,14 @@ const { html, class: className } = Astro.props;
 <div class:list={['prose', className]} set:html={html} />
 
 <style>
-  /* Spacing follows the Figma article (2034:687): paragraphs separated by one
-     line (≈32px), 80px between sections (h2), 32px from a heading to its text. */
+  @reference "../../styles/global.css";
+
+  /* Text styles follow the new Figma article (2300:4525); the layout is restyled in phase 4.
+     Spacing rhythm: paragraphs separated by space-xl, sections (h2) by space-4xl. */
   .prose {
+    @apply t-body-md;
     --prose-flow: var(--spacing-xl);
     color: var(--color-text-muted);
-    font-size: var(--text-xl);
-    line-height: var(--leading-normal);
     overflow-wrap: break-word;
   }
 
@@ -38,20 +39,17 @@ const { html, class: className } = Astro.props;
   /* ---------- Headings ---------- */
   .prose :global(:is(h1, h2, h3, h4, h5, h6)) {
     color: var(--color-text);
-    font-weight: var(--font-weight-regular);
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-snug);
     text-wrap: balance;
   }
   .prose :global(h1),
   .prose :global(h2) {
-    font-size: var(--text-4xl); /* t-heading-lg */
+    @apply t-heading-md;
   }
   .prose :global(h3) {
-    font-size: var(--text-3xl); /* t-heading-md */
+    @apply t-heading-sm;
   }
   .prose :global(:is(h4, h5, h6)) {
-    font-size: var(--text-2xl); /* t-heading-sm */
+    @apply t-heading-xs;
   }
   .prose > :global(:is(h1, h2)) {
     margin-top: var(--spacing-4xl);
@@ -74,7 +72,7 @@ const { html, class: className } = Astro.props;
   .prose :global(strong),
   .prose :global(b) {
     color: var(--color-text);
-    font-weight: 700;
+    font-weight: var(--font-weight-medium);
   }
   .prose :global(a) {
     color: var(--color-text);
@@ -119,16 +117,15 @@ const { html, class: className } = Astro.props;
   .prose :global(blockquote) {
     border-left: var(--border-width-thick) solid var(--color-accent);
     padding-left: var(--spacing-lg);
+    @apply t-heading-sm;
     color: var(--color-text);
-    font-size: var(--text-2xl); /* t-lead */
-    line-height: var(--leading-normal);
   }
   .prose :global(blockquote > * + *) {
     margin-top: var(--spacing-sm);
   }
   .prose :global(blockquote cite) {
+    @apply t-caption;
     display: block;
-    font-size: var(--text-sm);
     font-style: normal;
     color: var(--color-text-subtle);
   }
@@ -154,9 +151,8 @@ const { html, class: className } = Astro.props;
   }
   .prose :global(figcaption),
   .prose :global(.wp-element-caption) {
+    @apply t-caption;
     margin-top: var(--spacing-2xs);
-    font-size: var(--text-sm); /* t-caption */
-    line-height: var(--leading-snug);
     color: var(--color-text-subtle);
   }
   .prose :global(.aligncenter) {
@@ -218,9 +214,9 @@ const { html, class: className } = Astro.props;
     overflow-x: auto;
   }
   .prose :global(table) {
+    @apply t-body-sm;
     width: 100%;
     border-collapse: collapse;
-    font-size: var(--text-md);
   }
   .prose :global(:is(th, td)) {
     border-bottom: var(--border-width-default) solid var(--color-border);
@@ -230,7 +226,7 @@ const { html, class: className } = Astro.props;
   }
   .prose :global(th) {
     color: var(--color-text);
-    font-weight: 600;
+    font-weight: var(--font-weight-medium);
   }
   .prose :global(thead th) {
     border-bottom-color: var(--color-border-strong);
@@ -238,12 +234,11 @@ const { html, class: className } = Astro.props;
 
   /* ---------- Code (core/code, core/preformatted) ---------- */
   .prose :global(pre) {
+    @apply t-body-sm;
     overflow-x: auto;
     background-color: var(--color-bg-inverse);
     color: var(--color-text-inverse);
     padding: var(--spacing-lg);
-    font-size: var(--text-md);
-    line-height: var(--leading-normal);
   }
 
   /* ---------- Separator (core/separator) ---------- */

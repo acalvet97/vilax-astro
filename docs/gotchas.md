@@ -6,6 +6,8 @@ Non-obvious problems already hit in this project, and how to avoid them.
 
 - Resetting Tailwind's spacing removes zero/numeric utilities → keep `--spacing-0` in `tokens.css`. When a
   class "doesn't apply", check that it exists in the built CSS.
+- `transition-colors` (and `transition`) also animates `outline-color`: without a color set beforehand, the focus ring fades
+  in from the text color. `global.css` sets `outline-color` on every element for that reason: keep that rule.
 - astro-icon warns "Failed to load icons from src/icons" because that folder no longer exists. Harmless; the
   local collection can't be disabled.
 
