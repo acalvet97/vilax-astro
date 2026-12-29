@@ -74,6 +74,8 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
 - **Accent** is never used for text.
 - **Automatic motion** stops on touch, on mouse over, with focus inside and with `prefers-reduced-motion`. Touch only
   stops it if there is something interactive inside (a link, a button), so not the client logos (tech lead, 2026-12-29).
+  No pause button for now (decided 2026-12-29), although WCAG 2.2.2 asks for a way to pause anything that moves longer than
+  5 seconds, and touch screens have no hover.
 - **Calls to action**: one contact CTA per page.
   - `CtaBanner`: the person is considering working with VILAX (Home, Servicio, Área, Proyectos, Casos, Localidad,
     About). Never next to a black block, except the footer: reorder the sections if they meet.

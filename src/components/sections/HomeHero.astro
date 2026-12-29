@@ -1,0 +1,130 @@
+---
+/**
+ * Home hero (Figma "HomeHero", 2256:3663): the page H1 on black next to a wall of client projects.
+ *
+ * The columns move slowly, each in the opposite direction to the next one, and stop on mouse over. With
+ * reduced motion they stay where Figma draws them. The photos are decorative: hidden from screen readers.
+ *
+ * The wall has 2 columns of 3 photos on mobile and desktop, and 3 columns of 2 on tablet: there the third
+ * photo of the first two columns moves to a column of its own. Each column holds its photos twice so that it
+ * can loop, and starts at the Figma offset.
+ */
+import { Image } from 'astro:assets';
+import atmosferaHome from '../../assets/home/atmosfera-home.jpg';
+import bugaboo from '../../assets/home/bugaboo.jpg';
+import mesoestetic from '../../assets/home/mesoestetic.jpg';
+import pira from '../../assets/home/pira.jpg';
+import proteinK from '../../assets/home/protein-k.jpg';
+import tgt from '../../assets/home/tgt.jpg';
+import { homeContent } from '../../content/home';
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import Button from '../ui/Button.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+
+type Props = { locale: Locale };
+
+const { locale } = Astro.props;
+const { hero } = homeContent[locale];
+
+type Photo = { src: ImageMetadata; class?: string; priority?: boolean };
+
+const notOnTabletClass = 'md:max-lg:hidden';
+const columns: { class?: string; photos: Photo[] }[] = [
+  { photos: [{ src: proteinK }, { src: bugaboo, priority: true }, { src: tgt, class: notOnTabletClass }] },
+  { photos: [{ src: mesoestetic }, { src: atmosferaHome, priority: true }, { src: pira, class: notOnTabletClass }] },
+  { class: 'hidden md:max-lg:block', photos: [{ src: pira }, { src: tgt }] },
+];
+---
+
+<section class="bg-bg-inverse focus-ring-inverse" aria-labelledby="home-hero-title">
+  <div
+    class="wrapper flex flex-col gap-section-space-md pt-section-space-md lg:grid lg:grid-cols-2 lg:items-center lg:gap-lg lg:pt-0"
+  >
+    <div class="flex flex-col items-start gap-xl">
+      <Eyebrow surface="dark">{hero.eyebrow}</Eyebrow>
+      <h1 id="home-hero-title" class="t-display-xl text-text-inverse">
+        {hero.title.map((line) => <><span class="block">{line}</span>{' '}</>)}
+      </h1>
+      <p class="t-body-md max-w-[40rem] text-text-inverse-muted">{hero.lead}</p>
+      <div class="flex flex-wrap gap-sm">
+        <Button href={getRoutePath('contact', locale)} surface="dark">{hero.contactCta}</Button>
+        <Button href={getRoutePath('cases', locale)} variant="secondary" surface="dark">{hero.casesCta}</Button>
+      </div>
+    </div>
+
+    <div
+      data-wall
+      class="grid h-[26.25rem] grid-cols-2 gap-xs overflow-hidden md:grid-cols-3 md:gap-sm lg:h-[51.25rem] lg:grid-cols-2 lg:gap-lg"
+      aria-hidden="true"
+    >
+      {
+        columns.map((column) => (
+          <div data-wall-column class={column.class}>
+            {[0, 1].map((copy) => (
+              <div class="flex flex-col gap-xs pb-xs md:gap-sm md:pb-sm lg:gap-lg lg:pb-lg">
+                {column.photos.map((photo) => (
+                  <Image
+                    src={photo.src}
+                    alt=""
+                    widths={[342, 480, 684, 1024]}
+                    sizes="(min-width: 64.0625rem) 342px, (min-width: 48rem) 224px, max(173px, 50vw - 30px)"
+                    loading="eager"
+                    fetchpriority={photo.priority && copy === 0 ? 'high' : undefined}
+                    class:list={['h-[13.5rem] w-full object-cover md:h-[17.5rem] lg:h-[26.75rem]', photo.class]}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Offsets are a share of the column, which holds its photos twice: half of it is one full loop. */
+  [data-wall-column] {
+    --start: -2.85%;
+    height: max-content;
+    transform: translateY(var(--start));
+  }
+  [data-wall-column]:nth-child(2) {
+    --start: -9.8%;
+  }
+  @media (48rem <= width < 64.0625rem) {
+    [data-wall-column] {
+      --start: -7.6%;
+    }
+    [data-wall-column]:nth-child(2) {
+      --start: -11.8%;
+    }
+    [data-wall-column]:nth-child(3) {
+      --start: -3.4%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-wall-column] {
+      animation: loop 60s linear infinite;
+    }
+    [data-wall-column]:nth-child(2) {
+      animation-direction: reverse;
+    }
+    @media (hover: hover) {
+      [data-wall]:hover [data-wall-column] {
+        animation-play-state: paused;
+      }
+    }
+  }
+
+  @keyframes loop {
+    from {
+      transform: translateY(var(--start));
+    }
+    to {
+      transform: translateY(calc(var(--start) - 50%));
+    }
+  }
+</style>

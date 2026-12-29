@@ -1,0 +1,34 @@
+---
+/** Who VILAX is and its client logos, on Home (Figma "HomeAbout", 2256:3704). */
+import { homeContent } from '../../content/home';
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ClientLogos from './ClientLogos.astro';
+
+type Props = { locale: Locale };
+
+const { locale } = Astro.props;
+const { about } = homeContent[locale];
+---
+
+<section class="wrapper flex flex-col gap-section-space-md py-section-space-md" aria-labelledby="home-about-title">
+  <div class="grid gap-lg lg:grid-cols-2">
+    <SectionHeading
+      id="home-about-title"
+      eyebrow={about.eyebrow}
+      title={about.title}
+      class="max-w-[40.25rem] lg:text-balance"
+    />
+    <div class="flex flex-col items-start gap-xl">
+      <!-- The space between paragraphs is an empty line of text, as in Figma. -->
+      <div class="t-body-md flex flex-col gap-[1lh] text-text-muted">
+        {about.text.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <Button href={getRoutePath('about', locale)} variant="secondary">{about.cta}</Button>
+    </div>
+  </div>
+
+  <ClientLogos locale={locale} eyebrow={about.clients} />
+</section>

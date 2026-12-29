@@ -23,6 +23,8 @@ Done (merged into `main`, previous design):
   (PRs #24–#28).
 - Wrapper max width 1440px (PR #10). Logo 136px on desktop (PR #17). Windows-safe lockfile (PR #18).
 
+Pending translation review: CA and EN of Home (`src/content/home.ts`, listed in its comment).
+
 Pending in WordPress (tech lead): real categories on the test posts, TL;DR/FAQs/author on the EN test post,
 Yoast title separator `|`, fill CTA fields.
 
@@ -37,6 +39,7 @@ nothing imports them. Node IDs: `docs/design-system.md`.
      components (TextLink, BackLink, Eyebrow, Tag, FilterTag, PlayButton, Checkbox, SectionHeading), Accordion,
      Carousel, shared scripts for carousels (`carousel.ts`) and automatic motion (`auto-motion.ts`).
 2. **Home**: its sections, CasesCarousel (mock cases until phase 5), InsightsCarousel, CtaBanner.
+   - Done: HomeHero, HomeAbout, ClientLogos (also on Contact).
 3. **Services**: Servicio and Área templates. First Webs Corporativas and Paid Media (approved copy in
    Figma) and Performance Marketing (production copy: its Figma text is a template example), then the other services
    and areas by area, with production copy.
@@ -60,8 +63,6 @@ nothing imports them. Node IDs: `docs/design-system.md`.
 
 Decide before the phase in brackets:
 
-- [2] A pause button for automatic motion (WCAG 2.2.2: anything that moves longer than 5 seconds can be paused; hover and
-  focus may not be enough on touch screens).
 - [3] Where service videos are hosted.
 - [4] WordPress fields for the FAQ title of an article and the author's quote; where "Añadir como fuente" links to.
 - [6] About 34 production URLs in `motion-graphics`, `videomarketing` and `fotografia-marketing` don't look like
@@ -83,4 +84,8 @@ None of these block the code: for menus, contact details and texts the owners in
 - CarouselNav: no hover, and no example of the counter at the end of the track. AccordionItem and AreaItem: no hover for
   the toggle (the code turns it accent).
 - Foundations → "Movimiento automático" says it stops on touch: add that this is only for interactive elements.
+- HomeHero: which way each column moves and how fast (the code moves them in opposite directions, one loop per
+  minute). On tablet the wall ends 16px before the container (the code fills it).
+- LogoTile: the Nestlé logo is stretched (the code keeps its proportions); Interflon, Ajuntament de Sant Boi, ProteinK,
+  Radhe Shyam and Tgt rotate on the site but have no tile.
 - Missing: open mega menu and mobile submenus, form sending and success states, empty results of search and filters.
