@@ -39,8 +39,9 @@ Check in this order, and give the first reason that applies:
 - Top comment: where the copy comes from (Figma, production, translated by whom).
 - Copy that exists only in one language: take production's translation if there is one; otherwise flag it in
   the report ("needs translation: …"). Don't present machine translations as final copy.
-- Figma copy is the reference. When it is placeholder or differs from production, ask which to use before
-  replacing it.
+- Which text to use: AGENTS.md → Sources of truth. A finished page on the Figma page "Pages" is approved copy, even if
+  production says something else; report the differences. Text in a template or component is an example: use
+  production's. Where the approved copy has a placeholder, ask.
 - Keep the source's typography: curly apostrophes and quotes (’ “ ” « »), not straight ones.
 - Interface strings shared with other pages go in `src/i18n/ui.ts`. Site info (address, phone, email, social
   links) is read from `src/config/site.ts` in the template, never copied into the page's copy.

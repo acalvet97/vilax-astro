@@ -14,7 +14,7 @@ the ACF Pro UI. Editors manage content, not structure.
   navigation menus and the ACF fields listed below.
 - **Astro** owns everything else: Home, services, about, contact, and legal pages (copy in Astro,
   3 languages):
-  - page copy: `src/content/` (e.g. `contact.ts`, `clients.ts`);
+  - page copy: `src/content/` (e.g. `contact.ts`, `clients.ts`); where new copy comes from: AGENTS.md → Sources of truth;
   - UI strings and default copy: `src/i18n/ui.ts`;
   - site info (address, email, phone, social links, "Ask AI" prompt): `src/config/site.ts`;
   - logo, language switcher and Contact CTA are fixed in Astro, not in menus.

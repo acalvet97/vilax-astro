@@ -4,13 +4,16 @@
 Figma (variables, `t-*` text styles, components). When a value is missing in Figma, flag it and add it to Figma
 first. The coding rules that follow from it are in `docs/conventions.md`.
 
+Figma decides the design only. Texts, menus, contact details, URLs and data have other owners: AGENTS.md → Sources of
+truth.
+
 > **Migration in progress** (`docs/roadmap.md` → Next steps). This doc describes the new design. Code that hasn't
 > been migrated yet still follows the previous Figma file: bring it to this doc, don't copy its styles.
 
 ## Figma file
 
 File **`ApPqvsOYopHJrV7zmD39IF` ("VILAX ASTRO")**:
-https://www.figma.com/design/ApPqvsOYopHJrV7zmD39IF/VILAX-ASTRO. It is the only file to work with. Earlier files
+https://www.figma.com/design/ApPqvsOYopHJrV7zmD39IF/VILAX-ASTRO. It is the only design file to work with. Earlier files
 ("VILAX WEB ASTRO", "VILAX WEB 2026") are obsolete, and so are their node IDs. If a node ID below is not found,
 search by name.
 

@@ -10,7 +10,7 @@ existing components.
 
 Rules this skill follows, without restating them: `docs/conventions.md` (Styling, Components, Client-side
 scripts, Pages and copy, Accessibility), `docs/design-system.md` (Figma map, Figma ↔ code table, tokens),
-`docs/workflows.md` (tasks, "Findings and visual review"), decision 0003 (Figma is the source of truth).
+`docs/workflows.md` (tasks, "Findings and visual review"), decisions 0003 and 0014 (Figma is the source of truth for design only).
 
 ## Modes
 
@@ -68,6 +68,8 @@ Write a mapping table and include it in your report:
 - New components: placement, naming, doc comment (with the Figma node ID), props and variants per
   `docs/conventions.md` → Components.
 - Icons: Remix via astro-icon. Images: `astro:assets`. Client JS only if needed, in `src/scripts/`.
+- Figma gives the design, not the data: menus, contact details, URLs, posts and cases come from their owners (AGENTS.md →
+  Sources of truth), and so do the texts, except the approved copy of finished pages.
 - Page copy in `src/content/<page>.ts` for es, ca and en; interface strings in `src/i18n/ui.ts`. Copy missing in a
   language is flagged in the report, not silently invented.
 - Links through `src/i18n/routes.ts`. Semantics, heading levels and ARIA per `docs/conventions.md`.
