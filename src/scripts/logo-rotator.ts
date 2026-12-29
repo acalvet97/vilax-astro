@@ -9,14 +9,13 @@
  * (pure random picks made some slots change 2–3 times while others stayed put),
  * and a round never starts with the slot that ended the previous one.
  *
- * Pauses while the band is off-screen, the tab is hidden or the pointer is over
- * it. Does nothing with prefers-reduced-motion or when there's nothing to rotate.
+ * When it stops: src/scripts/auto-motion.ts. Does nothing when there's nothing to rotate.
  */
+import { autoMotion } from './auto-motion';
 
 const ROTATE_MS = 2000; // from the start of one change to the start of the next
 const FADE_MS = 800; // each way; matches duration-800 on the images
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Fisher–Yates shuffle (new array). */
@@ -36,9 +35,6 @@ function initRotator(root: HTMLElement) {
   const queue: HTMLImageElement[] = pool ? [...pool.content.querySelectorAll('img')] : [];
   if (slots.length === 0 || queue.length === 0) return;
 
-  let onScreen = false;
-  let hovered = false;
-  let timer: number | undefined;
   const fading = new Set<HTMLElement>();
 
   let round: HTMLElement[] = [];
@@ -53,15 +49,7 @@ function initRotator(root: HTMLElement) {
     return lastSlot;
   }
 
-  const canRun = () => onScreen && !hovered && !document.hidden && !reducedMotion.matches;
-
-  function schedule() {
-    clearTimeout(timer);
-    if (canRun()) timer = window.setTimeout(swap, ROTATE_MS);
-  }
-
   async function swap() {
-    schedule(); // the next change counts from the start of this one
     const slot = nextSlot();
     // Can't happen with the current timings (a change takes 2 × FADE_MS < ROTATE_MS); skip a beat if it does.
     if (fading.has(slot) || queue.length === 0) return;
@@ -90,21 +78,7 @@ function initRotator(root: HTMLElement) {
     fading.delete(slot);
   }
 
-  new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    schedule();
-  }).observe(root);
-
-  root.addEventListener('pointerenter', () => {
-    hovered = true;
-    clearTimeout(timer);
-  });
-  root.addEventListener('pointerleave', () => {
-    hovered = false;
-    schedule();
-  });
-  document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', schedule);
+  autoMotion(root, swap, ROTATE_MS);
 }
 
 for (const root of document.querySelectorAll<HTMLElement>('[data-logo-rotator]')) initRotator(root);

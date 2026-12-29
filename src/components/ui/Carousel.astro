@@ -1,0 +1,82 @@
+---
+/**
+ * Carousel (Figma "CarouselNav", 11:206, and the tracks of CasesCarousel, InsightsCarousel and
+ * HomeSectors): counter, arrows and a row of cards that scrolls sideways and runs off the right
+ * edge of the page. Behavior: src/scripts/carousel.ts ([data-carousel]).
+ *
+ * The slot takes one <li> per card. Put it OUTSIDE `wrapper`, in a full-width parent: it aligns
+ * itself with the wrapper, which the track needs to reach the edge of the page.
+ *  - count: number of cards.
+ *  - perView: whole cards visible on desktop. Below `lg` cards are always 300px wide.
+ *  - surface: background it sits on.
+ */
+import { Icon } from 'astro-icon/components';
+import type { Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n/ui';
+
+type Props = {
+  locale: Locale;
+  /** Accessible name, e.g. the title of the section. */
+  label: string;
+  count: number;
+  perView: 2 | 3;
+  surface?: 'light' | 'dark';
+  class?: string;
+};
+
+const { locale, label, count, perView, surface = 'light', class: className } = Astro.props;
+const t = useTranslations(locale);
+
+const surfaces = {
+  light: 'text-text',
+  dark: 'text-text-inverse focus-ring-inverse',
+};
+
+const sizes = {
+  2: 'lg:*:basis-[calc((100%-var(--spacing-lg))/2)]',
+  3: 'lg:*:basis-[calc((100%-2*var(--spacing-lg))/3)]',
+};
+
+// The side margins are those of `wrapper`. The 2xs added around the cards and taken from the
+// margins leaves room for their focus ring, which the scroll container would clip.
+const trackClass = [
+  'flex snap-x snap-mandatory scroll-pl-2xs gap-xs overflow-x-auto overscroll-x-contain lg:gap-lg',
+  '-my-2xs ml-[calc(max(var(--layout-gutter),(100%-var(--layout-container-max))/2)-var(--spacing-2xs))]',
+  'py-2xs pr-[max(var(--layout-gutter),(100%-var(--layout-container-max))/2)] pl-2xs',
+  '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+  '*:max-w-full *:shrink-0 *:basis-[18.75rem] *:snap-start',
+];
+
+const arrowClass = 'touch-manipulation disabled:opacity-50';
+---
+
+<div
+  role="group"
+  aria-roledescription={t('carousel.role')}
+  aria-label={label}
+  class:list={['flex flex-col gap-sm', surfaces[surface], className]}
+  data-carousel
+>
+  <div class="wrapper" data-carousel-nav>
+    <div class="flex items-center gap-lg select-none">
+      <p class="t-data-sm-medium" aria-hidden="true"><span data-carousel-current>1</span> / {count}</p>
+      <div class="flex gap-sm">
+        <button type="button" class={arrowClass} aria-label={t('carousel.previous')} data-carousel-previous disabled>
+          <Icon name="ri:arrow-left-s-line" class="size-[2rem]" aria-hidden="true" />
+        </button>
+        <button type="button" class={arrowClass} aria-label={t('carousel.next')} data-carousel-next>
+          <Icon name="ri:arrow-right-s-line" class="size-[2rem]" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+    <p class="sr-only" role="status" data-carousel-status data-template={t('carousel.status')}></p>
+  </div>
+
+  <ul class:list={[trackClass, sizes[perView]]} data-carousel-track>
+    <slot />
+  </ul>
+</div>
+
+<script>
+  import '../../scripts/carousel';
+</script>

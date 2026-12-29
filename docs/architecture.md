@@ -41,7 +41,8 @@ src/
     contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
     ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
                     light/dark; used by the header Contact (medium), CtaBanner and forms),
-                    FaqAccordion (shared by blog Faqs and FaqSection),
+                    Accordion (`variant` question/area; used by blog Faqs and FaqSection), Carousel (goes outside
+                    `wrapper`),
                     IconTile (40px icon link, `tone` accent/inverse; used by SocialLinks and AiLinks)
     site/           AiLinks ("Ask AI" tiles, takes a prompt), SocialLinks
     navigation/     MenuLink (one WP menu item → link)
@@ -54,7 +55,8 @@ src/
     contact/        notify.ts (notification email; provider pending)
   i18n/             config.ts (locales, WPML codes), routes.ts (route map), ui.ts (UI strings, default copy)
   config/site.ts    address, email, phone, social links, "Ask AI" prompt + getAiLinks()
-  scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts
+  scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts, carousel.ts, auto-motion.ts
+                    (timer for anything that moves by itself)
   styles/           tokens.css (Figma variables), global.css (wrapper, focus ring, --header-height)
   integrations/     link-check.ts (broken internal links fail the build), planned-pages.ts (pages linked, not built yet)
   assets/           brand/ (production logo PNGs), clients/ (production client logos), decor/map-dots.svg

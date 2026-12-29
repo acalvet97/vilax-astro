@@ -1,0 +1,73 @@
+---
+/**
+ * Accordion with native <details>/<summary>: accessible and works without JavaScript.
+ * The first item starts open; opening one doesn't close the others.
+ *  - variant: question (Figma "AccordionItem", 11:205: FAQs, a line below each one) or
+ *             area (Figma "AreaItem", 2232:74: service areas, a line between them).
+ *  - surface: background it sits on; the toggle square takes the other color (white or gray).
+ * Figma has no hover state for the toggle: accent is kept from the previous design.
+ */
+import { Icon } from 'astro-icon/components';
+import Button from './Button.astro';
+
+type Item = {
+  title: string;
+  /** HTML. */
+  content: string;
+  /** Secondary button below the content. */
+  link?: { label: string; href: string };
+};
+
+type Props = {
+  items: Item[];
+  variant?: 'question' | 'area';
+  surface?: 'base' | 'alt';
+  class?: string;
+};
+
+const { items, variant = 'question', surface = 'base', class: className } = Astro.props;
+
+const variants = {
+  question: { item: 'border-b py-lg', row: 'gap-md', title: 't-body-md', body: 't-body-sm mt-sm gap-sm' },
+  area: { item: 'border-t py-xl first:border-t-0', row: 'gap-lg', title: 't-heading-md', body: 't-body-md mt-lg gap-lg' },
+};
+const styles = variants[variant];
+
+const surfaces = { base: 'bg-bg-alt', alt: 'bg-bg' };
+---
+
+<div class={className}>
+  {
+    items.map((item, i) => (
+      <details class:list={['group border-border', styles.item]} open={i === 0}>
+        <summary
+          class:list={[
+            'group/row flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden',
+            styles.row,
+          ]}
+        >
+          <h3 class={styles.title}>{item.title}</h3>
+          <span
+            class:list={[
+              'flex size-[2rem] shrink-0 items-center justify-center transition-colors duration-200',
+              'group-hover/row:bg-accent group-hover/row:text-text-on-accent',
+              surfaces[surface],
+            ]}
+            aria-hidden="true"
+          >
+            <Icon name="ri:add-fill" class="size-sm group-open:hidden" />
+            <Icon name="ri:subtract-fill" class="hidden size-sm group-open:block" />
+          </span>
+        </summary>
+        <div class:list={['flex flex-col items-start', styles.body]}>
+          <div class="max-w-[36.625rem] text-text-muted [&_a]:underline [&_p+p]:mt-sm" set:html={item.content} />
+          {item.link && (
+            <Button variant="secondary" href={item.link.href}>
+              {item.link.label}
+            </Button>
+          )}
+        </div>
+      </details>
+    ))
+  }
+</div>

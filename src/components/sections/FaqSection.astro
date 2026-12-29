@@ -7,7 +7,7 @@
  */
 import type { FaqItem } from '../../lib/faq';
 import Button from '../ui/Button.astro';
-import FaqAccordion from '../ui/FaqAccordion.astro';
+import Accordion from '../ui/Accordion.astro';
 
 type Props = {
   eyebrow: string;
@@ -35,7 +35,7 @@ const { eyebrow, title, items, cta, class: className } = Astro.props;
         </div>
         {cta && <Button href={cta.href}>{cta.label}</Button>}
       </div>
-      <FaqAccordion items={items} surface="base" />
+      <Accordion items={items.map((item) => ({ title: item.question, content: item.answer }))} />
     </section>
   )
 }

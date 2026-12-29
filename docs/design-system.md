@@ -72,7 +72,8 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
 - **Black hero and dark header**: Home only.
 - **Lists**: the first item has no line above. They are repeaters, without a fixed number of items.
 - **Accent** is never used for text.
-- **Automatic motion** stops on touch, on mouse over, with focus inside and with `prefers-reduced-motion`.
+- **Automatic motion** stops on touch, on mouse over, with focus inside and with `prefers-reduced-motion`. Touch only
+  stops it if there is something interactive inside (a link, a button), so not the client logos (tech lead, 2026-12-29).
 - **Calls to action**: one contact CTA per page.
   - `CtaBanner`: the person is considering working with VILAX (Home, Servicio, Área, Proyectos, Casos, Localidad,
     About). Never next to a black block, except the footer: reorder the sections if they meet.
@@ -97,8 +98,8 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
 | TextLink `10:197`, BackLink `2322:289`, Eyebrow `10:244`, Tag `10:247`, FilterTag `2297:778`, PlayButton `10:270` | `ui/<Name>.astro` | 1 |
 | Checkbox `2156:1480` | `ui/Checkbox.astro` | 1 |
 | SectionHeading `11:176` | `ui/SectionHeading.astro` | 1 |
-| AccordionItem `11:205`, AreaItem `2232:74` | `ui/Accordion.astro` (new, from `ui/FaqAccordion.astro`) | 1 |
-| CarouselNav `11:206` | `ui/Carousel.astro` (new) | 1 |
+| AccordionItem `11:205`, AreaItem `2232:74` | `ui/Accordion.astro` | 1 |
+| CarouselNav `11:206` | `ui/Carousel.astro` | 1 |
 | Header `12:214`, MobileMenu `12:215` | `layout/Header.astro`, `layout/MegaMenu.astro`, `layout/MobileDrawer.astro` | 1 |
 | Footer `14:836` | `layout/Footer.astro` | 1 |
 | HomeHero `2256:3663`, HomeAbout `2256:3704`, HomeAreas `2256:3731`, HomeSectors `2256:3759` (SectorTabs `2254:1272`, SectorItem `2239:241`), PartnerRow `2256:3880` | `sections/<Name>.astro` (new) | 2 |
@@ -165,7 +166,8 @@ changes with the mode (Desktop / Tablet / Mobile), so components don't switch te
 - **Type**: sizes change at the breakpoints, no fluid type (decision 0006).
 - **Motion** (code practice, not in Figma): color transitions 200ms (buttons 300ms). Sectors advance every 5s.
 - **Carousels**: desktop shows 2 whole cases, card width `(container - 24) / 2`, or 3 whole articles,
-  `(container - 48) / 3`, with the next one peeking; mobile and tablet use 300px cards 12px apart.
+  `(container - 48) / 3`, with the next one peeking; mobile and tablet use 300px cards 12px apart. The
+  counter shows the first whole card, and the total at the end of the track; the arrows stop at both ends.
 
 ## Working in Figma (Plugin API)
 
