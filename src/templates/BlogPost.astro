@@ -46,7 +46,6 @@ const faqSchema = buildFaqJsonLd(data.faqs);
   ogType="article"
   jsonLd={data.seo.jsonLd}
   alternates={alternates}
-  headerSurface="light"
 >
   {faqSchema && <script is:inline slot="head" type="application/ld+json" set:html={faqSchema} />}
 

@@ -1,7 +1,7 @@
 ---
 /**
- * Services mega menu (desktop), as in production (wordpress/reference/production-header):
- * vertical tabs with the service categories on the left; for the selected
+ * Services mega menu (desktop). Not in Figma: the code is the reference (decision 0016).
+ * Vertical tabs with the service categories on the left; for the selected
  * category, its services, a "Ver <categoría>" link and the category image
  * (ACF on the menu item, with its crop position).
  * Behavior (hover/click, tabs, keyboard) lives in src/scripts/header.ts.
@@ -77,10 +77,10 @@ const t = useTranslations(locale);
             {group.href && (
               <a
                 href={group.href}
-                class:list={['t-label inline-flex items-center gap-3xs transition-colors duration-200', theme.hoverMuted]}
+                class:list={['t-button-md inline-flex items-center gap-2xs transition-colors duration-200', theme.hoverMuted]}
               >
                 {t('nav.see')} {group.label}
-                <Icon name="ri:arrow-right-s-line" class="size-md" aria-hidden="true" />
+                <Icon name="ri:arrow-right-line" class="size-sm" aria-hidden="true" />
               </a>
             )}
           </div>

@@ -1,9 +1,8 @@
 ---
 /**
- * Language switcher, segmented as in production ("ES · CA · EN", all visible,
- * current one highlighted; Figma "LanguageSwitcher"). Links to the current page's
- * translation when it exists, otherwise to the home page of that language.
- * Its height equals Button size="small", so they line up in the header.
+ * Language switcher (Figma "LanguageSwitcher" 11:227 with "LanguageOption" 10:243): all
+ * languages visible, the current one highlighted. Links to the current page's translation
+ * when it exists, otherwise to the home page of that language.
  */
 import { localeMeta, locales, type Locale } from '../../i18n/config';
 import { getRoutePath, type Alternate } from '../../i18n/routes';
@@ -17,7 +16,7 @@ type Props = {
   class?: string;
 };
 
-const { locale, alternates = [], surface = 'dark', class: className } = Astro.props;
+const { locale, alternates = [], surface = 'light', class: className } = Astro.props;
 const t = useTranslations(locale);
 const dark = surface === 'dark';
 
@@ -45,7 +44,7 @@ const options = locales.map((l) => ({
           lang={o.hreflang}
           aria-current={o.locale === locale ? 'true' : undefined}
           class:list={[
-            't-label flex items-center px-xs py-2xs transition-colors duration-200',
+            't-nav flex items-center px-xs py-2xs transition-colors duration-200',
             dark ? 'hover:bg-bg-inverse aria-[current]:bg-bg-inverse' : 'hover:bg-bg aria-[current]:bg-bg',
           ]}
         >

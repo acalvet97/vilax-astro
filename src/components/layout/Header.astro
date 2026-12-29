@@ -1,14 +1,15 @@
 ---
 /**
- * Site header — replicates the production header (wordpress/reference/production-header)
- * with the project's design tokens and text styles.
+ * Site header (Figma Header 12:214; links are NavLink 10:230).
  *
- *  - Sticky at the top. Dark by default; light on blog, cases, archives… (see header-theme.ts).
+ *  - Sticky at the top. Light on every page, dark only on Home (header-theme.ts).
  *  - Desktop (≥1025px): logo, WordPress `primary` menu, language switcher, Contact.
  *      · item with 3 levels (Servicios) → mega menu (MegaMenu.astro)
  *      · item with children             → dropdown
  *      · other items                    → link
- *  - Mobile/tablet (≤1024px): burger → level-based panel (MobileDrawer.astro).
+ *  - Mobile/tablet (≤1024px): logo, language switcher, Contact (from 768px) and the
+ *    menu button, which opens the level-based panel (MobileDrawer.astro).
+ * The open mega menu and dropdown aren't in Figma: the code is the reference (decision 0016).
  * Interactions: src/scripts/header.ts.
  */
 import { Icon } from 'astro-icon/components';
@@ -18,7 +19,7 @@ import { useTranslations } from '../../i18n/ui';
 import { getMenu, isActive, isMegaItem } from '../../lib/navigation';
 import MenuLink from '../navigation/MenuLink.astro';
 import Button from '../ui/Button.astro';
-import { headerTheme, type HeaderSurface } from './header-theme';
+import { headerTheme, menuLabelClass, type HeaderSurface } from './header-theme';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 import MegaMenu from './MegaMenu.astro';
@@ -30,57 +31,61 @@ type Props = {
   surface?: HeaderSurface;
 };
 
-const { locale, alternates, surface = 'dark' } = Astro.props;
+const { locale, alternates, surface = 'light' } = Astro.props;
 const t = useTranslations(locale);
 const primary = await getMenu('primary', locale);
 const currentPath = Astro.url.pathname;
 const theme = headerTheme(surface);
 
 const navLink = [
-  'group t-label inline-flex items-center gap-3xs whitespace-nowrap transition-colors duration-200',
+  'group t-nav inline-flex items-center gap-3xs px-sm py-2xs whitespace-nowrap transition-colors duration-200',
   theme.hoverMuted,
 ];
-const dropdownLink = ['t-label block whitespace-nowrap px-sm py-2xs', theme.hoverMuted];
+const dropdownLink = ['group t-nav flex whitespace-nowrap px-sm py-2xs transition-colors duration-200', theme.hoverMuted];
 ---
 
 <header class="sticky top-0 z-50">
   <div class:list={['relative border-b', theme.surface, theme.border]} data-header>
     <a
       href="#main"
-      class="t-label sr-only bg-accent px-sm py-2xs text-text-on-accent focus:not-sr-only focus:absolute focus:top-2xs focus:left-2xs focus:z-10"
+      class="t-nav sr-only bg-accent px-sm py-2xs text-text-on-accent focus:not-sr-only focus:absolute focus:top-2xs focus:left-2xs focus:z-10"
     >
       {t('nav.skipToContent')}
     </a>
 
-    <div class="wrapper flex min-h-[var(--header-height)] items-center justify-between gap-xl">
-      <a href={getRoutePath('home', locale)} aria-label={t('nav.home')} class="shrink-0">
+    <div class="wrapper flex min-h-[calc(var(--header-height)-1px)] items-center justify-between gap-xs lg:gap-lg">
+      <a href={getRoutePath('home', locale)} aria-label={t('nav.home')} class="min-w-0 lg:shrink-0">
         <Logo color={surface === 'dark' ? 'white' : 'black'} />
       </a>
 
-      <!-- Desktop navigation -->
-      <nav aria-label={t('nav.main')} class="hidden lg:block">
-        <ul class="flex items-center gap-xl">
+      <!-- Desktop navigation. Items span the full bar height, so panels open right below it. -->
+      <nav aria-label={t('nav.main')} class="hidden self-stretch lg:flex">
+        <ul class="flex">
           {
             primary.map((item, i) => {
               if (item.children.length === 0) {
                 return (
-                  <li>
-                    <MenuLink item={item} currentPath={currentPath} class:list={navLink} />
+                  <li class="flex items-center">
+                    <MenuLink item={item} currentPath={currentPath} class:list={navLink}>
+                      <span class={menuLabelClass}>{item.label}</span>
+                    </MenuLink>
                   </li>
                 );
               }
               const panelId = `nav-panel-${i}`;
               const mega = isMegaItem(item);
               return (
-                <li data-nav-item class:list={[!mega && 'relative']}>
+                <li data-nav-item class:list={['flex items-center', !mega && 'relative']}>
                   <button
                     type="button"
                     data-nav-toggle
                     aria-expanded="false"
                     aria-controls={panelId}
-                    class:list={[navLink, isActive(item, currentPath) && 'underline underline-offset-4']}
+                    class:list={navLink}
                   >
-                    {item.label}
+                    <span class:list={['-mb-px border-b', isActive(item, currentPath) ? 'border-current' : 'border-transparent']}>
+                      {item.label}
+                    </span>
                     <Icon
                       name="ri:arrow-down-s-line"
                       class="size-sm transition-transform duration-200 group-aria-expanded:rotate-180"
@@ -93,16 +98,20 @@ const dropdownLink = ['t-label block whitespace-nowrap px-sm py-2xs', theme.hove
                     <ul
                       id={panelId}
                       hidden
-                      class:list={['absolute top-full left-0 mt-sm min-w-full border py-2xs', theme.surface, theme.border]}
+                      class:list={['absolute top-full left-0 min-w-full border py-2xs', theme.surface, theme.border]}
                     >
                       {item.href && (
                         <li>
-                          <MenuLink item={item} currentPath={currentPath} class:list={dropdownLink} />
+                          <MenuLink item={item} currentPath={currentPath} class:list={dropdownLink}>
+                            <span class={menuLabelClass}>{item.label}</span>
+                          </MenuLink>
                         </li>
                       )}
                       {item.children.map((link) => (
                         <li>
-                          <MenuLink item={link} currentPath={currentPath} class:list={dropdownLink} />
+                          <MenuLink item={link} currentPath={currentPath} class:list={dropdownLink}>
+                            <span class={menuLabelClass}>{link.label}</span>
+                          </MenuLink>
                         </li>
                       ))}
                     </ul>
@@ -114,25 +123,22 @@ const dropdownLink = ['t-label block whitespace-nowrap px-sm py-2xs', theme.hove
         </ul>
       </nav>
 
-      <div class="flex items-stretch gap-sm">
-        <LanguageSwitcher locale={locale} alternates={alternates} surface={surface} class="hidden lg:flex" />
-        <div class="hidden lg:flex">
+      <div class="flex shrink-0 items-center gap-xs lg:gap-sm">
+        <LanguageSwitcher locale={locale} alternates={alternates} surface={surface} />
+        <div class="hidden md:flex">
           <Button href={getRoutePath('contact', locale)} size="small" surface={surface}>{t('nav.contact')}</Button>
         </div>
 
-        <!-- Burger (mobile/tablet) -->
+        <!-- Menu button (mobile/tablet). The negative margin keeps the icon on the grid with a larger tap area. -->
         <button
           type="button"
           data-drawer-open
           aria-expanded="false"
           aria-controls="site-drawer"
           aria-label={t('nav.openMenu')}
-          class="relative inline-flex size-[44px] items-center justify-end lg:hidden"
+          class="-mx-2xs flex h-[44px] w-[40px] items-center justify-center lg:hidden"
         >
-          <span
-            aria-hidden="true"
-            class="relative block h-[2px] w-lg bg-current before:absolute before:-top-[7px] before:left-0 before:h-[2px] before:w-lg before:bg-current after:absolute after:top-[7px] after:left-0 after:h-[2px] after:w-lg after:bg-current"
-          ></span>
+          <Icon name="ri:menu-line" class="size-lg" aria-hidden="true" />
         </button>
       </div>
     </div>

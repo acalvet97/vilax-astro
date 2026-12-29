@@ -1,12 +1,11 @@
 ---
 /**
- * Mobile/tablet menu (≤1024px), as in production: a panel from the left
- * (max 400px) with level navigation — main menu → Servicios → category →
- * services — a "Volver" button, the language switcher and a full-width CTA.
- * Every menu item with children opens a new level; items with a URL also get
- * a "Ver <item>" link at the end of their level (accent on the dark surface,
- * text color on light). Library "Header/Drawer".
- * Behavior (open/close, levels, scroll lock) lives in src/scripts/header.ts.
+ * Mobile/tablet menu (≤1024px): a full-width panel from the top (Figma MobileMenu 12:215)
+ * with the logo, the language switcher, the first menu level and a full-width CTA.
+ * Every item with children opens a new level (Servicios → category → services) with a
+ * "Volver" button; items with a URL also get a "Ver <item>" link at the end of their level.
+ * The submenus aren't in Figma: the code is the reference (decision 0016).
+ * Behavior (open/close, levels, focus, scroll lock) lives in src/scripts/header.ts.
  */
 import { Icon } from 'astro-icon/components';
 import type { Locale } from '../../i18n/config';
@@ -15,7 +14,7 @@ import { useTranslations } from '../../i18n/ui';
 import type { MenuItem } from '../../lib/navigation';
 import MenuLink from '../navigation/MenuLink.astro';
 import Button from '../ui/Button.astro';
-import type { HeaderSurface, HeaderTheme } from './header-theme';
+import { menuLabelClass, type HeaderSurface, type HeaderTheme } from './header-theme';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 
@@ -47,10 +46,10 @@ const collect = (list: MenuItem[]) => {
 };
 collect(items);
 
+// The vertical padding replaces Figma's 24px gap between links: same look, larger tap area.
 const linkClass = [
-  't-label mb-sm flex w-full items-center justify-between gap-sm border-b py-2xs text-left transition-colors duration-200',
-  theme.border,
-  theme.drawerLink,
+  'group t-label flex w-full items-center justify-between gap-sm py-xs text-left transition-colors duration-200',
+  theme.hoverMuted,
 ];
 ---
 
@@ -63,36 +62,38 @@ const linkClass = [
   hidden
   data-drawer
   class:list={[
-    'fixed inset-y-0 left-0 z-[60] flex w-full max-w-[400px] flex-col overflow-hidden px-sm pb-lg outline-none lg:hidden',
+    'fixed inset-x-0 top-0 z-[60] flex max-h-dvh flex-col border-b px-[var(--layout-gutter)] pb-lg outline-none lg:hidden',
     theme.surface,
+    theme.border,
   ]}
 >
-  <div class:list={['-mx-sm flex min-h-[calc(var(--header-height)+1px)] items-center justify-between border-b px-sm', theme.border]}>
-    <a href={getRoutePath('home', locale)} aria-label={t('nav.home')}>
+  <div class="flex min-h-[calc(var(--header-height)-1px)] shrink-0 items-center justify-between gap-xs">
+    <a href={getRoutePath('home', locale)} aria-label={t('nav.home')} class="min-w-0">
       <Logo color={surface === 'dark' ? 'white' : 'black'} loading="lazy" />
     </a>
-    <button type="button" data-drawer-close aria-label={t('nav.closeMenu')} class="relative flex size-[44px] items-center justify-end">
-      <span
-        aria-hidden="true"
-        class="relative block h-[2px] w-lg before:absolute before:top-0 before:right-0 before:h-[2px] before:w-lg before:rotate-45 before:bg-current after:absolute after:top-0 after:right-0 after:h-[2px] after:w-lg after:-rotate-45 after:bg-current"
-      ></span>
-    </button>
-  </div>
-
-  <div class="mt-xl mb-2xl flex min-h-[3.5rem] items-center justify-between gap-sm">
-    <button type="button" data-drawer-back hidden class="t-label inline-flex items-center gap-3xs">
-      <Icon name="ri:arrow-left-s-line" class="size-md" aria-hidden="true" />
-      {t('nav.back')}
-    </button>
-    <LanguageSwitcher locale={locale} alternates={alternates} surface={surface} class="ml-auto" />
+    <div class="flex shrink-0 items-center gap-xs">
+      <LanguageSwitcher locale={locale} alternates={alternates} surface={surface} />
+      <button
+        type="button"
+        data-drawer-close
+        aria-label={t('nav.closeMenu')}
+        class="-mx-2xs flex h-[44px] w-[40px] items-center justify-center"
+      >
+        <Icon name="ri:close-line" class="size-lg" aria-hidden="true" />
+      </button>
+    </div>
   </div>
 
   <!-- The inner padding leaves room for the focus ring, which overflow would clip. -->
-  <div class="-mx-2xs -mt-2xs min-h-0 flex-1 overflow-y-auto p-2xs">
+  <div class="-mx-2xs -mt-2xs min-h-0 overflow-y-auto p-2xs">
+    <button type="button" data-drawer-back hidden class:list={['t-nav flex items-center gap-3xs py-xs', theme.hoverMuted]}>
+      <Icon name="ri:arrow-left-s-line" class="size-sm" aria-hidden="true" />
+      {t('nav.back')}
+    </button>
     {
       panels.map((panel) => (
         <div data-panel={panel.key} hidden={panel.key !== 'main'} class="flex flex-col">
-          {panel.title && <p class:list={['t-caption mb-sm uppercase', theme.muted]}>{panel.title}</p>}
+          {panel.title && <p class:list={['t-nav py-xs', theme.muted]}>{panel.title}</p>}
           {panel.items.map((item) =>
             item.children.length > 0 ? (
               <button type="button" data-target={keys.get(item)} class:list={linkClass}>
@@ -101,20 +102,16 @@ const linkClass = [
               </button>
             ) : (
               <MenuLink item={item} currentPath={currentPath} class:list={linkClass}>
-                <span>{item.label}</span>
+                <span class={menuLabelClass}>{item.label}</span>
               </MenuLink>
             ),
           )}
           {panel.parent?.href && (
-            <MenuLink
-              item={panel.parent}
-              currentPath={currentPath}
-              class:list={[...linkClass, surface === 'dark' && 'text-accent']}
-            >
-              <span>
+            <MenuLink item={panel.parent} currentPath={currentPath} class:list={linkClass}>
+              <span class={menuLabelClass}>
                 {t('nav.see')} {panel.parent.label}
               </span>
-              <Icon name="ri:arrow-right-s-line" class="size-sm" aria-hidden="true" />
+              <Icon name="ri:arrow-right-line" class="size-sm" aria-hidden="true" />
             </MenuLink>
           )}
         </div>
@@ -122,9 +119,7 @@ const linkClass = [
     }
   </div>
 
-  <div class="flex flex-col pt-sm">
-    <Button href={getRoutePath('contact', locale)} surface={surface} class="w-full">
-      {t('nav.cta')}
-    </Button>
-  </div>
+  <Button href={getRoutePath('contact', locale)} surface={surface} class="mt-2xs w-full shrink-0">
+    {t('nav.cta')}
+  </Button>
 </div>
