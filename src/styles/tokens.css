@@ -30,6 +30,7 @@
 
   /* ---------- Typography ---------- */
   --font-base: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace; /* data and eyebrows only */
   --default-font-family: var(--font-base);
 
   --font-weight-regular: 400;
@@ -274,10 +275,45 @@
   font-weight: var(--font-weight-medium);
 }
 
-@utility t-eyebrow {
+@utility t-tag {
   font-size: var(--text-xs);
   line-height: 1.2;
   letter-spacing: 0;
   font-weight: var(--font-weight-regular);
   text-transform: uppercase;
+}
+
+/* Geist Mono: only data and eyebrows. Not for buttons, menus, tags, large figures or
+   numbers inside a sentence. */
+@utility t-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
+}
+
+@utility t-data-sm {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-regular);
+}
+
+@utility t-data-sm-medium {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+@utility t-data-md {
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-regular);
 }

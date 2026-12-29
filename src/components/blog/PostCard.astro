@@ -29,7 +29,7 @@ const archive = variant === 'archive';
   ]}
 >
   <div class:list={['flex flex-col', archive ? 'gap-xl' : 'gap-lg']}>
-    <p class:list={['t-body-sm', archive ? 'text-text-subtle' : 'text-text-muted']}>
+    <p class:list={['t-data-sm', archive ? 'text-text-subtle' : 'text-text-muted']}>
       <time datetime={card.date.toISOString()}>{formatDate(card.date, locale)}</time>
       {
         card.category && (
