@@ -1,20 +1,18 @@
 ---
 /**
- * Button (Figma component "Button" on "Components · Basics").
- *  - variant: primary = accent fill; on hover, transparent with a border in the text color
- *             of the surface. secondary = transparent with that border; on hover, filled
- *             with its border color.
- *  - size: large (space-sm / space-xl: hero, CTA band, forms) or medium
- *          (space-xs / space-lg: header Contact, "Ver todos").
- *  - surface: background the button sits on (light page / dark inverse band).
- * The 1px border is an inset ring (like Figma's inside stroke), so it doesn't add height.
+ * Button (Figma "Button", 10:188).
+ *  - variant: primary = accent fill; secondary = transparent with a border. On hover both turn
+ *             solid: black on light surfaces, white on dark ones.
+ *  - size: small (header), medium (sections, mobile menu) or large (banners, forms).
+ *  - surface: background the button sits on.
+ * The focus ring comes from global.css (its color depends on the surface around it).
  * Renders <a> with `href`, otherwise <button> (`type="button"` unless `type` is given).
  */
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = {
   variant?: 'primary' | 'secondary';
-  size?: 'large' | 'medium';
+  size?: 'small' | 'medium' | 'large';
   surface?: 'light' | 'dark';
 } & ((HTMLAttributes<'a'> & { href: string }) | (HTMLAttributes<'button'> & { href?: undefined }));
 
@@ -22,7 +20,7 @@ type Props = {
 // (with a duplicate, browsers keep the first one).
 const {
   variant = 'primary',
-  size = 'large',
+  size = 'medium',
   surface = 'light',
   class: className,
   href,
@@ -32,18 +30,24 @@ const {
 
 const looks = {
   primary: {
-    light: 'bg-accent inset-ring-accent text-text-on-accent hover:bg-transparent hover:inset-ring-border-strong hover:text-text',
-    dark: 'bg-accent inset-ring-accent text-text-on-accent hover:bg-transparent hover:inset-ring-border-inverse-strong hover:text-text-inverse',
+    light: 'border-accent bg-accent text-text-on-accent hover:border-border-strong hover:bg-text hover:text-text-inverse',
+    dark: 'border-accent bg-accent text-text-on-accent hover:border-border-inverse-strong hover:bg-bg hover:text-text',
   },
   secondary: {
-    light: 'bg-transparent inset-ring-border-strong text-text hover:bg-border-strong hover:text-text-inverse',
-    dark: 'bg-transparent inset-ring-border-inverse-strong text-text-inverse hover:bg-border-inverse-strong hover:text-text',
+    light: 'border-border-strong text-text hover:bg-text hover:text-text-inverse',
+    dark: 'border-border-inverse-strong text-text-inverse hover:bg-bg hover:text-text',
   },
 };
 
+const sizes = {
+  small: 't-button-md px-lg py-xs',
+  medium: 't-button-md px-lg py-sm',
+  large: 't-button-lg px-xl py-md',
+};
+
 const classes = [
-  't-label inline-flex items-center justify-center inset-ring transition-colors duration-300 disabled:pointer-events-none',
-  size === 'large' ? 'px-xl py-sm' : 'px-lg py-xs',
+  'inline-flex items-center justify-center gap-3xs border text-center transition-colors duration-300 disabled:pointer-events-none',
+  sizes[size],
   looks[variant][surface],
   className,
 ];

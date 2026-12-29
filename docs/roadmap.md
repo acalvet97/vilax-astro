@@ -34,7 +34,7 @@ nothing imports them. Node IDs: `docs/design-system.md`.
 1. **Foundation**: tokens with three modes and text styles, focus ring (0015), Button, IconTile, header with mega menu
    and drawer (0016), footer, new `ui/` components, shared scripts for carousels and automatic motion. Fixes the
    header overflow at 1025px (~40px).
-   - Done: tokens, text styles, focus ring.
+   - Done: tokens, text styles, focus ring, Button, IconTile.
 2. **Home**: its sections, CasesCarousel (mock cases until phase 5), InsightsCarousel, CtaBanner.
 3. **Services**: Servicio and Área templates. First Webs Corporativas and Paid Media (approved copy in
    Figma) and Performance Marketing (production copy: its Figma text is a template example), then the other services

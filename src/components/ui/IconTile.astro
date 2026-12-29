@@ -1,8 +1,8 @@
 ---
 /**
- * Square icon link (Figma "SocialTile" / "AiTile"): 2.5rem tile, 1.2rem Remix icon.
+ * Square icon link (Figma "IconTile", 10:263): 40px tile, 20px Remix icon.
  * Tiles share size and layout; only the colors change with `tone`:
- *  - accent:  accent tile, dims on hover (opacity-hover) — social profiles
+ *  - accent:  accent tile, dims on hover — social profiles
  *  - inverse: dark tile for dark surfaces, lighter background on hover — "Ask AI"
  * External links open in a new tab.
  */
@@ -20,7 +20,7 @@ type Props = {
 const { href, label, icon, tone } = Astro.props;
 
 const tones = {
-  accent: 'bg-accent text-text-on-accent hover:opacity-(--opacity-hover)',
+  accent: 'bg-accent text-text-on-accent hover:opacity-80',
   inverse: 'bg-bg-inverse-alt text-text-inverse hover:bg-bg-inverse-alt-hover',
 };
 ---
@@ -32,5 +32,5 @@ const tones = {
   aria-label={label}
   class:list={['flex size-[2.5rem] items-center justify-center transition duration-200', tones[tone]]}
 >
-  <Icon name={icon} class="size-[1.2rem]" aria-hidden="true" />
+  <Icon name={icon} class="size-md" aria-hidden="true" />
 </a>
