@@ -1,6 +1,8 @@
 ---
 /**
- * Site footer (Figma Components → Footer: 1428:1929 desktop, 1428:2348 mobile).
+ * Site footer (Figma Footer 14:836, FooterColumn 11:252, FooterLink 11:160).
+ * Below `lg` it uses the Mobile design, as Figma says. Its content is wider than
+ * the other sections: 1600px instead of layout-container-max.
  *
  * Menu columns:
  *   - one column per service group of the WordPress `primary` menu
@@ -39,14 +41,15 @@ const columns: Column[] = [
 
 const year = new Date().getFullYear();
 
-const linkClass = 'hover:text-text-inverse-muted';
-const headingClass = 't-caption uppercase text-text-inverse-subtle lg:t-label';
+const wrapperClass = 'wrapper max-w-[calc(100rem+2*var(--layout-gutter))]';
+const linkClass = 'transition-colors duration-200 hover:text-text-inverse-subtle';
+const headingClass = 't-label text-text-inverse-subtle';
 ---
 
 <footer class="bg-bg-inverse text-text-inverse focus-ring-inverse">
-  <div class="wrapper flex flex-col gap-3xl py-3xl lg:grid lg:grid-cols-4 lg:gap-md lg:py-6xl">
+  <div class:list={[wrapperClass, 'flex flex-col gap-3xl py-3xl lg:grid lg:grid-cols-4 lg:gap-md lg:py-6xl']}>
     <!-- Left column: brand, contact, social, Ask AI -->
-    <div class="flex flex-col gap-3xl lg:justify-between">
+    <div class="flex flex-col gap-3xl">
       <div class="flex flex-col items-start gap-xl">
         <Logo color="white" size="footer" loading="lazy" />
 
@@ -66,16 +69,16 @@ const headingClass = 't-caption uppercase text-text-inverse-subtle lg:t-label';
     </div>
 
     <!-- Menu columns -->
-    <nav aria-label={t('nav.menu')} class="grid grid-cols-2 gap-x-md gap-y-xl lg:col-span-3 lg:grid-cols-3 lg:gap-y-3xl">
+    <nav aria-label={t('nav.menu')} class="grid grid-cols-2 gap-x-md gap-y-2xl lg:col-span-3 lg:grid-cols-3 lg:gap-y-3xl">
       {
         columns.map((column) => (
           <div class="flex flex-col gap-sm">
             {typeof column.heading === 'string' ? (
               <p class={headingClass}>{column.heading}</p>
             ) : (
-              <MenuLink item={column.heading} currentPath={currentPath} class={`${headingClass} hover:text-text-inverse`} />
+              <MenuLink item={column.heading} currentPath={currentPath} class={`${headingClass} transition-colors duration-200 hover:text-text-inverse`} />
             )}
-            <ul class="t-body-sm flex flex-col gap-2xs lg:gap-xs">
+            <ul class="t-body-sm flex flex-col gap-xs">
               {column.items.map((item) => (
                 <li>
                   <MenuLink item={item} currentPath={currentPath} class={linkClass} />
@@ -90,9 +93,9 @@ const headingClass = 't-caption uppercase text-text-inverse-subtle lg:t-label';
 
   <!-- Bottom bar (border spans the full width) -->
   <div class="border-t border-border-inverse">
-    <div class="wrapper flex flex-col gap-xl py-lg lg:flex-row-reverse lg:items-center lg:justify-between">
+    <div class:list={[wrapperClass, 'flex flex-col gap-lg py-lg lg:flex-row-reverse lg:justify-between lg:gap-xl']}>
       <nav aria-label={t('footer.legal')}>
-        <ul class="t-caption lg:t-body-sm flex flex-wrap gap-sm lg:gap-xl">
+        <ul class="t-caption lg:t-body-sm flex flex-wrap gap-x-sm gap-y-2xs lg:gap-x-xl">
           {
             legal.map((item) => (
               <li>

@@ -1,7 +1,7 @@
 ---
 /**
  * VILAX wordmark (production logo files, tightly cropped, ratio ≈ 4.1:1).
- * `size` is where it sits: `header` (also the mobile menu, Figma Header 12:214) or `footer`.
+ * `size` is where it sits: `header` (also the mobile menu, Figma Header 12:214) or `footer` (Figma Footer 14:836).
  * TODO: replace with an SVG logo when available (sharper, lighter).
  */
 import { Image } from 'astro:assets';
@@ -21,7 +21,7 @@ const src = color === 'white' ? logoWhite : logoBlack;
 
 const sizes = {
   header: 'w-[96px] lg:w-[120px]',
-  footer: 'w-[108px] md:w-[124px] lg:w-[136px]',
+  footer: 'w-[136px]',
 };
 ---
 
