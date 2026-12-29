@@ -1,0 +1,26 @@
+---
+/**
+ * Link to the parent page, above the title (Figma "BackLink", 2322:289).
+ * Like TextLink, with the arrow on the left.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { Icon } from 'astro-icon/components';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<a
+  class:list={[
+    't-button-md inline-flex items-center border-b border-transparent text-text transition-colors duration-200 hover:border-border-strong',
+    className,
+  ]}
+  {...attrs}
+>
+  <!-- Box narrower than the icon, so that the arrow (not its empty margin) lines up with the title below. -->
+  <span class="flex w-xs shrink-0 justify-end">
+    <Icon name="ri:arrow-left-s-line" class="size-sm shrink-0" aria-hidden="true" />
+  </span>
+  <slot />
+</a>

@@ -30,6 +30,8 @@ search by name.
 **Approved for implementation**: everything on Foundations, Atoms, Molecules, Organisms, Templates and Pages, plus
 section 01 of Explorations. **Not approved**: the other Explorations sections ("En curso", "Por decidir",
 "Material", "Archivo") and components marked "por decidir" (ServicesGrid, ServiceCard, NumberBadge).
+**Not needed**: ServicesGrid, ServiceCard, NumberBadge and PartnerStrip `2211:829` won't be built (tech lead, 2026-12-29).
+Where a frame shows one of them, leave it out.
 
 **Variables**: collections Primitivos (never used directly), Color, Espaciado, Tipografía (Desktop / Tablet / Mobile
 modes) and Bordes.
@@ -92,9 +94,9 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
 | IconTile `10:263` | `ui/IconTile.astro` (used by `site/SocialLinks.astro`, `site/AiLinks.astro`) | 1 |
 | NavLink `10:230`, LanguageOption `10:243`, LanguageSwitcher `11:227` | `layout/Header.astro`, `layout/LanguageSwitcher.astro` | 1 |
 | FooterLink `11:160`, FooterColumn `11:252` | `layout/Footer.astro` | 1 |
-| TextLink `10:197`, BackLink `2322:289`, Eyebrow `10:244`, Tag `10:247`, FilterTag `2297:778`, PlayButton `10:270` | `ui/<Name>.astro` (new) | 1 |
-| Checkbox `2156:1480` | `ui/Checkbox.astro` (new; today inline in `contact/ContactForm.astro`) | 1 |
-| SectionHeading `11:176` | `ui/SectionHeading.astro` (new) | 1 |
+| TextLink `10:197`, BackLink `2322:289`, Eyebrow `10:244`, Tag `10:247`, FilterTag `2297:778`, PlayButton `10:270` | `ui/<Name>.astro` | 1 |
+| Checkbox `2156:1480` | `ui/Checkbox.astro` | 1 |
+| SectionHeading `11:176` | `ui/SectionHeading.astro` | 1 |
 | AccordionItem `11:205`, AreaItem `2232:74` | `ui/Accordion.astro` (new, from `ui/FaqAccordion.astro`) | 1 |
 | CarouselNav `11:206` | `ui/Carousel.astro` (new) | 1 |
 | Header `12:214`, MobileMenu `12:215` | `layout/Header.astro`, `layout/MegaMenu.astro`, `layout/MobileDrawer.astro` | 1 |
@@ -103,7 +105,7 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
 | CasesCarousel `12:462` (CaseCard `11:242`), InsightsCarousel `2256:3907` (PostCard `2239:82`) | `sections/<Name>.astro` (new), `blog/PostCard.astro` | 2 |
 | CtaBanner `14:447` (CtaMosaic `2192:807`) | `sections/CtaBanner.astro` | 2 |
 | LogoTile `10:283` | `sections/ClientLogos.astro` | 2 |
-| Hero `12:298`, ServiceList `2180:713` (ServiceListItem `2177:493`), MediaText `12:513` (ChecklistItem `11:187`), Process `14:393` (Step `11:183`), ServiceVideo `14:421` (VideoThumb `11:243`, SpeakerCard `11:247`), PartnerStrip `2211:829` | `sections/<Name>.astro` (new) | 3 |
+| Hero `12:298`, ServiceList `2180:713` (ServiceListItem `2177:493`), MediaText `12:513` (ChecklistItem `11:187`), Process `14:393` (Step `11:183`), ServiceVideo `14:421` (VideoThumb `11:243`, SpeakerCard `11:247`) | `sections/<Name>.astro` (new) | 3 |
 | Faqs `14:518` | `sections/FaqSection.astro` | 3 |
 | PostListItem `2297:500`, PostListHeader `2311:565`, SearchField `2311:656`, AuthorCard `2297:501` | `blog/<Name>.astro` (new) | 4 |
 | Pagination `2297:523` | `blog/Pagination.astro` | 4 |

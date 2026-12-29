@@ -1,0 +1,45 @@
+---
+/**
+ * Eyebrow and title (Figma "SectionHeading", 11:176).
+ *  - size: section (sections), hero (page H1) or banner (CTA band).
+ *  - as: heading level, by default h1 for hero and h2 for the rest.
+ *  - id: goes on the title, for the section's `aria-labelledby`.
+ */
+import Eyebrow from './Eyebrow.astro';
+
+type Props = {
+  title: string;
+  eyebrow?: string;
+  size?: 'section' | 'hero' | 'banner';
+  surface?: 'light' | 'dark';
+  as?: 'h1' | 'h2' | 'h3';
+  id?: string;
+  class?: string;
+};
+
+const {
+  title,
+  eyebrow,
+  size = 'section',
+  surface = 'light',
+  as: Heading = size === 'hero' ? 'h1' : 'h2',
+  id,
+  class: className,
+} = Astro.props;
+
+const sizes = {
+  section: 't-heading-xl',
+  hero: 't-display-lg',
+  banner: 't-display-xl',
+};
+
+const surfaces = {
+  light: 'text-text',
+  dark: 'text-text-inverse',
+};
+---
+
+<div class:list={['flex flex-col gap-lg', className]}>
+  {eyebrow && <Eyebrow surface={surface}>{eyebrow}</Eyebrow>}
+  <Heading id={id} class:list={[sizes[size], surfaces[surface]]}>{title}</Heading>
+</div>

@@ -1,0 +1,23 @@
+---
+/**
+ * Secondary link with an arrow (Figma "TextLink", 10:197), e.g. "Ver todos los casos de éxito".
+ * The arrow means it goes to another page. A line appears below on hover.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { Icon } from 'astro-icon/components';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<a
+  class:list={[
+    't-button-md inline-flex items-center border-b border-transparent text-text transition-colors duration-200 hover:border-border-strong',
+    className,
+  ]}
+  {...attrs}
+>
+  <slot />
+  <Icon name="ri:arrow-right-s-line" class="size-sm shrink-0" aria-hidden="true" />
+</a>
