@@ -35,7 +35,8 @@ existing code when something isn't covered here, and add the rule here when you 
   add nothing, except `focus-ring-inverse` on every dark surface (`focus-ring-base` on a light one inside it). `hover:` is
   mouse only. A container with `overflow` needs at least 6px of inner padding, or it clips the ring.
 - **Motion**: color changes use `transition-colors duration-200` (buttons `duration-300`). Anything that moves
-  or fades by itself respects reduced motion (`motion-reduce:` classes, or `prefers-reduced-motion` in scripts).
+  or fades by itself respects reduced motion (`motion-reduce:` classes, or `prefers-reduced-motion` in scripts). Scripts
+  that move something on a timer use `autoMotion()` (`src/scripts/auto-motion.ts`), which has the rules for stopping.
 
 ## Components
 

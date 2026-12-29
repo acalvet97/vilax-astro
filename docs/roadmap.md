@@ -34,7 +34,8 @@ nothing imports them. Node IDs: `docs/design-system.md`.
 1. **Foundation**: tokens with three modes and text styles, focus ring (0015), Button, IconTile, header with mega menu
    and drawer (0016), footer, new `ui/` components, shared scripts for carousels and automatic motion.
    - Done: tokens, text styles, focus ring, Button, IconTile, header with mega menu and mobile menu, footer, static `ui/`
-     components (TextLink, BackLink, Eyebrow, Tag, FilterTag, PlayButton, Checkbox, SectionHeading).
+     components (TextLink, BackLink, Eyebrow, Tag, FilterTag, PlayButton, Checkbox, SectionHeading), Accordion,
+     Carousel, shared scripts for carousels (`carousel.ts`) and automatic motion (`auto-motion.ts`).
 2. **Home**: its sections, CasesCarousel (mock cases until phase 5), InsightsCarousel, CtaBanner.
 3. **Services**: Servicio and Área templates. First Webs Corporativas and Paid Media (approved copy in
    Figma) and Performance Marketing (production copy: its Figma text is a template example), then the other services
@@ -79,4 +80,7 @@ None of these block the code: for menus, contact details and texts the owners in
 - Artículo: H3 uses `t-heading-xs`, but Foundations says article H3 is `t-heading-sm` (the code follows Foundations).
 - MobileMenu: only drawn on light, but Home is dark (the code follows the page); "Servicios" has no sign that it opens a
   submenu (the code adds a chevron).
+- CarouselNav: no hover, and no example of the counter at the end of the track. AccordionItem and AreaItem: no hover for
+  the toggle (the code turns it accent).
+- Foundations → "Movimiento automático" says it stops on touch: add that this is only for interactive elements.
 - Missing: open mega menu and mobile submenus, form sending and success states, empty results of search and filters.

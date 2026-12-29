@@ -6,7 +6,7 @@
 import type { Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/ui';
 import type { FaqItem } from '../../lib/faq';
-import FaqAccordion from '../ui/FaqAccordion.astro';
+import Accordion from '../ui/Accordion.astro';
 
 type Props = {
   items: FaqItem[];
@@ -24,7 +24,7 @@ const t = useTranslations(locale);
       <h2 id="faqs-title" class="t-heading-xl">
         {t('blog.faqs')}
       </h2>
-      <FaqAccordion items={items} surface="alt" />
+      <Accordion items={items.map((item) => ({ title: item.question, content: item.answer }))} surface="alt" />
     </section>
   )
 }
