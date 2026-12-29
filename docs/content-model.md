@@ -10,9 +10,9 @@ the ACF Pro UI. Editors manage content, not structure.
 
 ## Where content lives
 
-- **WordPress** manages only: blog posts, authors, categories, case studies (planned), navigation menus and
-  the ACF fields listed below.
-- **Astro** owns everything else: Home, services, about, contact, legal pages and landings (copy in Astro,
+- **WordPress** manages only: blog posts, authors, categories, case studies and location pages (both planned),
+  navigation menus and the ACF fields listed below.
+- **Astro** owns everything else: Home, services, about, contact, and legal pages (copy in Astro,
   3 languages):
   - page copy: `src/content/` (e.g. `contact.ts`, `clients.ts`);
   - UI strings and default copy: `src/i18n/ui.ts`;
@@ -44,13 +44,14 @@ Spec (field names, types, GraphQL names, WPML settings): `docs/wordpress/acf.md`
 
 Each item needs the tech lead's decision before it is implemented.
 
-- **Case studies**: `casos` custom post type with taxonomies `tipo_de_caso`, `sector`, `area`, `servicio`,
+- **Case studies** (decision 0017): `casos` custom post type with a template field (`visual` / `articulo`) and taxonomies `tipo_de_caso`, `sector`, `area`, `servicio`,
   `target` (as in production), plus the CTA group (add the post type to its location). Route `cases`
   (`/casos/`, `/ca/casos/`, `/en/cases/`) is already in the route map.
-- **Service pages** (6 categories + sub-services): built in Astro (decision 0002) with copy in
-  `src/content/`. Whether production's per-service custom post types (`agencia-seo`, …) are kept is still to
-  be decided before launch.
-- **Author pages** (`/author/…`): waiting for the Figma design; until then, temporary redirects are an option.
+- **Service pages** (5 areas + their services): built in Astro (decision 0002) with copy in `src/content/`.
+- **Location pages** (decision 0018): one post type with taxonomies service and city (parent term = zone), replacing
+  production's per-service post types (`agencia-seo`, …). Fields: hero title and text, local block (title, text,
+  image), FAQs, CTA title, URL override, Yoast.
+- **Author pages** (`/author/…`): the template is designed; built in phase 4 of the roadmap.
 
 ## Menus
 

@@ -63,7 +63,7 @@ Go through the diff file by file:
   build-time failure policy 0004, Remix icons 0008, header follows Figma 0010). A new architectural choice
   without a record is a finding.
 - **Styling**: tokens and `t-*` styles only; no default Tailwind palette/spacing/type, no raw hex/px; arbitrary
-  values only in the allowed cases; mobile first; `wrapper`; hover also on focus-visible.
+  values only in the allowed cases; mobile first; `wrapper`; visible focus ring (decision 0015).
 - **Components**: reused before created; placement, Figma name, doc comment with node ID, typed props, variants
   as unions; Figma ↔ code table updated.
 - **i18n**: no hard-coded localized URLs (`src/i18n/routes.ts`); copy in all 3 locales; interface strings in

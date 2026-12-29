@@ -15,11 +15,11 @@ lives in WordPress), `docs/workflows.md` → "Findings and visual review".
 
 Check in this order, and give the first reason that applies:
 
-1. **Scope**: the page is Astro-owned. Blog, author, category and case study pages are WordPress content
-   rendered by shared templates (decision 0002): stop and say so, even if a design exists. Those templates are
+1. **Scope**: the page is Astro-owned. Blog, author, category, case study and location pages are WordPress content
+   rendered by shared templates (decisions 0002 and 0018): stop and say so, even if a design exists. Those templates are
    not built with this skill.
-2. **Design**: an approved Figma frame for the page in page "Dissenys per maquetar · Sistema" `2034:684`
-   (desktop and mobile, or agreed responsive behavior). None → stop: pages without a design are not built.
+2. **Design**: an approved Figma frame for the page (`docs/design-system.md` → Figma file; desktop and mobile, or
+   agreed responsive behavior). None → stop: pages without a design are not built.
 3. Check `docs/roadmap.md` and `gh pr list` for overlapping work.
 4. Restate the criteria in your message, **before editing any file**: page, Figma frame, sections, locales, SEO,
    and the shared components the page will change (with the other pages that use them). Then proceed.
@@ -82,7 +82,7 @@ Run once, on the whole page, after all sections are in place:
    hreflang alternates to the three locales plus `x-default`, one `<h1>`, JSON-LD if expected.
 3. Visual review loop on the full page, at most **3 cycles**: `vilax-visual-review` → fix blocking and major
    findings → rebuild → review again. After 3 cycles, stop and report what is left. Viewports (all of them,
-   `docs/workflows.md` → Viewports): 375 and 1440 always, the frame width (usually 1920), and 1024 + 1025 when the
+   `docs/workflows.md` → Viewports): 375, 768 and 1440 always, the frame width (usually 1920), and 1024 + 1025 when the
    page uses `lg:` classes; every locale at 375, the longest one for overflow.
 4. Docs: `docs/architecture.md` → Routes if the route map changed, `docs/design-system.md` for new components,
    `docs/roadmap.md` if a step is done.

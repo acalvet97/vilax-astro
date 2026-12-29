@@ -1,6 +1,6 @@
 # 0002. WordPress manages only the blog, authors, case studies and menus
 
-- Status: Accepted
+- Status: Accepted (location pages added by 0018)
 - Date: 2026-11 (backfilled 2026-12-14)
 - Decided by: Albert (Tech Lead)
 

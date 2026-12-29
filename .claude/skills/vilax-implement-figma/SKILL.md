@@ -23,8 +23,9 @@ Assume standalone unless the calling workflow says delegated.
 
 ## 1. Gate
 
-- The node must be in file `lGA43mUhbfRsDzOPQpNZfS`, in page "Dissenys per maquetar · Sistema" `2034:684` or the
-  component library. "Dissenys en procés" `0:1` or the old file → stop and ask for an approved frame.
+- The node must be in file `ApPqvsOYopHJrV7zmD39IF` and approved for implementation (`docs/design-system.md` → Figma
+  file). An unapproved Explorations section, a component marked "por decidir" or another file → stop and ask for
+  an approved frame.
 - Restate the acceptance criteria in 2–4 lines, in your message and **before editing any file**: what, where in
   the site, breakpoints and states covered, which locales get copy, and **the shared components you will change
   with every page that uses them** (search the imports). Required even when the task looks small: it is how
@@ -86,7 +87,7 @@ loop:
   WP_USE_MOCKS=true npx astro check   → fix errors
   WP_USE_MOCKS=true npx astro build   → fix errors, read link-checker output for new links
   vilax-visual-review on the implemented node(s), on every page that shows them
-    (viewports: 375 and 1440 always, the frame width, 1024 + 1025 when `lg:` classes change)
+    (viewports: 375, 768 and 1440 always, the frame width, 1024 + 1025 when `lg:` classes change)
   no blocking or major findings → exit loop
   cycle == 3 → exit loop with findings unresolved
   fix blocking and major findings; cycle += 1

@@ -1,6 +1,6 @@
 # 0010. The header follows the Figma Header
 
-- Status: Accepted
+- Status: Superseded by 0016
 - Date: 2026-12-14
 - Decided by: Albert (Tech Lead)
 

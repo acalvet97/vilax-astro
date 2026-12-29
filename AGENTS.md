@@ -1,13 +1,13 @@
 # VILAX website — Astro frontend + headless WordPress
 
 Static Astro site for www.vilax.es. WordPress (WPML + ACF + Yoast + WPGraphQL) is used only for
-blog posts, authors, categories, case studies (planned) and navigation menus. All other pages live in Astro. Figma is the source of truth for all visual design decisions.
+blog posts, authors, categories, case studies and location pages (both planned) and navigation menus. All other pages live in Astro. Figma is the source of truth for all visual design decisions.
 Languages: `es` (root), `ca` (`/ca/`), `en` (`/en/`), with translated slugs.
 
 ## Sources of truth
 
-- Design: Figma file "VILAX WEB ASTRO" (`lGA43mUhbfRsDzOPQpNZfS`, map in docs/design-system.md): design
-  system and approved frames. Always check this file; the older "VILAX WEB 2026" file is outdated.
+- Design: Figma file "VILAX ASTRO" (`ApPqvsOYopHJrV7zmD39IF`, map in docs/design-system.md): design system,
+  templates and pages. It is the only design source: anything from another Figma file is wrong by default.
 - Architecture: docs/architecture.md.
 - Content: docs/content-model.md and WordPress.
 - Implementation: https://github.com/acalvet97/vilax-astro.git

@@ -45,7 +45,12 @@ Records 0001–0009 were backfilled on 2026-12-14 from decisions made earlier in
 - [0007](0007-menus-per-language-custom-links.md) Menus per language with custom links, no WPML sync
 - [0008](0008-remix-icons-only.md) Remix Icon only
 - [0009](0009-author-photos-gravatar.md) Author photos from Gravatar
-- [0010](0010-header-follows-figma.md) The header follows the Figma Header
+- [0010](0010-header-follows-figma.md) The header follows the Figma Header (superseded by 0016)
 - [0011](0011-project-skills-thin-over-docs.md) Project skills are thin procedures over the docs
 - [0012](0012-token-lint-eslint.md) Token rules are enforced by ESLint
 - [0013](0013-link-checker-fails-with-planned-pages.md) Broken internal links fail the build, except planned pages
+- [0014](0014-new-figma-file.md) The redesign in "VILAX ASTRO" is the only Figma source (updates 0003)
+- [0015](0015-visible-focus-ring.md) Keyboard focus shows a visible ring
+- [0016](0016-header-keeps-mega-menu.md) The header follows Figma and keeps the mega menu (supersedes 0010)
+- [0017](0017-cases-post-type-template-field.md) Cases use one post type with a template field
+- [0018](0018-locations-in-wordpress.md) Location pages live in WordPress (extends 0002)

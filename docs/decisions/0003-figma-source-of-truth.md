@@ -1,6 +1,6 @@
 # 0003. Figma is the visual source of truth
 
-- Status: Accepted
+- Status: Accepted (file and library levels updated by 0014)
 - Date: 2026-11-09 (backfilled 2026-12-14)
 - Decided by: Albert (Tech Lead)
 

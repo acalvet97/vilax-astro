@@ -13,15 +13,14 @@ tolerances, viewports). Visual rules: `docs/design-system.md`, `docs/conventions
 
 ## Inputs
 
-- Figma node(s) in file `lGA43mUhbfRsDzOPQpNZfS` (URL or node ID; `-` in URLs becomes `:`). If only a page
+- Figma node(s) in file `ApPqvsOYopHJrV7zmD39IF` (URL or node ID; `-` in URLs becomes `:`). If only a page
   name is given, find its frame in `docs/design-system.md` → Designs.
 - The page URL. Default: the developer's dev server. Run `npx astro dev status`; if none is running, start
   one with `npx astro dev --background` and stop it at the end (never stop a server you didn't start). Start it
   with `WP_USE_MOCKS=true` unless the page shows WordPress data that the review must cover.
 - Optional scope (a section or component). Without scope, review the whole frame.
 
-If the node is not in an approved location (page "Dissenys per maquetar · Sistema" `2034:684` or the component
-library), say so: the review can still run, but findings against an unapproved design are provisional.
+If the node is not approved for implementation (`docs/design-system.md` → Figma file), say so: the review can still run, but findings against an unapproved design are provisional.
 
 ## Procedure
 
@@ -38,7 +37,7 @@ library), say so: the review can still run, but findings against an unapproved d
   the frame draws loose layers where the library has a component (e.g. a hand-drawn checkbox): compare the code with
   the library component, and list the frame's differences only as a Figma gap, never also in the findings table.
 - Map each Figma variable to its token in `src/styles/tokens.css` and each text style to its `t-*` utility.
-- Decide the viewports from `docs/workflows.md` → Viewports (always 375 and 1440, plus frame widths and
+- Decide the viewports from `docs/workflows.md` → Viewports (always 375, 768 and 1440, plus frame widths and
   breakpoint pairs as applicable). List them in the report.
 
 ### 2. Render and measure
@@ -63,8 +62,8 @@ For each viewport, with the Playwright MCP:
    })
    ```
 
-4. States (required when the scope has interactive elements): `browser_hover` on buttons, links and fields
-   (hover = `:focus-visible` in this project); open toggles (menus, accordions). Skipped states go under
+4. States (required when the scope has interactive elements): `browser_hover` on buttons, links and fields;
+   keyboard focus (Tab) shows the focus ring (decision 0015); open toggles (menus, accordions). Skipped states go under
    "Not checked" with the reason.
 5. Locales (required): render every locale of the page at 375px at least, and check tight elements (buttons,
    nav, cards, form labels) for overflow and wrapping. Routes per locale come from `src/i18n/routes.ts`.
@@ -94,7 +93,7 @@ Don't report the same root cause several times: group, and list the affected vie
 ```md
 ## Visual review: <page/section> vs Figma <node name> (<node id>)
 
-URL: … · Viewports: 375, 1440, … · Locales checked: … · Screenshots: .playwright-mcp/…
+URL: … · Viewports: 375, 768, 1440, … · Locales checked: … · Screenshots: .playwright-mcp/…
 
 **Verdict**: matches | minor deviations only | doesn't match (N blocking, N major, N minor)
 

@@ -11,7 +11,7 @@ AGENTS.md → Documentation). This file only adds what is specific to Claude Cod
 |---|---|
 | Production (reference) | https://www.vilax.es |
 | Headless WordPress (staging) | https://vilaxheadless.staging.vilax.es (GraphQL: `/graphql`) |
-| Figma | file `lGA43mUhbfRsDzOPQpNZfS` ("VILAX WEB ASTRO"), https://www.figma.com/design/lGA43mUhbfRsDzOPQpNZfS/VILAX-WEB-ASTRO; map in `docs/design-system.md` |
+| Figma | file `ApPqvsOYopHJrV7zmD39IF` ("VILAX ASTRO"), https://www.figma.com/design/ApPqvsOYopHJrV7zmD39IF/VILAX-ASTRO; map in `docs/design-system.md` |
 | Repo | github.com/acalvet97/vilax-astro (private), default branch `main` |
 | Status and next steps | `docs/roadmap.md` |
 | Known problems | `docs/gotchas.md` |
