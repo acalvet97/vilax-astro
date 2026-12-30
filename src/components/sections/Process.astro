@@ -1,0 +1,34 @@
+---
+/**
+ * Numbered steps on gray (Figma "Process", 14:393, with "Step", 11:183).
+ * Not built yet: the partner logos below the steps (Figma "Partners", used by other services).
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+
+type Props = {
+  eyebrow: string;
+  title: string;
+  steps: { title: string; text: string }[];
+};
+
+const { eyebrow, title, steps } = Astro.props;
+---
+
+<section class="bg-bg-alt" aria-labelledby="process-title">
+  <div class="wrapper flex flex-col gap-2xl py-section-space-md">
+    <SectionHeading id="process-title" eyebrow={eyebrow} title={title} class="max-w-[40.25rem]" />
+    <ol class="grid gap-2xl md:grid-cols-3 md:gap-lg">
+      {
+        steps.map((step, i) => (
+          <li class="flex flex-col gap-sm border-t border-border pt-2xl">
+            <span class="t-data-sm text-text-subtle" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="t-heading-md">{step.title}</h3>
+            <p class="t-body-sm text-balance text-text-muted">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

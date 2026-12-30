@@ -23,7 +23,8 @@ Done (merged into `main`, previous design):
   (PRs #24–#28).
 - Wrapper max width 1440px (PR #10). Logo 136px on desktop (PR #17). Windows-safe lockfile (PR #18).
 
-Pending translation review: CA and EN of Home (`src/content/home.ts`, listed in its comment).
+Pending translation review: CA and EN of Home (`src/content/home.ts`) and Webs Corporativas
+(`src/content/services/corporate-websites.ts` and `index.ts`), listed in each file's comment.
 
 Pending in WordPress (tech lead): real categories on the test posts, TL;DR/FAQs/author on the EN test post,
 Yoast title separator `|`, fill CTA fields.
@@ -45,6 +46,8 @@ nothing imports them. Node IDs: `docs/design-system.md`.
 3. **Services**: Servicio and Área templates. First Webs Corporativas and Paid Media (approved copy in
    Figma) and Performance Marketing (production copy: its Figma text is a template example), then the other services
    and areas by area, with production copy.
+   - Done: Servicio template (`ServicePage.astro`) with Webs Corporativas. Next: Paid Media (adds a second MediaText, its
+     checklist and the partner logos of Process).
 4. **Insights and Contact**: list, category and article with the new design (InsightsCarousel in the article;
    delete `ArchivePostCard`), author pages (new), search, CtaCard (delete `ArticleCtaBanner` and `map-dots.svg`); Contact
    with the new form. RSS feed (`/feed/`, `/en/feed/`) and a full build against WordPress.
@@ -67,7 +70,6 @@ nothing imports them. Node IDs: `docs/design-system.md`.
 
 Decide before the phase in brackets:
 
-- [3] Where service videos are hosted.
 - [4] WordPress fields for the FAQ title of an article and the author's quote; where "Añadir como fuente" links to.
 - [6] About 34 production URLs in `motion-graphics`, `videomarketing` and `fotografia-marketing` don't look like
   locations: keep or redirect.
@@ -96,6 +98,10 @@ None of these block the code: for menus, contact details and texts the owners in
   row there); no speed for the moving row (40px per second in the code); four logos are light PNGs shown dark with a
   blend mode (dark files in the code); some logos are cropped, like River (better files pending, for
   `src/assets/partners/` too).
+- Webs Corporativas: at 768 and 390 the space between ServiceList and CasesCarousel is `section-space-md` twice, but both
+  are white, as on desktop, where it is `sm` (the code uses `sm` everywhere). The answers of the closed questions aren't
+  in Figma (production's in the code). CtaBanner shows its own title (the code uses the one of Home).
+- ServiceVideo: no design for the video while it plays (the YouTube player takes the place of the cover).
 - PostCard: on hover the title also turns `text-subtle` in the code, like CaseCard; the component only changes the arrow.
 - LogoTile: Re-Read is no longer shown on the site; the Nestlé logo is stretched (the code keeps its proportions); Wolf
   Group, Instituto Rubí, Interflon, Ajuntament de Sant Boi, ProteinK,

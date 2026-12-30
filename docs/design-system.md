@@ -112,7 +112,7 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
 | InsightsCarousel `2256:3907` (PostCard `2239:82`) | `sections/InsightsCarousel.astro`, `blog/PostCard.astro` | 2 |
 | CtaBanner `14:447` (CtaMosaic `2192:807`) | `sections/CtaBanner.astro`, `sections/CtaMosaic.astro` | 2 |
 | LogoTile `10:283` | `sections/ClientLogos.astro` | 2 |
-| Hero `12:298`, ServiceList `2180:713` (ServiceListItem `2177:493`), MediaText `12:513` (ChecklistItem `11:187`), Process `14:393` (Step `11:183`), ServiceVideo `14:421` (VideoThumb `11:243`, SpeakerCard `11:247`) | `sections/<Name>.astro` (new) | 3 |
+| Hero `12:298`, ServiceList `2180:713` (ServiceListItem `2177:493`; its Link variant not built yet), MediaText `12:513` (ChecklistItem `11:187` not built yet), Process `14:393` (Step `11:183`), ServiceVideo `14:421` (VideoThumb `11:243`, SpeakerCard `11:247`) | `sections/<Name>.astro` | 3 |
 | Faqs `14:518` | `sections/FaqSection.astro` | 3 |
 | PostListItem `2297:500`, PostListHeader `2311:565`, SearchField `2311:656`, AuthorCard `2297:501` | `blog/<Name>.astro` (new) | 4 |
 | Pagination `2297:523` | `blog/Pagination.astro` | 4 |

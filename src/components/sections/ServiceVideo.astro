@@ -1,0 +1,59 @@
+---
+/**
+ * Video about the service and a quote from the person who presents it (Figma "ServiceVideo", 14:421, with
+ * "VideoThumb", 11:243, and "SpeakerCard", 11:247).
+ * Only the cover loads with the page; the play button replaces it with the YouTube player
+ * (src/scripts/video-embed.ts, [data-video-embed]; decision 0019).
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n/ui';
+import PlayButton from '../ui/PlayButton.astro';
+
+type Props = {
+  locale: Locale;
+  youtubeId: string;
+  /** What the video is about, for screen readers. */
+  title: string;
+  cover: ImageMetadata;
+  /** With its quotation marks. */
+  quote: string;
+  speaker: { name: string; role: string };
+};
+
+const { locale, youtubeId, title, cover, quote, speaker } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="wrapper py-section-space-md" aria-label={`${t('video.label')}: ${title}`}>
+  <div class="grid gap-lg md:grid-cols-2">
+    <div
+      data-video-embed={youtubeId}
+      data-video-title={title}
+      class="relative aspect-[342/243] md:aspect-auto md:min-h-[30.0625rem]"
+    >
+      <Image
+        src={cover}
+        alt=""
+        widths={[384, 768, 1080, 1440, 2048]}
+        sizes="(min-width: 96rem) 722px, (min-width: 64.0625rem) 48vw, (min-width: 48rem) 722px, calc(100vw - 3rem)"
+        class="absolute inset-0 size-full object-cover"
+      />
+      <PlayButton
+        label={`${t('video.play')}: ${title}`}
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+      />
+    </div>
+    <figure class="flex flex-col justify-between gap-2xl bg-bg-alt p-2xl">
+      <blockquote class="t-body-md text-text-muted">{quote}</blockquote>
+      <figcaption>
+        <p class="t-body-sm-medium">{speaker.name}</p>
+        <p class="t-body-sm text-text-subtle">{speaker.role}</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/video-embed';
+</script>

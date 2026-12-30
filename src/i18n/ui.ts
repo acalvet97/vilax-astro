@@ -41,6 +41,10 @@ const es = {
   'carousel.previous': 'Anterior',
   'carousel.next': 'Siguiente',
   'carousel.status': 'Elemento {current} de {total}',
+  'video.label': 'Vídeo',
+
+  'video.play': 'Reproducir vídeo',
+
   'clients.eyebrow': 'Nuestros clientes',
   'clients.list': 'Clientes de VILAX',
   'contact.office': 'Oficina',
@@ -113,6 +117,10 @@ const ca: Record<UiKey, string> = {
   'carousel.previous': 'Anterior',
   'carousel.next': 'Següent',
   'carousel.status': 'Element {current} de {total}',
+  'video.label': 'Vídeo',
+
+  'video.play': 'Reproduir vídeo',
+
   'clients.eyebrow': 'Els nostres clients',
   'clients.list': 'Clients de VILAX',
   'contact.office': 'Oficina',
@@ -183,6 +191,10 @@ const en: Record<UiKey, string> = {
   'carousel.previous': 'Previous',
   'carousel.next': 'Next',
   'carousel.status': 'Item {current} of {total}',
+  'video.label': 'Video',
+
+  'video.play': 'Play video',
+
   'clients.eyebrow': 'Our clients',
   'clients.list': 'VILAX clients',
   'contact.office': 'Office',

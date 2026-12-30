@@ -1,0 +1,48 @@
+---
+/**
+ * Service page (Figma template Servicio, 14:862; Webs Corporativas, 2212:920 desktop and 2212:1399 mobile).
+ * Copy: src/content/services/. The title of the CTA is the one of Home (docs/design-system.md → Usage rules).
+ */
+import CasesCarousel from '../components/sections/CasesCarousel.astro';
+import CtaBanner from '../components/sections/CtaBanner.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import Hero from '../components/sections/Hero.astro';
+import MediaText from '../components/sections/MediaText.astro';
+import Process from '../components/sections/Process.astro';
+import ServiceList from '../components/sections/ServiceList.astro';
+import ServiceVideo from '../components/sections/ServiceVideo.astro';
+import { homeContent } from '../content/home';
+import { services, serviceShared, type ServiceKey } from '../content/services';
+import type { Service } from '../content/services/types';
+import type { Locale } from '../i18n/config';
+import { getRouteAlternates } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildFaqJsonLd } from '../lib/faq';
+
+type Props = { locale: Locale; service: ServiceKey };
+
+const { locale, service } = Astro.props;
+const { image, videoCover, content }: Service = services[service];
+const { seo, hero, includes, about, process, video, cta, faq } = content[locale];
+const { button, cases } = serviceShared[locale];
+const home = homeContent[locale];
+const faqSchema = buildFaqJsonLd(faq.items);
+---
+
+<BaseLayout
+  locale={locale}
+  title={seo.title}
+  description={seo.description}
+  alternates={getRouteAlternates(service)}
+>
+  {faqSchema && <script is:inline slot="head" type="application/ld+json" set:html={faqSchema} />}
+
+  <Hero locale={locale} {...hero} button={button} clients={home.about.clients} />
+  <ServiceList {...includes} />
+  <CasesCarousel locale={locale} {...cases} cta={home.cases.cta} spacing="sm" />
+  <MediaText locale={locale} {...about} button={button} image={image} />
+  <Process {...process} />
+  {video && videoCover && <ServiceVideo locale={locale} {...video} title={hero.title} cover={videoCover} />}
+  <CtaBanner locale={locale} eyebrow={cta.eyebrow} title={home.cta.title} button={button} />
+  <FaqSection {...faq} />
+</BaseLayout>
