@@ -106,10 +106,6 @@
      md = tablet from 768px; lg = desktop from 1025px (same switch point as the
      production header: ≤1024px uses the mobile menu). Others: Tailwind defaults. */
   --breakpoint-lg: 64.0625rem;
-
-  /* ---------- Previous design ----------
-     Not in the new Figma file. Delete with the last component that uses it. */
-  --color-bg-alt-hover: #d7d7d7; /* blog/TagList.astro */
 }
 
 /* Figma variables without a Tailwind namespace. Border width: `border` (1px). */

@@ -2,6 +2,7 @@
 /**
  * "Ask AI" links (Figma "IconTile", Tone=Inverse). The tile is the same everywhere;
  * pass the question as `prompt` (the footer asks about VILAX, a post asks about the article).
+ * `label` is the start of each accessible name, before the assistant ("Preguntar a" by default).
  * Destinations: getAiLinks() in src/config/site.ts.
  */
 import { getAiLinks, type AiAssistant } from '../../config/site';
@@ -9,10 +10,10 @@ import type { Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/ui';
 import IconTile from '../ui/IconTile.astro';
 
-type Props = { locale: Locale; prompt: string };
+type Props = { locale: Locale; prompt: string; label?: string; /** Gap between the tiles. */ class?: string };
 
-const { locale, prompt } = Astro.props;
-const t = useTranslations(locale);
+const { locale, prompt, class: className = 'gap-xs' } = Astro.props;
+const { label: action = useTranslations(locale)('footer.askAiWith') } = Astro.props;
 const links = getAiLinks(locale, prompt);
 
 const icons: Record<AiAssistant, string> = {
@@ -23,11 +24,11 @@ const icons: Record<AiAssistant, string> = {
 };
 ---
 
-<ul class="flex items-center gap-xs">
+<ul class:list={['flex items-center', className]}>
   {
     links.map(({ assistant, label, href }) => (
       <li>
-        <IconTile href={href} label={`${t('footer.askAiWith')} ${label}`} icon={icons[assistant]} tone="inverse" />
+        <IconTile href={href} label={`${action} ${label}`} icon={icons[assistant]} tone="inverse" />
       </li>
     ))
   }

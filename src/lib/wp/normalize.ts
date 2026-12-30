@@ -82,6 +82,13 @@ export function addHeadingAnchors(html: string): { html: string; toc: TocItem[] 
   return { html: out, toc };
 }
 
+/** Marks the table cells that only have a figure ("40,2 %"), which Prose shows in the mono font. */
+export function markFigures(html: string): string {
+  return html.replace(/<td((?:\s[^>]*)?)>([\s\S]*?)<\/td>/gi, (cell, attrs: string, inner: string) =>
+    /^[-+–−]?[€$£]?\s?\d[\d.,\s]*[%€$£x×]?$/.test(stripHtml(inner)) ? `<td${attrs} data-figure>${inner}</td>` : cell,
+  );
+}
+
 /** Reading time in minutes (≈200 words per minute), minimum 1. */
 export function readingMinutes(html: string): number {
   const words = stripHtml(html).split(/\s+/).filter(Boolean).length;
@@ -225,7 +232,7 @@ export const entryId = (locale: Locale, slug: string) => `${locale}/${slug}`;
 
 export function normalizePost(post: WpPost, locale: Locale) {
   const rawContent = post.content ? rewriteWpLinks(post.content) : '';
-  const { html: content, toc } = addHeadingAnchors(rawContent);
+  const { html: content, toc } = addHeadingAnchors(markFigures(rawContent));
   const faqs = (post.postFields?.faqs ?? []).flatMap((f) =>
     f.question?.trim() && f.answer?.trim() ? [{ question: f.question.trim(), answer: rewriteWpLinks(f.answer) }] : [],
   );
@@ -243,11 +250,7 @@ export function normalizePost(post: WpPost, locale: Locale) {
       readingMinutes: readingMinutes(rawContent),
       tldr: post.postFields?.tldr?.trim() || undefined,
       faqs,
-      cta: {
-        eyebrow: post.cta?.eyebrow?.trim() || undefined,
-        title: post.cta?.title?.trim() || undefined,
-        text: post.cta?.text?.trim() || undefined,
-      },
+      ctaTitle: post.cta?.title?.trim() || undefined,
       date: post.date,
       modified: post.modified,
       author: post.author?.node ? entryId(locale, post.author.node.slug) : undefined,

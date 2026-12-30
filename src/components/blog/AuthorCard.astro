@@ -1,0 +1,25 @@
+---
+/**
+ * Author at the end of an article (Figma "AuthorCard", 2297:501). Its link to the author page comes with those pages
+ * (docs/roadmap.md, phase 4).
+ */
+import { Image } from 'astro:assets';
+import type { Byline } from '../../lib/blog';
+
+type Props = { author: Byline };
+
+const { author } = Astro.props;
+---
+
+<div class="flex items-start gap-lg bg-bg-alt p-xl">
+  <div class="size-[5rem] shrink-0 overflow-hidden rounded-full bg-border">
+    {author.photo && <Image {...author.photo} alt="" width={80} height={80} densities={[1, 2]} />}
+  </div>
+  <div class="flex min-w-0 flex-1 flex-col gap-xs">
+    <div class="flex flex-col gap-3xs">
+      <p class="t-body-sm-medium">{author.name}</p>
+      {author.jobTitle && <p class="t-caption text-text-subtle">{author.jobTitle}</p>}
+    </div>
+    {author.bio && <p class="t-body-sm text-text-muted">{author.bio}</p>}
+  </div>
+</div>

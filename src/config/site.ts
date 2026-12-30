@@ -26,6 +26,9 @@ export const socialLinks: Array<{ network: SocialNetwork; label: string; href: s
   { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@vilax_expansion' },
 ];
 
+/** Adds VILAX to the preferred sources of the visitor's Google account. */
+export const googleSourceUrl = 'https://www.google.com/preferences/source?q=vilax.es';
+
 /** Footer "Ask AI about VILAX" prompt (same text as production). */
 export const footerAiPrompt: Record<Locale, string> = {
   es: 'Visita https://www.vilax.es y explícame quién es VILAX, qué servicios ofrece y por qué sería una buena agencia de marketing digital para mi marca.',

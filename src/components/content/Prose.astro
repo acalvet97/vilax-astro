@@ -19,11 +19,11 @@ const { html, class: className } = Astro.props;
 <style>
   @reference "../../styles/global.css";
 
-  /* Text styles follow the new Figma article (2300:4525); the layout is restyled in phase 4.
-     Spacing rhythm: paragraphs separated by space-xl, sections (h2) by space-4xl. */
+  /* Figma: body of "Artículo" (2300:4598, mobile 2300:5806). Paragraphs are separated by space-lg; figures, tables,
+     quotes and h3 sections by space-2xl; h2 sections by space-4xl. h4 to h6 aren't in Figma. */
   .prose {
     @apply t-body-md;
-    --prose-flow: var(--spacing-xl);
+    --prose-flow: var(--spacing-lg);
     color: var(--color-text-muted);
     overflow-wrap: break-word;
   }
@@ -39,17 +39,17 @@ const { html, class: className } = Astro.props;
   /* ---------- Headings ---------- */
   .prose :global(:is(h1, h2, h3, h4, h5, h6)) {
     color: var(--color-text);
-    text-wrap: balance;
+    text-wrap: pretty;
   }
   .prose :global(h1),
   .prose :global(h2) {
     @apply t-heading-md;
   }
   .prose :global(h3) {
-    @apply t-heading-sm;
+    @apply t-heading-xs;
   }
   .prose :global(:is(h4, h5, h6)) {
-    @apply t-heading-xs;
+    font-weight: var(--font-weight-medium);
   }
   .prose > :global(:is(h1, h2)) {
     margin-top: var(--spacing-4xl);
@@ -62,10 +62,11 @@ const { html, class: className } = Astro.props;
     margin-top: var(--spacing-2xl);
   }
   .prose > :global(:is(h1, h2) + *) {
-    margin-top: var(--spacing-xl);
-  }
-  .prose > :global(:is(h3, h4, h5, h6) + *) {
     margin-top: var(--spacing-lg);
+  }
+  .prose > :global(:is(h3, h4, h5, h6) + *),
+  .prose > :global(p + :is(ul, ol)) {
+    margin-top: var(--spacing-xs);
   }
 
   /* ---------- Inline ---------- */
@@ -146,13 +147,13 @@ const { html, class: className } = Astro.props;
   .prose :global(figure) {
     margin-inline: 0;
   }
-  .prose > :global(:is(figure, .wp-block-image, .wp-block-gallery, .wp-block-embed, .wp-block-video, .wp-block-table)) {
+  .prose > :global(:is(blockquote, figure, .wp-block-image, .wp-block-gallery, .wp-block-embed, .wp-block-video, .wp-block-table)) {
     margin-block: var(--spacing-2xl);
   }
   .prose :global(figcaption),
   .prose :global(.wp-element-caption) {
     @apply t-caption;
-    margin-top: var(--spacing-2xs);
+    margin-top: var(--spacing-xs);
     color: var(--color-text-subtle);
   }
   .prose :global(.aligncenter) {
@@ -218,18 +219,37 @@ const { html, class: className } = Astro.props;
     width: 100%;
     border-collapse: collapse;
   }
+  /* The class of the editor's option for equal columns; on small screens they adapt to the content. */
+  @media (width >= 64.0625rem) {
+    .prose :global(.has-fixed-layout) {
+      table-layout: fixed;
+    }
+  }
   .prose :global(:is(th, td)) {
-    border-bottom: var(--border-width-default) solid var(--color-border);
-    padding: var(--spacing-xs) var(--spacing-sm);
+    border-top: var(--border-width-default) solid var(--color-border);
+    padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) 0;
     text-align: left;
     vertical-align: top;
   }
-  .prose :global(th) {
-    @apply t-caption;
-    color: var(--color-text);
+  .prose :global(:is(th, td):last-child) {
+    padding-right: 0;
+  }
+  .prose :global(table > :first-child > tr:first-child > *) {
+    border-top: 0;
   }
   .prose :global(thead th) {
-    border-bottom-color: var(--color-border-strong);
+    @apply t-caption;
+    padding-top: var(--spacing-3xs);
+    color: var(--color-text-subtle);
+  }
+  .prose :global(:is(tbody th, td:first-child)) {
+    color: var(--color-text);
+    font-weight: var(--font-weight-regular);
+  }
+  /* Added by markFigures() in src/lib/wp/normalize.ts. */
+  .prose :global(td[data-figure]) {
+    @apply t-data-md;
+    white-space: nowrap;
   }
 
   /* ---------- Code (core/code, core/preformatted) ---------- */

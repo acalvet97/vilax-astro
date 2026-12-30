@@ -29,7 +29,7 @@ Astro reads these fields at build time. Renaming them in WordPress breaks the bu
 | WPML | `language { code }`, `translations { slug language { code } }` |
 | ACF "Perfil de autor" | `User.authorProfile { jobTitle linkedinUrl }` (photo = Gravatar `avatar { url foundAvatar }`) |
 | ACF "Artículos Insights" (tech lead's group) | `Post.postFields { tldr faqs { tituloFaq textFaq } }` (aliased to question/answer) |
-| ACF "CTA" | `Post.cta { eyebrow title text }` |
+| ACF "CTA" | `Post.cta { title }` (its eyebrow and text aren't read any more) |
 | ACF "Menú: imagen de categoría" | `MenuItem.megaMenu { image { node { … } } imagePosition }` |
 | Menus | `menuItems(where: { location: PRIMARY\|FOOTER\|LEGAL, language })` |
 

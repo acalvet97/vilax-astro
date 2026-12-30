@@ -45,23 +45,21 @@ Grupo «Artículos Insights». Ubicación: *Tipo de contenido = Entrada*.
 | ↳ Pregunta | — | Texto | `tituloFaq` |
 | ↳ Respuesta | — | Editor WYSIWYG | `textFaq` |
 
-Ambos son opcionales: si están vacíos, el bloque no aparece en el artículo.
+Ambos son opcionales: si están vacíos, el bloque no aparece en el artículo. En la web, el TL;DR se muestra como
+«En resumen» y el título de las FAQs es el mismo en todos los artículos.
 
 ### CTA → `Post.cta`
 
-Franja negra con el mapa de puntos (antes de «Insights relacionados» en los artículos). Grupo propio
-para reutilizarlo en otros tipos de contenido de WordPress (p. ej. casos: basta con añadirlos a la
-ubicación). Ubicación: *Tipo de contenido = Entrada*. Archivo para importar:
-`wordpress/acf-json/group_vilax_cta.json`.
+Título de la tarjeta gris de contacto que hay al final de cada artículo. Grupo propio para reutilizarlo en otros tipos de
+contenido de WordPress (p. ej. casos: basta con añadirlos a la ubicación). Ubicación: *Tipo de contenido = Entrada*.
+Archivo para importar: `wordpress/acf-json/group_vilax_cta.json`.
 
 | Campo | Nombre | Tipo | Nombre GraphQL |
 |---|---|---|---|
-| Antetítulo | `eyebrow` | Texto | `eyebrow` |
 | Título | `title` | Texto | `title` |
-| Texto | `text` | Área de texto (sin formato) | `text` |
 
-Todos son opcionales: cada campo vacío usa el texto genérico (`cta.*` en `src/i18n/ui.ts`). El botón
-«Cuéntanos tu proyecto» y su enlace a Contacto son fijos. En las páginas creadas en Astro (servicios,
+Es opcional: si está vacío, se usa el título genérico (`src/content/blog.ts`). El botón «Cuéntanos tu proyecto» y su enlace
+a Contacto son fijos. Los campos *Antetítulo* y *Texto* del diseño anterior ya no se muestran en la web. En las páginas creadas en Astro (servicios,
 landings) el texto del CTA va en el contenido de cada página, no en ACF.
 
 ### Menú: imagen de categoría → `MenuItem.megaMenu`

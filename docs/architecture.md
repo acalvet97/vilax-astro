@@ -38,22 +38,21 @@ src/
   layouts/          BaseLayout (fonts, <Seo>, Header, <main>, Footer; head slot; headerSurface prop)
   components/
     layout/         Header, MegaMenu, MobileDrawer, LanguageSwitcher, Logo, Footer, header-theme.ts
-    blog/           PostCard (in InsightsCarousel), PostListHeader and PostListItem (table of the lists), ArchivePostCard (previous design,
-                    related posts of the article until its redesign), AuthorByline, TableOfContents, Faqs, TagList, Pagination
+    blog/           PostCard (in InsightsCarousel), PostListHeader and PostListItem (table of the lists), ArticleIndex (index of the article,
+                    marks the section being read), AuthorCard, Pagination
     cases/          CaseCard
     content/        Prose (WordPress HTML, scoped :global styles)
-    sections/       CtaBanner (contact CTA with CtaMosaic, rotating projects, CSS only; reusable), CtaCard (contact CTA of the reading pages), ArticleCtaBanner
-                    (previous design, blog articles until phase 4), ClientLogos (rotating; goes inside
+    sections/       CtaBanner (contact CTA with CtaMosaic, rotating projects, CSS only; reusable), CtaCard (contact CTA of the reading pages), ClientLogos (rotating; goes inside
                     a `wrapper`), FaqSection, HomeHero (moving project photos, CSS only), HomeAbout, HomeAreas,
                     HomeSectors (tabs that advance by themselves; carousel below lg), CasesCarousel,
                     PartnerRow (partner logos; they move by themselves when they don't fit), InsightsCarousel
-                    (latest posts; hidden in a language without posts), and those of the service pages: Hero (title and client
+                    (latest posts, or the related ones in an article; hidden in a language without posts), and those of the service pages: Hero (title and client
                     logos), ServiceList, MediaText (text and square photo), Process (numbered steps, and partner logos on some services), ServiceVideo (YouTube on
                     click, decision 0019)
     contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
     ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
                     light/dark; used by the header Contact (medium), the CTA banners and forms),
-                    Accordion (`variant` question/area; used by blog Faqs, FaqSection and HomeAreas), Carousel (goes outside
+                    Accordion (`variant` question/area; used by FaqSection and HomeAreas), Carousel (goes outside
                     `wrapper`),
                     IconTile (40px icon link, `tone` accent/inverse; used by SocialLinks and AiLinks)
     site/           AiLinks ("Ask AI" tiles, takes a prompt), SocialLinks
@@ -72,7 +71,7 @@ src/
                     (timer for anything that moves by itself)
   styles/           tokens.css (Figma variables), global.css (wrapper, focus ring, --header-height)
   integrations/     link-check.ts (broken internal links fail the build), planned-pages.ts (pages linked, not built yet)
-  assets/           brand/ (production logo PNGs), clients/ (white client logos, trimmed), partners/ (black partner logos, trimmed), home/ (project photos), services/ (photos of the service pages), decor/map-dots.svg
+  assets/           brand/ (production logo PNGs), clients/ (white client logos, trimmed), partners/ (black partner logos, trimmed), home/ (project photos), services/ (photos of the service pages)
 wordpress/
   mu-plugins/vilax-headless.php   installed on the WP server (wp-content/mu-plugins/)
   acf-json/                       exports of the ACF groups Astro depends on (import in ACF → Tools)
@@ -164,7 +163,7 @@ schema) and sends the notification through `src/lib/contact/notify.ts`.
 ## Images
 
 WP media is optimized at build (`image.domains`: staging host + `www.vilax.es`); Gravatar via
-`remotePatterns`. Logos are production PNGs (TODO: SVG). `map-dots.svg` is the Figma dots layer only.
+`remotePatterns`. Logos are production PNGs (TODO: SVG).
 
 ## WordPress server
 

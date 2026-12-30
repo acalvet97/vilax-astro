@@ -11,7 +11,7 @@ Done (merged into `main`, previous design):
 
 - Foundation: tokens, layout, i18n route map, WordPress loaders + mocks, SEO component, link checker.
 - Header (mega menu, mobile drawer, language switcher), footer.
-- Blog: archive + article (TOC, TL;DR, FAQs + JSON-LD, CTA band, related insights).
+- Blog: archive + article (index, summary, FAQs + JSON-LD, contact card, related articles).
 - Contact page + form (Astro Action; email provider pending).
 - `components/site/`: AiLinks (`getAiLinks(locale, prompt)` + `footerAiPrompt`), SocialLinks (Remix icons).
 - Figma component library steps 1–4 (Basics, Small parts, Combined parts, Sections), code aligned with them
@@ -48,11 +48,11 @@ nothing imports them. Node IDs: `docs/design-system.md`.
    and areas by area, with production copy.
    - Done: Servicio template (`ServicePage.astro`) with Webs Corporativas and Paid Media. Next: Performance Marketing
      (Área template).
-4. **Insights and Contact** (Insights goes before the rest of phase 3): list, category and article with the new design (InsightsCarousel in the article;
-   delete `ArchivePostCard`), author pages (new), search, CtaCard (delete `ArticleCtaBanner` and `map-dots.svg`); Contact
+4. **Insights and Contact** (Insights goes before the rest of phase 3): list, category and article with the new design (InsightsCarousel in the article),
+   author pages (new), search; Contact
    with the new form. RSS feed (`/feed/`, `/en/feed/`) and a full build against WordPress.
-   - Done: list and category pages, without the search field; CtaCard (not on the article yet). Next: article, then author
-     pages and search.
+   - Done: list and category pages, without the search field, and the article. Next: author pages (with the link "Ver perfil"
+     of AuthorCard), then search.
 5. **Cases** (0017): post type and fields in WordPress (tech lead), `src/lib/cases.ts` reading them instead of the mocks
    (and those paths out of `planned-pages.ts`), then listing with filters and the two templates.
 6. **Locations** (0018): post type, taxonomies and fields in WordPress (tech lead), import of the production content,
@@ -72,7 +72,7 @@ nothing imports them. Node IDs: `docs/design-system.md`.
 
 Decide before the phase in brackets:
 
-- [4] WordPress fields for the FAQ title of an article and the author's quote; where "Añadir como fuente" links to.
+- [4] Name and languages of the new WordPress field for the author's quote (the tech lead creates it).
 - [6] About 34 production URLs in `motion-graphics`, `videomarketing` and `fotografia-marketing` don't look like
   locations: keep or redirect.
 
