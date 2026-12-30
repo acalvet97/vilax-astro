@@ -41,6 +41,8 @@ const ARTICLE_ES = `
 <h2 class="wp-block-heading">Cuándo usar subdominios: lo bueno, lo malo y lo que nadie te cuenta</h2>
 <p>Hay situaciones donde un subdominio tiene todo el sentido del mundo:</p>
 <ul class="wp-block-list"><li>Si operas en varios países (es.tusitio.com, fr.tusitio.com)</li><li>Si tienes una app o sistema técnico separado (app.tusitio.com)</li><li>Si haces testing o staging (dev.tusitio.com)</li></ul>
+<figure class="wp-block-image size-large"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 708 398'%3E%3Crect width='708' height='398' fill='gainsboro'/%3E%3C/svg%3E" alt="" width="708" height="398"/><figcaption class="wp-element-caption">Imagen de ejemplo, con su pie.</figcaption></figure>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Estructura</th><th>Autoridad</th><th>Tráfico</th><th>Total</th></tr></thead><tbody><tr><td>Subdominio</td><td>40,2 %</td><td>48,1 %</td><td>19,3 %</td></tr><tr><td>Subdirectorio</td><td>22,3 %</td><td>33,4 %</td><td>Sin datos</td></tr></tbody></table></figure>
 <h3 class="wp-block-heading">¿Y para el blog?</h3>
 <p>Ahora bien: <strong>olvídate del subdominio para cosas como el blog</strong>. Aunque se puede, es más costoso en términos de SEO.</p>
 <h2 class="wp-block-heading">Conclusión: no es blanco o negro, pero sí hay decisiones malas</h2>
@@ -128,9 +130,7 @@ const posts: Record<Locale, WpPost[]> = {
         faqs: faqsEs,
       },
       cta: {
-        eyebrow: 'Cómo trabajamos',
         title: '¿Quieres que tu web gane posiciones en Google?',
-        text: 'Analizamos la arquitectura de tu web y definimos la estructura que mejor posiciona tu negocio.',
       },
       author: { node: author },
       seo: null,

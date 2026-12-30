@@ -8,6 +8,8 @@ import { buildPath, getRoutePath, PAGE_SEGMENT, routes, type Alternate } from '.
 import { resolveImage, type ImageSource } from './wp/mocks/images';
 
 export const POSTS_PER_PAGE = 15;
+/** Posts in InsightsCarousel, as in Figma ("1 / 6"). */
+export const CAROUSEL_COUNT = 6;
 
 /** WordPress default categories ("Sin categoría"…) are never shown. */
 const EXCLUDED_CATEGORY = /^(sin-categoria|sin-categorizar|uncategorized)/;
@@ -15,8 +17,15 @@ const EXCLUDED_CATEGORY = /^(sin-categoria|sin-categorizar|uncategorized)/;
 export type Post = CollectionEntry<'posts'>;
 export type Category = CollectionEntry<'categories'>;
 
-/** "Publicado por …" line of a post card and an article. */
-export type Byline = { name: string; jobTitle?: string; /** Gravatar URL (a file with mock data). */ photo?: ImageSource };
+/** Author of a post, as the lists, cards and article show them. */
+export type Byline = {
+  name: string;
+  jobTitle?: string;
+  /** First paragraph of the biography. */
+  bio?: string;
+  /** Gravatar URL (a file with mock data). */
+  photo?: ImageSource;
+};
 
 export type PostCard = {
   title: string;
@@ -52,8 +61,8 @@ export async function getBlogCategories(locale: Locale, posts: Post[]): Promise<
 export async function getPostByline(post: Post): Promise<Byline | undefined> {
   const author = post.data.author && (await getEntry(post.data.author));
   if (!author) return undefined;
-  const { name, jobTitle, photo } = author.data;
-  return { name, jobTitle, photo: photo ? resolveImage(photo) : undefined };
+  const { name, jobTitle, bio, photo } = author.data;
+  return { name, jobTitle, bio: bio.trim().split(/\n+/)[0] || undefined, photo: photo ? resolveImage(photo) : undefined };
 }
 
 export async function toPostCard(post: Post): Promise<PostCard> {
@@ -69,7 +78,7 @@ export async function toPostCard(post: Post): Promise<PostCard> {
 }
 
 /** Up to `count` related posts: same category first, then the most recent. */
-export function getRelatedPosts(post: Post, all: Post[], count = 3): Post[] {
+export function getRelatedPosts(post: Post, all: Post[], count = CAROUSEL_COUNT): Post[] {
   const others = all.filter((p) => p.id !== post.id);
   const categoryIds = new Set(post.data.categories.map((c) => c.id));
   const sameCategory = others.filter((p) => p.data.categories.some((c) => categoryIds.has(c.id)));

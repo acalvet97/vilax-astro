@@ -1,0 +1,63 @@
+---
+/**
+ * "En este artículo": links to the article's h2 sections (Figma "ArticleIndex", 2328:574).
+ * From `lg` it's an open list in the side column, with the section being read marked by src/scripts/article-index.ts
+ * ([data-article-index]). Below, a box that starts closed.
+ */
+import { Icon } from 'astro-icon/components';
+import type { Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n/ui';
+
+type Props = { items: Array<{ id: string; text: string }>; locale: Locale };
+
+const { items, locale } = Astro.props;
+const label = useTranslations(locale)('blog.inThisArticle');
+---
+
+<details class="group bg-bg-alt lg:hidden">
+  <summary
+    class="group/row t-body-sm-medium flex list-none items-center justify-between gap-sm p-sm [&::-webkit-details-marker]:hidden"
+  >
+    {label}
+    <span
+      class="flex size-[2rem] shrink-0 items-center justify-center bg-bg transition-colors duration-200 group-hover/row:bg-accent"
+      aria-hidden="true"
+    >
+      <Icon name="ri:add-fill" class="size-sm group-open:hidden" />
+      <Icon name="ri:subtract-fill" class="hidden size-sm group-open:block" />
+    </span>
+  </summary>
+  <nav aria-label={label} class="px-sm pb-lg">
+    <ol class="t-body-sm flex flex-col gap-sm text-text-muted">
+      {items.map((item) => <li><a href={`#${item.id}`}>{item.text}</a></li>)}
+    </ol>
+  </nav>
+</details>
+
+<!-- The negative margin and the padding leave room for the focus ring, which the scroll of a long index would clip. -->
+<nav
+  aria-labelledby="article-index-title"
+  class="-m-2xs hidden max-w-[30rem] flex-col gap-md overflow-y-auto p-2xs lg:sticky lg:top-[calc(var(--header-height)+var(--spacing-xl))] lg:flex lg:max-h-[calc(100dvh-var(--header-height)-2*var(--spacing-xl))]"
+  data-article-index
+>
+  <p id="article-index-title" class="t-caption text-text-subtle">{label}</p>
+  <ol class="flex flex-col gap-md">
+    {
+      items.map((item, i) => (
+        <li>
+          <a
+            href={`#${item.id}`}
+            aria-current={i === 0 ? 'location' : undefined}
+            class="t-body-sm block text-text-subtle transition-colors duration-200 hover:text-text aria-[current]:font-medium aria-[current]:text-text"
+          >
+            {item.text}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  import '../../scripts/article-index';
+</script>

@@ -1,11 +1,11 @@
 ---
 /**
- * Latest posts in a carousel, with a link to all of them (Figma "InsightsCarousel", 2256:3907).
- * Renders nothing in a language without posts (there is no Catalan blog, see docs/architecture.md → Routes).
+ * Posts in a carousel, with a link to all of them: the latest ones, or `posts` (related articles) (Figma "InsightsCarousel", 2256:3907).
+ * Renders nothing without posts, e.g. in Catalan (there is no Catalan blog, see docs/architecture.md → Routes).
  */
 import type { Locale } from '../../i18n/config';
 import { getRoutePath } from '../../i18n/routes';
-import { getPosts, toPostCard } from '../../lib/blog';
+import { CAROUSEL_COUNT, getPosts, toPostCard, type Post } from '../../lib/blog';
 import PostCard from '../blog/PostCard.astro';
 import Carousel from '../ui/Carousel.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
@@ -17,13 +17,12 @@ type Props = {
   title: string;
   /** Text of the link to every post. */
   cta: string;
+  posts?: Post[];
 };
 
-const { locale, eyebrow, title, cta } = Astro.props;
+const { locale, eyebrow, title, cta, posts } = Astro.props;
 
-const COUNT = 6; // as in Figma ("1 / 6")
-const posts = await getPosts(locale);
-const cards = await Promise.all(posts.slice(0, COUNT).map(toPostCard));
+const cards = await Promise.all((posts ?? (await getPosts(locale))).slice(0, CAROUSEL_COUNT).map(toPostCard));
 ---
 
 {

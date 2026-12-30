@@ -1,40 +1,39 @@
 ---
 /**
- * Blog article (Figma "ArtículoBlog", 2034:686):
- *   heading (categories, title, date · reading time, author)
- *   "En este artículo" table of contents (sticky on desktop)
- *   TL;DR (ACF) → content (WordPress editor) → FAQs (ACF)
- *   CTA band (copy per article from the ACF "CTA" group, default copy when empty)
- *   "Insights relacionados"
+ * Insights article (Figma "Artículo", 2300:4525, mobile 2300:5753): header (author, date, "Resumir con IA"), index and
+ * body (summary and content from WordPress, author, "Añadir como fuente"), Faqs, CtaCard and related articles.
+ * The title of CtaCard comes from the ACF group "CTA" of the post, or is the one of the lists.
  */
-import ArchivePostCard from '../components/blog/ArchivePostCard.astro';
-import AuthorByline from '../components/blog/AuthorByline.astro';
-import Faqs from '../components/blog/Faqs.astro';
-import TableOfContents from '../components/blog/TableOfContents.astro';
-import TagList from '../components/blog/TagList.astro';
+import { Image } from 'astro:assets';
+import ArticleIndex from '../components/blog/ArticleIndex.astro';
+import AuthorCard from '../components/blog/AuthorCard.astro';
 import Prose from '../components/content/Prose.astro';
-import ArticleCtaBanner from '../components/sections/ArticleCtaBanner.astro';
+import CtaCard from '../components/sections/CtaCard.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import InsightsCarousel from '../components/sections/InsightsCarousel.astro';
+import AiLinks from '../components/site/AiLinks.astro';
+import BackLink from '../components/ui/BackLink.astro';
 import Button from '../components/ui/Button.astro';
-import { site } from '../config/site';
+import Tag from '../components/ui/Tag.astro';
+import { googleSourceUrl, site } from '../config/site';
+import { blogContent } from '../content/blog';
 import { getRoutePath } from '../i18n/routes';
 import { formatDate, useTranslations } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPostByline, getPostCategories, toPostCard, type PostProps } from '../lib/blog';
+import { getPostByline, getPostCategories, type PostProps } from '../lib/blog';
 import { buildFaqJsonLd } from '../lib/faq';
 
 type Props = Omit<PostProps, 'template'>;
 
 const { locale, post, related, alternates } = Astro.props;
 const t = useTranslations(locale);
+const { ctaTitle, article: copy } = blogContent[locale];
 const { data } = post;
 
-const [byline, categories, relatedCards] = await Promise.all([
-  getPostByline(post),
-  getPostCategories(post),
-  Promise.all(related.map(toPostCard)),
-]);
+const [author, [category]] = await Promise.all([getPostByline(post), getPostCategories(post)]);
 
 const faqSchema = buildFaqJsonLd(data.faqs);
+const aiPrompt = copy.aiPrompt(data.title, new URL(data.path, site.url).href);
 ---
 
 <BaseLayout
@@ -49,71 +48,78 @@ const faqSchema = buildFaqJsonLd(data.faqs);
 >
   {faqSchema && <script is:inline slot="head" type="application/ld+json" set:html={faqSchema} />}
 
-  <article class="wrapper">
-    <div
-      class="grid gap-3xl border-b border-border pt-4xl pb-6xl lg:grid-cols-[minmax(0,925fr)_minmax(0,520fr)] lg:gap-x-[9.6875%] lg:pt-6xl"
-    >
-      <!-- Heading -->
-      <header class="flex flex-col gap-4xl border-b border-border pb-3xl lg:col-start-1 lg:gap-6xl">
-        <div class="flex flex-col gap-2xl">
-          <TagList items={categories.map((c) => ({ label: c.data.name, href: c.data.path }))} label={t('blog.categories')} />
-          <h1 class="t-display-lg">{data.title}</h1>
-          <p class="t-data-sm text-text-muted">
-            <time class="t-data-md" datetime={data.date.toISOString()}>{formatDate(data.date, locale)}</time>
-            <span aria-hidden="true">&nbsp;·&nbsp;</span>
-            {data.readingMinutes} {t('blog.minutesRead')}
-          </p>
+  <article>
+    <header class="wrapper flex flex-col gap-5xl py-section-space-md">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-sm">
+          <BackLink href={getRoutePath('blog', locale)}>{t('blog.title')}</BackLink>
+          {category && <Tag>{category.data.name}</Tag>}
         </div>
-        {byline && <AuthorByline author={byline} locale={locale} />}
-      </header>
+        <h1 class="t-display-lg max-w-[67.125rem] wrap-break-word">{data.title}</h1>
+      </div>
 
-      <!-- Table of contents -->
-      {
-        data.toc.length > 0 && (
-          <aside class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <TableOfContents
-              items={data.toc}
-              locale={locale}
-              class="lg:sticky lg:top-[calc(var(--header-height)+var(--spacing-xl))] lg:max-h-[calc(100dvh-var(--header-height)-2*var(--spacing-xl))] lg:overflow-y-auto"
-            />
-          </aside>
-        )
-      }
-
-      <!-- Body -->
-      <div class="flex flex-col gap-4xl lg:col-start-1">
+      <!-- Below lg the date goes last, in one line. -->
+      <div class="flex flex-col gap-lg border-t border-border pt-xl lg:flex-row lg:items-center lg:gap-2xl">
         {
-          data.tldr && (
-            <div class="flex flex-col gap-xl border-l-4 border-accent pl-lg lg:pl-2xl">
-              <p class="t-heading-xl">TL;DR</p>
-              <p class="t-heading-sm">{data.tldr}</p>
+          author && (
+            <div class="flex items-center gap-sm">
+              <div class="size-[3rem] shrink-0 overflow-hidden rounded-full bg-border">
+                {author.photo && <Image {...author.photo} alt="" width={48} height={48} densities={[1, 2]} />}
+              </div>
+              <div class="flex min-w-0 flex-col gap-3xs">
+                <p class="t-body-sm-medium">{author.name}</p>
+                {author.jobTitle && <p class="t-caption text-text-subtle">{author.jobTitle}</p>}
+              </div>
             </div>
           )
         }
-        <Prose html={data.content} />
-        <Faqs items={data.faqs} locale={locale} />
+        <p class="t-data-sm text-text-subtle max-lg:order-last lg:flex lg:flex-col lg:gap-3xs">
+          <time class="lg:t-data-md lg:text-text" datetime={data.date.toISOString()}>{formatDate(data.date, locale)}</time>
+          {' '}<span class="lg:hidden" aria-hidden="true">·</span>{' '}
+          <span>{data.readingMinutes} {t('blog.minutesRead')}</span>
+        </p>
+        <div class="flex flex-col gap-sm lg:ml-auto lg:flex-row lg:items-center">
+          <p class="t-caption text-text-muted">{t('blog.aiSummary')}</p>
+          <AiLinks locale={locale} prompt={aiPrompt} label={t('blog.aiSummaryWith')} class="gap-2xs" />
+        </div>
+      </div>
+    </header>
+
+    <div
+      class="wrapper grid gap-3xl pb-section-space-md lg:grid-cols-[minmax(16rem,1fr)_minmax(0,44.25rem)] lg:gap-lg"
+    >
+      <div>{data.toc.length > 0 && <ArticleIndex items={data.toc} locale={locale} />}</div>
+
+      <div class="flex min-w-0 flex-col gap-4xl">
+        <div class="flex flex-col gap-2xl">
+          {
+            data.tldr && (
+              <div class="flex flex-col gap-xs">
+                <p class="t-caption text-text-subtle">{t('blog.summary')}</p>
+                <p class="t-heading-sm">{data.tldr}</p>
+              </div>
+            )
+          }
+          <Prose html={data.content} />
+        </div>
+
+        <div class="flex flex-col gap-xl">
+          {author && <AuthorCard author={author} />}
+          <div class="flex flex-col items-start gap-md md:flex-row md:items-center md:gap-2xl">
+            <div class="t-body-sm flex flex-1 flex-col gap-3xs">
+              <p class="t-body-sm-medium">{copy.source.title}</p>
+              <p class="text-text-muted">{copy.source.text}</p>
+            </div>
+            <Button variant="secondary" href={googleSourceUrl} target="_blank" rel="noopener noreferrer" class="shrink-0">
+              {copy.source.button}
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
   </article>
 
-  <ArticleCtaBanner locale={locale} eyebrow={data.cta.eyebrow} title={data.cta.title} text={data.cta.text} />
-
-  <!-- Related -->
-  {
-    relatedCards.length > 0 && (
-      <section aria-labelledby="related-title" class="wrapper flex flex-col gap-4xl py-4xl lg:gap-6xl lg:py-6xl">
-        <div class="flex flex-wrap items-start justify-between gap-lg">
-          <h2 id="related-title" class="t-heading-xl">
-            {t('blog.related')}
-          </h2>
-          <Button href={getRoutePath('blog', locale)}>{t('blog.viewAll')}</Button>
-        </div>
-        <div class="grid gap-x-md gap-y-3xl md:grid-cols-2 lg:grid-cols-3">
-          {relatedCards.map((c) => (
-            <ArchivePostCard card={c} locale={locale} variant="related" headingLevel="h3" />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  <FaqSection eyebrow={copy.faqs.eyebrow} title={copy.faqs.title} items={data.faqs} />
+  <CtaCard locale={locale} title={data.ctaTitle ?? ctaTitle} last={related.length === 0} />
+  <InsightsCarousel locale={locale} posts={related} {...copy.related} />
 </BaseLayout>

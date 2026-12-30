@@ -36,7 +36,7 @@ export const POSTS_QUERY = /* GraphQL */ `
           # ACF sub-field GraphQL names are tituloFaq / textFaq; aliased to question / answer.
           faqs { question: tituloFaq answer: textFaq }
         }
-        cta { eyebrow title text }
+        cta { title }
         author {
           node {
             databaseId
@@ -163,8 +163,8 @@ export type WpPost = {
     tldr: string | null;
     faqs: Array<{ question: string | null; answer: string | null }> | null;
   } | null;
-  /** ACF group "CTA" (wordpress/acf-json/group_vilax_cta.json): CTA band copy (empty → default copy). */
-  cta?: { eyebrow: string | null; title: string | null; text: string | null } | null;
+  /** ACF group "CTA" (wordpress/acf-json/group_vilax_cta.json); its eyebrow and text aren't used any more. */
+  cta?: { title: string | null } | null;
   author: { node: WpAuthor | null } | null;
   seo: WpSeo;
 };
