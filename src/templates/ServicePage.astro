@@ -1,6 +1,7 @@
 ---
 /**
- * Service page (Figma template Servicio, 14:862; Webs Corporativas, 2212:920 desktop and 2212:1399 mobile).
+ * Service page (Figma template Servicio, 14:862; Webs Corporativas, 2212:920 desktop and 2212:1399 mobile;
+ * Paid Media, 2212:2125 and 2212:2609). `approach`, `video` and the partner logos are only on the services that have them.
  * Copy: src/content/services/. The title of the CTA is the one of Home (docs/design-system.md → Usage rules).
  */
 import CasesCarousel from '../components/sections/CasesCarousel.astro';
@@ -22,9 +23,9 @@ import { buildFaqJsonLd } from '../lib/faq';
 type Props = { locale: Locale; service: ServiceKey };
 
 const { locale, service } = Astro.props;
-const { image, videoCover, content }: Service = services[service];
-const { seo, hero, includes, about, process, video, cta, faq } = content[locale];
-const { button, cases } = serviceShared[locale];
+const { image, approachImage, partners, videoCover, content }: Service = services[service];
+const { seo, hero, includes, about, process, approach, video, cta, faq } = content[locale];
+const { button, cases, partners: partnersEyebrow } = serviceShared[locale];
 const home = homeContent[locale];
 const faqSchema = buildFaqJsonLd(faq.items);
 ---
@@ -40,9 +41,31 @@ const faqSchema = buildFaqJsonLd(faq.items);
   <Hero locale={locale} {...hero} button={button} clients={home.about.clients} />
   <ServiceList {...includes} />
   <CasesCarousel locale={locale} {...cases} cta={home.cases.cta} spacing="sm" />
-  <MediaText locale={locale} {...about} button={button} image={image} />
-  <Process {...process} />
-  {video && videoCover && <ServiceVideo locale={locale} {...video} title={hero.title} cover={videoCover} />}
+  <MediaText locale={locale} id="about-title" {...about} button={button} image={image} spacing="top-sm" />
+  <Process {...process} partners={partners && { eyebrow: partnersEyebrow, logos: partners }} />
+  {
+    approach && approachImage && (
+      <MediaText
+        locale={locale}
+        id="approach-title"
+        {...approach}
+        button={button}
+        image={approachImage}
+        spacing="bottom-sm"
+      />
+    )
+  }
+  {
+    video && videoCover && (
+      <ServiceVideo
+        locale={locale}
+        {...video}
+        title={hero.title}
+        cover={videoCover}
+        spacing={approach ? 'top-sm' : 'md'}
+      />
+    )
+  }
   <CtaBanner locale={locale} eyebrow={cta.eyebrow} title={home.cta.title} button={button} />
   <FaqSection {...faq} />
 </BaseLayout>

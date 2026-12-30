@@ -28,7 +28,8 @@ design system.
 src/
   pages/            index.astro, ca/index.astro, en/index.astro (Home placeholder)
                     contacto.astro, ca/contacte.astro, en/contact.astro
-                    desarrollo-web/, ca/desenvolupament-web/, en/web-development/ → service pages, one file each
+                    desarrollo-web/, ca/desenvolupament-web/, en/web-development/, [ca/|en/]performance-marketing/ → service pages,
+                    one file each
                     [...path].astro → every WordPress-driven blog URL (see lib/blog.ts)
   templates/        HomePage, ServicePage, ContactPage, BlogArchive, BlogPost
   actions/          index.ts → Astro Actions (`contact`; the only on-demand code)
@@ -46,7 +47,7 @@ src/
                     HomeSectors (tabs that advance by themselves; carousel below lg), CasesCarousel,
                     PartnerRow (partner logos; they move by themselves when they don't fit), InsightsCarousel
                     (latest posts; hidden in a language without posts), and those of the service pages: Hero (title and client
-                    logos), ServiceList, MediaText (text and square photo), Process (numbered steps), ServiceVideo (YouTube on
+                    logos), ServiceList, MediaText (text and square photo), Process (numbered steps, and partner logos on some services), ServiceVideo (YouTube on
                     click, decision 0019)
     contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
     ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
@@ -150,7 +151,7 @@ schema) and sends the notification through `src/lib/contact/notify.ts`.
 ## Routes
 
 - Route map with translated slugs: `src/i18n/routes.ts` (`home`, `about` sobre-nosotros/sobre-nosaltres/
-  about-us, `contact` contacto/contacte/contact, `blog` insights, `category`, `author`, `cases` casos/casos/cases, the five service areas, and each service that is built, e.g. `corporateWebsites`).
+  about-us, `contact` contacto/contacte/contact, `blog` insights, `category`, `author`, `cases` casos/casos/cases, the five service areas, and each service that is built, e.g. `corporateWebsites`, `paidMedia`).
   Trailing slashes always (`trailingSlash: 'always'`), ES at the root.
 - Blog URLs (`getBlogPaths()` in `src/lib/blog.ts`, rendered by `src/pages/[...path].astro`):
   `/insights/`, `/insights/page/N/` (8 per page), `/category/<slug>/` (+ pages), `/<post-slug>/`, with

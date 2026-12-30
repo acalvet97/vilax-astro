@@ -1,17 +1,21 @@
 ---
 /**
  * Numbered steps on gray (Figma "Process", 14:393, with "Step", 11:183).
- * Not built yet: the partner logos below the steps (Figma "Partners", used by other services).
+ * With `partners`, the logos of the certified partners go below the steps: only for the services that have them.
  */
+import { Image } from 'astro:assets';
+import type { Partner } from '../../content/partners';
+import Eyebrow from '../ui/Eyebrow.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 type Props = {
   eyebrow: string;
   title: string;
   steps: { title: string; text: string }[];
+  partners?: { eyebrow: string; logos: Partner[] };
 };
 
-const { eyebrow, title, steps } = Astro.props;
+const { eyebrow, title, steps, partners } = Astro.props;
 ---
 
 <section class="bg-bg-alt" aria-labelledby="process-title">
@@ -30,5 +34,22 @@ const { eyebrow, title, steps } = Astro.props;
         ))
       }
     </ol>
+    {
+      partners && (
+        <div class="flex flex-col gap-lg border-t border-border pt-xl md:flex-row md:flex-wrap md:items-center md:justify-between">
+          <Eyebrow id="process-partners-title">{partners.eyebrow}</Eyebrow>
+          <ul
+            class="grid grid-cols-2 gap-x-sm gap-y-lg md:flex md:items-center md:gap-2xl"
+            aria-labelledby="process-partners-title"
+          >
+            {partners.logos.map(({ name, logo, width }) => (
+              <li class="flex h-[2.5rem] items-center">
+                <Image src={logo} alt={name} width={width} densities={[1, 2, 3]} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </div>
 </section>

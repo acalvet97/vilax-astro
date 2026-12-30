@@ -1,5 +1,5 @@
 /**
- * Partner logos (PartnerRow.astro), in the order and at the size of Figma: `width` is the size on screen, in px.
+ * Partner logos (PartnerRow.astro and, for some services, Process.astro), in the order and at the size of Figma: `width` is the size on screen, in px.
  * Black logos on a transparent background, without margins: the SVGs come from Figma, the PNGs from production
  * (www.vilax.es), recolored from light gray to the near-black that Figma shows.
  */
@@ -22,3 +22,8 @@ export const partners: Partner[] = [
   { name: 'Microsoft Advertising', logo: microsoftAdvertising, width: 110 },
   { name: 'Semrush', logo: semrush, width: 127 },
 ];
+
+/** Partners that certify the team in advertising (Paid Media). */
+export const adPartners = partners.filter(({ logo }) =>
+  [googlePartner, metaBusinessPartner, tiktokMarketingPartner, microsoftAdvertising].includes(logo),
+);

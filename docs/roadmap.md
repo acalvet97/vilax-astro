@@ -24,7 +24,7 @@ Done (merged into `main`, previous design):
 - Wrapper max width 1440px (PR #10). Logo 136px on desktop (PR #17). Windows-safe lockfile (PR #18).
 
 Pending translation review: CA and EN of Home (`src/content/home.ts`) and Webs Corporativas
-(`src/content/services/corporate-websites.ts` and `index.ts`), listed in each file's comment.
+(`src/content/services/corporate-websites.ts` and `index.ts`) and Paid Media (`paid-media.ts`), listed in each file's comment.
 
 Pending in WordPress (tech lead): real categories on the test posts, TL;DR/FAQs/author on the EN test post,
 Yoast title separator `|`, fill CTA fields.
@@ -46,8 +46,8 @@ nothing imports them. Node IDs: `docs/design-system.md`.
 3. **Services**: Servicio and Área templates. First Webs Corporativas and Paid Media (approved copy in
    Figma) and Performance Marketing (production copy: its Figma text is a template example), then the other services
    and areas by area, with production copy.
-   - Done: Servicio template (`ServicePage.astro`) with Webs Corporativas. Next: Paid Media (adds a second MediaText, its
-     checklist and the partner logos of Process).
+   - Done: Servicio template (`ServicePage.astro`) with Webs Corporativas and Paid Media. Next: Performance Marketing
+     (Área template).
 4. **Insights and Contact**: list, category and article with the new design (InsightsCarousel in the article;
    delete `ArchivePostCard`), author pages (new), search, CtaCard (delete `ArticleCtaBanner` and `map-dots.svg`); Contact
    with the new form. RSS feed (`/feed/`, `/en/feed/`) and a full build against WordPress.
@@ -83,7 +83,9 @@ None of these block the code: for menus, contact details and texts the owners in
   automatic and the width follows Figma.
 - Address: "C/ Sant Climent 34" (footer) vs "Ctra. de Sant Climent, 34" (Contacto). The code uses
   `src/config/site.ts`.
-- Paid Media still shows PartnerStrip, which won't be built (`docs/design-system.md` → Figma file).
+- Paid Media: the photos are web design mockups (one is also the cover of the video, and is on Webs Corporativas too); the code
+  uses production's, of ad campaigns. As on Webs Corporativas, the answers of the closed questions come from
+  production and CtaBanner uses the title of Home.
 - Artículo: H3 uses `t-heading-xs`, but Foundations says article H3 is `t-heading-sm` (the code follows Foundations).
 - MobileMenu: only drawn on light, but Home is dark (the code follows the page); "Servicios" has no sign that it opens a
   submenu (the code adds a chevron).

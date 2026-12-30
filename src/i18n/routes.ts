@@ -24,6 +24,11 @@ export const routes = {
     ca: 'desenvolupament-web/disseny-i-desenvolupament-de-webs-corporatives',
     en: 'web-development/corporate-website-design-and-development',
   },
+  paidMedia: {
+    es: 'performance-marketing/paid-media',
+    ca: 'performance-marketing/agencia-de-paid-media-google-ads-meta-ads-i-mes',
+    en: 'performance-marketing/paid-media-agency-google-ads-meta-ads-and-more',
+  },
   // WordPress-driven sections (bases for archives and singles)
   blog: { es: 'insights', ca: 'insights', en: 'insights' },
   category: { es: 'category', ca: 'category', en: 'category' },

@@ -4,6 +4,7 @@
  * "VideoThumb", 11:243, and "SpeakerCard", 11:247).
  * Only the cover loads with the page; the play button replaces it with the YouTube player
  * (src/scripts/video-embed.ts, [data-video-embed]; decision 0019).
+ *  - spacing: `top-sm` when the section above is also white.
  */
 import { Image } from 'astro:assets';
 import type { Locale } from '../../i18n/config';
@@ -19,13 +20,19 @@ type Props = {
   /** With its quotation marks. */
   quote: string;
   speaker: { name: string; role: string };
+  spacing?: 'md' | 'top-sm';
 };
 
-const { locale, youtubeId, title, cover, quote, speaker } = Astro.props;
+const { locale, youtubeId, title, cover, quote, speaker, spacing = 'md' } = Astro.props;
 const t = useTranslations(locale);
+
+const spacings = {
+  md: 'py-section-space-md',
+  'top-sm': 'pt-section-space-sm pb-section-space-md',
+};
 ---
 
-<section class="wrapper py-section-space-md" aria-label={`${t('video.label')}: ${title}`}>
+<section class:list={['wrapper', spacings[spacing]]} aria-label={`${t('video.label')}: ${title}`}>
   <div class="grid gap-lg md:grid-cols-2">
     <div
       data-video-embed={youtubeId}

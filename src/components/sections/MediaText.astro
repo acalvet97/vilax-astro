@@ -2,6 +2,7 @@
 /**
  * Text with a square photo on the right, below the text on mobile (Figma "MediaText", 12:513). The button goes to
  * Contact. The photo illustrates the text, so it's hidden from screen readers.
+ *  - spacing: `sm` above or below when the section on that side is also white.
  * Not built yet: the checklist (Figma "Checklist", used by other services).
  */
 import { Image } from 'astro:assets';
@@ -12,21 +13,29 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
 type Props = {
   locale: Locale;
+  /** Id of the title, unique on the page. */
+  id: string;
   eyebrow: string;
   title: string;
   text: string;
   button: string;
   image: ImageMetadata;
+  spacing: 'top-sm' | 'bottom-sm';
 };
 
-const { locale, eyebrow, title, text, button, image } = Astro.props;
+const { locale, id, eyebrow, title, text, button, image, spacing } = Astro.props;
+
+const spacings = {
+  'top-sm': 'pt-section-space-sm pb-section-space-md',
+  'bottom-sm': 'pt-section-space-md pb-section-space-sm',
+};
 ---
 
-<section class="wrapper pt-section-space-sm pb-section-space-md" aria-labelledby="media-text-title">
+<section class:list={['wrapper', spacings[spacing]]} aria-labelledby={id}>
   <div class="grid items-center gap-2xl md:grid-cols-2 md:gap-lg">
     <div class="flex flex-col items-start gap-2xl md:pr-3xl">
       <div class="flex flex-col gap-xl">
-        <SectionHeading id="media-text-title" eyebrow={eyebrow} title={title} />
+        <SectionHeading id={id} eyebrow={eyebrow} title={title} />
         <p class="t-body-sm text-text-muted">{text}</p>
       </div>
       <Button href={getRoutePath('contact', locale)}>{button}</Button>
