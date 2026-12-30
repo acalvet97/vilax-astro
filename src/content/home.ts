@@ -65,6 +65,8 @@ type HomeContent = {
   /** The cases themselves: src/lib/cases.ts. */
   cases: { eyebrow: string; title: string; cta: string };
   sectors: { eyebrow: string; title: string; items: Record<SectorKey, Item> };
+  /** The logos: src/content/partners.ts. */
+  partners: { eyebrow: string };
 };
 
 export const homeContent: Record<Locale, HomeContent> = {
@@ -162,6 +164,9 @@ export const homeContent: Record<Locale, HomeContent> = {
         },
       },
     },
+    partners: {
+      eyebrow: 'Partners digitales',
+    },
   },
   ca: {
     seo: {
@@ -257,6 +262,9 @@ export const homeContent: Record<Locale, HomeContent> = {
         },
       },
     },
+    partners: {
+      eyebrow: 'Partners digitals',
+    },
   },
   en: {
     seo: {
@@ -351,6 +359,9 @@ export const homeContent: Record<Locale, HomeContent> = {
           text: 'We help service companies stand out, convey credibility, and connect with the right clients through their brand and website.',
         },
       },
+    },
+    partners: {
+      eyebrow: 'Digital partners',
     },
   },
 };

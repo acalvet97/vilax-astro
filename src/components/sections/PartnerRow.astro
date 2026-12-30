@@ -1,0 +1,68 @@
+---
+/**
+ * Partner logos in one row, between two lines (Figma "PartnerRow", 2256:3880).
+ *
+ *  - Room for everything: fixed row, eyebrow on the left and logos on the right (Display=Desktop).
+ *  - Less room: the logos move by themselves in a loop from edge to edge of the page, and can be swiped
+ *    (Display=Mobile; src/scripts/marquee.ts, [data-marquee]). With reduced motion they only move when swiped.
+ *
+ * The change depends on the width of the row (77rem, what the eyebrow and the logos take), not on `lg`: between
+ * 1025px and about 1330px the fixed row doesn't fit.
+ * The loop needs the list three times; only the first one is for screen readers.
+ */
+import { Image } from 'astro:assets';
+import { partners } from '../../content/partners';
+import Eyebrow from '../ui/Eyebrow.astro';
+
+type Props = { eyebrow: string };
+
+const { eyebrow } = Astro.props;
+const copies = [0, 1, 2];
+---
+
+<section class="bg-bg pt-section-space-md pb-section-space-sm" aria-labelledby="partners-title">
+  <div class="wrapper">
+    <div class="@container border-y border-border py-xl">
+      <div class="flex flex-col gap-lg @min-[77rem]:flex-row @min-[77rem]:items-center @min-[77rem]:justify-between">
+        <Eyebrow id="partners-title" class="shrink-0">{eyebrow}</Eyebrow>
+
+        <div
+          data-marquee
+          role="group"
+          aria-labelledby="partners-title"
+          class="-mx-[var(--layout-gutter)] flex [scrollbar-width:none] gap-3xl overflow-x-auto @min-[77rem]:mx-0 @min-[77rem]:overflow-visible [&::-webkit-scrollbar]:hidden"
+        >
+          {
+            copies.map((copy) => (
+              <ul
+                aria-hidden={copy > 0 ? 'true' : undefined}
+                class:list={[
+                  'flex shrink-0 items-center gap-3xl @min-[77rem]:gap-2xl',
+                  copy > 0 && '@min-[77rem]:hidden',
+                ]}
+              >
+                {partners.map(({ name, logo, width }) => (
+                  <li class="shrink-0">
+                    <Image
+                      src={logo}
+                      alt={copy > 0 ? '' : name}
+                      width={width}
+                      densities={[1, 2, 3]}
+                      loading="eager"
+                      fetchpriority="low"
+                      class="max-w-none"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/marquee';
+</script>
