@@ -48,6 +48,11 @@
     @apply t-body-sm;
   }
 
+  /* Browsers and Tailwind leave the arrow cursor on buttons; links already have the pointer. */
+  :is(button, summary):not(:disabled) {
+    cursor: pointer;
+  }
+
   /* Set on every element, not only on focus: transition-colors also animates the outline,
      and the ring would fade in from the text color. */
   * {

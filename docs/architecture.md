@@ -38,11 +38,12 @@ src/
     blog/           PostCard, AuthorByline, TableOfContents, Faqs, TagList, Pagination
     content/        Prose (WordPress HTML, scoped :global styles)
     sections/       CtaBanner (dark band with dotted map; reusable), ClientLogos (rotating; goes inside
-                    a `wrapper`), FaqSection, HomeHero (moving project photos, CSS only), HomeAbout
+                    a `wrapper`), FaqSection, HomeHero (moving project photos, CSS only), HomeAbout, HomeAreas,
+                    HomeSectors (tabs that advance by themselves; carousel below lg)
     contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
     ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
                     light/dark; used by the header Contact (medium), CtaBanner and forms),
-                    Accordion (`variant` question/area; used by blog Faqs and FaqSection), Carousel (goes outside
+                    Accordion (`variant` question/area; used by blog Faqs, FaqSection and HomeAreas), Carousel (goes outside
                     `wrapper`),
                     IconTile (40px icon link, `tone` accent/inverse; used by SocialLinks and AiLinks)
     site/           AiLinks ("Ask AI" tiles, takes a prompt), SocialLinks
@@ -56,11 +57,11 @@ src/
     contact/        notify.ts (notification email; provider pending)
   i18n/             config.ts (locales, WPML codes), routes.ts (route map), ui.ts (UI strings, default copy)
   config/site.ts    address, email, phone, social links, "Ask AI" prompt + getAiLinks()
-  scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts, carousel.ts, auto-motion.ts
+  scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts, carousel.ts, sector-tabs.ts, auto-motion.ts
                     (timer for anything that moves by itself)
   styles/           tokens.css (Figma variables), global.css (wrapper, focus ring, --header-height)
   integrations/     link-check.ts (broken internal links fail the build), planned-pages.ts (pages linked, not built yet)
-  assets/           brand/ (production logo PNGs), clients/ (white client logos, trimmed), home/ (hero photos), decor/map-dots.svg
+  assets/           brand/ (production logo PNGs), clients/ (white client logos, trimmed), home/ (project photos), decor/map-dots.svg
 wordpress/
   mu-plugins/vilax-headless.php   installed on the WP server (wp-content/mu-plugins/)
   acf-json/                       exports of the ACF groups Astro depends on (import in ACF → Tools)
@@ -138,7 +139,7 @@ schema) and sends the notification through `src/lib/contact/notify.ts`.
 ## Routes
 
 - Route map with translated slugs: `src/i18n/routes.ts` (`home`, `about` sobre-nosotros/sobre-nosaltres/
-  about-us, `contact` contacto/contacte/contact, `blog` insights, `category`, `author`, `cases` casos/casos/cases).
+  about-us, `contact` contacto/contacte/contact, `blog` insights, `category`, `author`, `cases` casos/casos/cases, and the five service areas).
   Trailing slashes always (`trailingSlash: 'always'`), ES at the root.
 - Blog URLs (`getBlogPaths()` in `src/lib/blog.ts`, rendered by `src/pages/[...path].astro`):
   `/insights/`, `/insights/page/N/` (8 per page), `/category/<slug>/` (+ pages), `/<post-slug>/`, with

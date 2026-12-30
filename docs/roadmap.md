@@ -2,7 +2,7 @@
 
 Project status and next steps. Update it when a step is done or plans change.
 
-## Status (2026-12-29)
+## Status (2026-12-30)
 
 The site is being rebuilt on the new Figma file "VILAX ASTRO" (decision 0014). What was built before (header, blog,
 contact) works, but follows the previous design until its phase below.
@@ -39,7 +39,7 @@ nothing imports them. Node IDs: `docs/design-system.md`.
      components (TextLink, BackLink, Eyebrow, Tag, FilterTag, PlayButton, Checkbox, SectionHeading), Accordion,
      Carousel, shared scripts for carousels (`carousel.ts`) and automatic motion (`auto-motion.ts`).
 2. **Home**: its sections, CasesCarousel (mock cases until phase 5), InsightsCarousel, CtaBanner.
-   - Done: HomeHero, HomeAbout, ClientLogos (also on Contact).
+   - Done: HomeHero, HomeAbout, ClientLogos (also on Contact), HomeAreas, HomeSectors (photos of 4 sectors missing).
 3. **Services**: Servicio and Área templates. First Webs Corporativas and Paid Media (approved copy in
    Figma) and Performance Marketing (production copy: its Figma text is a template example), then the other services
    and areas by area, with production copy.
@@ -86,6 +86,9 @@ None of these block the code: for menus, contact details and texts the owners in
 - Foundations → "Movimiento automático" says it stops on touch: add that this is only for interactive elements.
 - HomeHero: which way each column moves and how fast (the code moves them in opposite directions, one loop per
   minute). On tablet the wall ends 16px before the container (the code fills it).
-- LogoTile: the Nestlé logo is stretched (the code keeps its proportions); Interflon, Ajuntament de Sant Boi, ProteinK,
+- HomeSectors: no photo for Educación, Automoción, Industria and Servicios profesionales (gray box, also in the code);
+  the mobile frame has shorter texts for two sectors (the code uses those of SectorTabs).
+- LogoTile: Re-Read is no longer shown on the site; the Nestlé logo is stretched (the code keeps its proportions); Wolf
+  Group, Instituto Rubí, Interflon, Ajuntament de Sant Boi, ProteinK,
   Radhe Shyam and Tgt rotate on the site but have no tile.
 - Missing: open mega menu and mobile submenus, form sending and success states, empty results of search and filters.
