@@ -1,13 +1,15 @@
 ---
 /**
- * FAQ section for Astro-owned pages (Figma "Service_FAQs", 2034:8625): eyebrow,
- * title and an optional CTA on the left; the shared accordion on the right.
+ * FAQ section for Astro-owned pages (Figma "Faqs", 14:518): eyebrow and title on
+ * the left, above the questions below `lg`; the shared accordion on the right.
+ * `cta` is only for Contact, from the previous design (until phase 4).
  * Copy comes from each page's content in src/content/. The page adds the
  * FAQPage JSON-LD (buildFaqJsonLd in src/lib/faq.ts).
  */
 import type { FaqItem } from '../../lib/faq';
-import Button from '../ui/Button.astro';
 import Accordion from '../ui/Accordion.astro';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
 
 type Props = {
   eyebrow: string;
@@ -24,15 +26,10 @@ const { eyebrow, title, items, cta, class: className } = Astro.props;
   items.length > 0 && (
     <section
       aria-labelledby="faq-section-title"
-      class:list={['wrapper grid gap-2xl py-4xl lg:grid-cols-2 lg:gap-md lg:py-7xl', className]}
+      class:list={['wrapper grid items-start gap-xl py-section-space-md lg:grid-cols-2 lg:gap-lg', className]}
     >
       <div class="flex flex-col items-start gap-2xl">
-        <div class="flex max-w-[40.125rem] flex-col gap-sm">
-          <p class="t-eyebrow text-text-subtle">{eyebrow}</p>
-          <h2 id="faq-section-title" class="t-heading-xl">
-            {title}
-          </h2>
-        </div>
+        <SectionHeading id="faq-section-title" eyebrow={eyebrow} title={title} class="lg:max-w-[29rem]" />
         {cta && <Button href={cta.href}>{cta.label}</Button>}
       </div>
       <Accordion items={items.map((item) => ({ title: item.question, content: item.answer }))} />

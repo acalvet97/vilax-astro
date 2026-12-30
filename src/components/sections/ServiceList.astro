@@ -1,0 +1,29 @@
+---
+/**
+ * What a service includes, one row each with a line between them (Figma "ServiceList", 2180:713, with
+ * "ServiceListItem", 2177:493).
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+
+type Props = {
+  eyebrow: string;
+  title: string;
+  items: { title: string; text: string }[];
+};
+
+const { eyebrow, title, items } = Astro.props;
+---
+
+<section class="wrapper flex flex-col gap-2xl py-section-space-sm" aria-labelledby="service-list-title">
+  <SectionHeading id="service-list-title" eyebrow={eyebrow} title={title} class="max-w-[44.25rem]" />
+  <ul>
+    {
+      items.map((item) => (
+        <li class="grid items-start gap-xs border-t border-border py-xl first:border-t-0 md:grid-cols-2 md:gap-lg">
+          <h3 class="t-heading-md">{item.title}</h3>
+          <p class="t-body-sm text-text-muted md:max-w-[36.625rem]">{item.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

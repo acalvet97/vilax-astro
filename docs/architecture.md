@@ -28,10 +28,12 @@ design system.
 src/
   pages/            index.astro, ca/index.astro, en/index.astro (Home placeholder)
                     contacto.astro, ca/contacte.astro, en/contact.astro
+                    desarrollo-web/, ca/desenvolupament-web/, en/web-development/ → service pages, one file each
                     [...path].astro → every WordPress-driven blog URL (see lib/blog.ts)
-  templates/        HomePage, ContactPage, BlogArchive, BlogPost
+  templates/        HomePage, ServicePage, ContactPage, BlogArchive, BlogPost
   actions/          index.ts → Astro Actions (`contact`; the only on-demand code)
-  content/          Astro-owned copy: home.ts, contact.ts (page copy per locale), clients.ts (client logos), partners.ts (partner logos)
+  content/          Astro-owned copy: home.ts, contact.ts (page copy per locale), clients.ts (client logos), partners.ts (partner logos),
+                    services/ (one file per service, with its images; index.ts lists them and has the texts they share)
   layouts/          BaseLayout (fonts, <Seo>, Header, <main>, Footer; head slot; headerSurface prop)
   components/
     layout/         Header, MegaMenu, MobileDrawer, LanguageSwitcher, Logo, Footer, header-theme.ts
@@ -43,7 +45,9 @@ src/
                     a `wrapper`), FaqSection, HomeHero (moving project photos, CSS only), HomeAbout, HomeAreas,
                     HomeSectors (tabs that advance by themselves; carousel below lg), CasesCarousel,
                     PartnerRow (partner logos; they move by themselves when they don't fit), InsightsCarousel
-                    (latest posts; hidden in a language without posts)
+                    (latest posts; hidden in a language without posts), and those of the service pages: Hero (title and client
+                    logos), ServiceList, MediaText (text and square photo), Process (numbered steps), ServiceVideo (YouTube on
+                    click, decision 0019)
     contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
     ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
                     light/dark; used by the header Contact (medium), the CTA banners and forms),
@@ -62,11 +66,11 @@ src/
     contact/        notify.ts (notification email; provider pending)
   i18n/             config.ts (locales, WPML codes), routes.ts (route map), ui.ts (UI strings, default copy)
   config/site.ts    address, email, phone, social links, "Ask AI" prompt + getAiLinks()
-  scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts, carousel.ts, sector-tabs.ts, marquee.ts (PartnerRow), auto-motion.ts
+  scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts, carousel.ts, sector-tabs.ts, marquee.ts (PartnerRow), video-embed.ts, auto-motion.ts
                     (timer for anything that moves by itself)
   styles/           tokens.css (Figma variables), global.css (wrapper, focus ring, --header-height)
   integrations/     link-check.ts (broken internal links fail the build), planned-pages.ts (pages linked, not built yet)
-  assets/           brand/ (production logo PNGs), clients/ (white client logos, trimmed), partners/ (black partner logos, trimmed), home/ (project photos), decor/map-dots.svg
+  assets/           brand/ (production logo PNGs), clients/ (white client logos, trimmed), partners/ (black partner logos, trimmed), home/ (project photos), services/ (photos of the service pages), decor/map-dots.svg
 wordpress/
   mu-plugins/vilax-headless.php   installed on the WP server (wp-content/mu-plugins/)
   acf-json/                       exports of the ACF groups Astro depends on (import in ACF → Tools)
@@ -144,7 +148,7 @@ schema) and sends the notification through `src/lib/contact/notify.ts`.
 ## Routes
 
 - Route map with translated slugs: `src/i18n/routes.ts` (`home`, `about` sobre-nosotros/sobre-nosaltres/
-  about-us, `contact` contacto/contacte/contact, `blog` insights, `category`, `author`, `cases` casos/casos/cases, and the five service areas).
+  about-us, `contact` contacto/contacte/contact, `blog` insights, `category`, `author`, `cases` casos/casos/cases, the five service areas, and each service that is built, e.g. `corporateWebsites`).
   Trailing slashes always (`trailingSlash: 'always'`), ES at the root.
 - Blog URLs (`getBlogPaths()` in `src/lib/blog.ts`, rendered by `src/pages/[...path].astro`):
   `/insights/`, `/insights/page/N/` (8 per page), `/category/<slug>/` (+ pages), `/<post-slug>/`, with

@@ -1,0 +1,42 @@
+---
+/**
+ * Page header with the client logos (Figma "Hero", 12:298): title on the left, text and button on the right.
+ * The button goes to Contact.
+ */
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import Button from '../ui/Button.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import ClientLogos from './ClientLogos.astro';
+
+type Props = {
+  locale: Locale;
+  eyebrow: string;
+  title: string;
+  /** One item per paragraph. */
+  text: string[];
+  button: string;
+  /** Text above the client logos. */
+  clients: string;
+};
+
+const { locale, eyebrow, title, text, button, clients } = Astro.props;
+---
+
+<section class="wrapper flex flex-col gap-4xl pt-section-space-md pb-section-space-sm" aria-labelledby="hero-title">
+  <div class="flex flex-col gap-lg">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <div class="grid items-start gap-lg lg:grid-cols-2">
+      <h1 id="hero-title" class="t-display-lg lg:max-w-[39.625rem]">{title}</h1>
+      <div class="flex flex-col items-start gap-xl">
+        <!-- The space between paragraphs is an empty line of text, as in Figma. -->
+        <div class="t-body-md flex flex-col gap-[1lh] text-text-muted">
+          {text.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <Button href={getRoutePath('contact', locale)}>{button}</Button>
+      </div>
+    </div>
+  </div>
+
+  <ClientLogos locale={locale} eyebrow={clients} />
+</section>

@@ -54,3 +54,4 @@ Records 0001–0009 were backfilled on 2026-12-14 from decisions made earlier in
 - [0016](0016-header-keeps-mega-menu.md) The header follows Figma and keeps the mega menu (supersedes 0010)
 - [0017](0017-cases-post-type-template-field.md) Cases use one post type with a template field
 - [0018](0018-locations-in-wordpress.md) Location pages live in WordPress (extends 0002)
+- [0019](0019-service-videos-youtube-on-click.md) Service videos play from YouTube, loaded on click

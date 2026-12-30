@@ -18,6 +18,12 @@ export const routes = {
   brandExperience: { es: 'brand-experience', ca: 'brand-experience', en: 'brand-experience' },
   webDevelopment: { es: 'desarrollo-web', ca: 'desenvolupament-web', en: 'web-development' },
   creativeMedia: { es: 'creative-media', ca: 'creative-media', en: 'creative-media' },
+  // Services
+  corporateWebsites: {
+    es: 'desarrollo-web/webs-corporativas',
+    ca: 'desenvolupament-web/disseny-i-desenvolupament-de-webs-corporatives',
+    en: 'web-development/corporate-website-design-and-development',
+  },
   // WordPress-driven sections (bases for archives and singles)
   blog: { es: 'insights', ca: 'insights', en: 'insights' },
   category: { es: 'category', ca: 'category', en: 'category' },

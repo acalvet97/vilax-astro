@@ -2,7 +2,8 @@
 /**
  * Latest case studies in a carousel, with a link to all of them (Figma "CasesCarousel", 12:462).
  * The line above the heading in the Figma component is only for pages where the section before it is also
- * white; on Home it's hidden.
+ * white; it's hidden on every page so far.
+ *  - spacing: space above and below; `sm` between two sections with the same background.
  */
 import type { Locale } from '../../i18n/config';
 import { getRoutePath } from '../../i18n/routes';
@@ -18,13 +19,16 @@ type Props = {
   title: string;
   /** Text of the link to every case. */
   cta: string;
+  spacing?: 'md' | 'sm';
 };
 
-const { locale, eyebrow, title, cta } = Astro.props;
+const { locale, eyebrow, title, cta, spacing = 'md' } = Astro.props;
 const cases = await getRecentCases(locale);
+
+const sizes = { md: 'py-section-space-md', sm: 'py-section-space-sm' };
 ---
 
-<section class="flex flex-col gap-2xl py-section-space-md" aria-labelledby="cases-title">
+<section class:list={['flex flex-col gap-2xl', sizes[spacing]]} aria-labelledby="cases-title">
   <div class="wrapper">
     <div class="flex flex-col items-start gap-lg lg:flex-row lg:items-end lg:justify-between">
       <SectionHeading id="cases-title" eyebrow={eyebrow} title={title} />
