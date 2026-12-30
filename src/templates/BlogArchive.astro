@@ -3,7 +3,7 @@
  * Blog archive and category archives (Figma "ArchivoBlog", 2034:3381).
  * Category archives reuse it with the category's pill marked as current.
  */
-import PostCard from '../components/blog/PostCard.astro';
+import ArchivePostCard from '../components/blog/ArchivePostCard.astro';
 import Pagination from '../components/blog/Pagination.astro';
 import TagList from '../components/blog/TagList.astro';
 import { site } from '../config/site';
@@ -41,7 +41,7 @@ const pills = categories.map((c) => ({ label: c.data.name, href: c.data.path, cu
       cards.length > 0 ? (
         <div class="grid gap-x-md gap-y-3xl lg:grid-cols-2 lg:gap-y-6xl">
           {cards.map((card) => (
-            <PostCard card={card} locale={locale} />
+            <ArchivePostCard card={card} locale={locale} />
           ))}
         </div>
       ) : (

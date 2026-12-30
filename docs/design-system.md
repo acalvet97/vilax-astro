@@ -107,7 +107,7 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
 | Footer `14:836` | `layout/Footer.astro` | 1 |
 | HomeHero `2256:3663`, HomeAbout `2256:3704`, HomeAreas `2256:3731`, HomeSectors `2256:3759` (SectorTabs `2254:1272`, SectorItem `2239:241`), PartnerRow `2256:3880` | `sections/<Name>.astro` (new) | 2 |
 | CasesCarousel `12:462` (CaseCard `11:242`) | `sections/CasesCarousel.astro`, `cases/CaseCard.astro` | 2 |
-| InsightsCarousel `2256:3907` (PostCard `2239:82`) | `sections/InsightsCarousel.astro` (new), `blog/PostCard.astro` | 2 |
+| InsightsCarousel `2256:3907` (PostCard `2239:82`) | `sections/InsightsCarousel.astro`, `blog/PostCard.astro` | 2 |
 | CtaBanner `14:447` (CtaMosaic `2192:807`) | `sections/CtaBanner.astro` | 2 |
 | LogoTile `10:283` | `sections/ClientLogos.astro` | 2 |
 | Hero `12:298`, ServiceList `2180:713` (ServiceListItem `2177:493`), MediaText `12:513` (ChecklistItem `11:187`), Process `14:393` (Step `11:183`), ServiceVideo `14:421` (VideoThumb `11:243`, SpeakerCard `11:247`) | `sections/<Name>.astro` (new) | 3 |

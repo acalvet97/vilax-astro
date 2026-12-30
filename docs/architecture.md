@@ -35,13 +35,14 @@ src/
   layouts/          BaseLayout (fonts, <Seo>, Header, <main>, Footer; head slot; headerSurface prop)
   components/
     layout/         Header, MegaMenu, MobileDrawer, LanguageSwitcher, Logo, Footer, header-theme.ts
-    blog/           PostCard, AuthorByline, TableOfContents, Faqs, TagList, Pagination
+    blog/           PostCard (in InsightsCarousel), ArchivePostCard (previous design, until phase 4), AuthorByline, TableOfContents, Faqs, TagList, Pagination
     cases/          CaseCard
     content/        Prose (WordPress HTML, scoped :global styles)
     sections/       CtaBanner (dark band with dotted map; reusable), ClientLogos (rotating; goes inside
                     a `wrapper`), FaqSection, HomeHero (moving project photos, CSS only), HomeAbout, HomeAreas,
                     HomeSectors (tabs that advance by themselves; carousel below lg), CasesCarousel,
-                    PartnerRow (partner logos; they move by themselves when they don't fit)
+                    PartnerRow (partner logos; they move by themselves when they don't fit), InsightsCarousel
+                    (latest posts; hidden in a language without posts)
     contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
     ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
                     light/dark; used by the header Contact (medium), CtaBanner and forms),
