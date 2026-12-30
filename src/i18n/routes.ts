@@ -12,6 +12,12 @@ export const routes = {
   about: { es: 'sobre-nosotros', ca: 'sobre-nosaltres', en: 'about-us' },
   contact: { es: 'contacto', ca: 'contacte', en: 'contact' },
   privacy: { es: 'politica-de-privacidad', ca: 'politica-de-privadesa', en: 'privacy-policy' },
+  // Service areas (not built yet)
+  strategyGrowth: { es: 'estrategia-growth', ca: 'estrategia-growth', en: 'strategy-growth' },
+  performanceMarketing: { es: 'performance-marketing', ca: 'performance-marketing', en: 'performance-marketing' },
+  brandExperience: { es: 'brand-experience', ca: 'brand-experience', en: 'brand-experience' },
+  webDevelopment: { es: 'desarrollo-web', ca: 'desenvolupament-web', en: 'web-development' },
+  creativeMedia: { es: 'creative-media', ca: 'creative-media', en: 'creative-media' },
   // WordPress-driven sections (bases for archives and singles)
   blog: { es: 'insights', ca: 'insights', en: 'insights' },
   category: { es: 'category', ca: 'category', en: 'category' },

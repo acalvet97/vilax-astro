@@ -1,7 +1,8 @@
 /**
- * Timer for anything that moves by itself (Figma Foundations → "Movimiento automático").
+ * Rules for anything that moves by itself (Figma Foundations → "Movimiento automático").
  *
- * Calls `step` every `interval` ms, counted from the start of the previous step, and stops while:
+ * `autoMotion` is a timer that follows them; `watchAutoMotion` is for motion with its own clock (an animation).
+ * It stops while:
  *   - the mouse is over `root`, or focus is inside it;
  *   - the user has touched it, until they touch somewhere else (touch screens have no hover).
  *     Only if it has something interactive inside: touching plain logos doesn't stop them;
@@ -11,23 +12,20 @@
 const INTERACTIVE = 'a[href], button, input, select, textarea, summary, [tabindex]';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-export function autoMotion(root: HTMLElement, step: () => void, interval: number) {
+/** Calls `onChange` each time motion in `root` may start (`true`) or has to stop (`false`). Stopped at first. */
+export function watchAutoMotion(root: HTMLElement, onChange: (running: boolean) => void) {
+  let running = false;
   let onScreen = false;
   let hovered = false;
   let touched = false;
-  let timer: number | undefined;
 
   const canRun = () =>
     onScreen && !hovered && !touched && !document.hidden && !reducedMotion.matches && !root.matches(':focus-within');
 
-  /** Starts the wait again, or stops it. */
   function update() {
-    clearTimeout(timer);
-    if (!canRun()) return;
-    timer = window.setTimeout(() => {
-      update();
-      step();
-    }, interval);
+    if (canRun() === running) return;
+    running = !running;
+    onChange(running);
   }
 
   new IntersectionObserver(([entry]) => {
@@ -57,4 +55,13 @@ export function autoMotion(root: HTMLElement, step: () => void, interval: number
   root.addEventListener('focusout', () => queueMicrotask(update));
   document.addEventListener('visibilitychange', update);
   reducedMotion.addEventListener('change', update);
+}
+
+/** Calls `step` every `interval` ms, counted from the start of the previous step. The wait starts again after a stop. */
+export function autoMotion(root: HTMLElement, step: () => void, interval: number) {
+  let timer: number | undefined;
+  watchAutoMotion(root, (running) => {
+    clearInterval(timer);
+    if (running) timer = window.setInterval(step, interval);
+  });
 }

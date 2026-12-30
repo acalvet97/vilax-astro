@@ -1,11 +1,13 @@
 ---
 /**
  * Home page (Figma Home, 2233:2353 desktop and 2233:2810 mobile). The only page with a dark header.
- * In progress (docs/roadmap.md, phase 2): the sections after HomeAbout aren't built yet.
+ * In progress (docs/roadmap.md, phase 2): CasesCarousel (between HomeAreas and HomeSectors) and the sections after HomeSectors aren't built yet.
  * Copy: src/content/home.ts.
  */
 import HomeAbout from '../components/sections/HomeAbout.astro';
+import HomeAreas from '../components/sections/HomeAreas.astro';
 import HomeHero from '../components/sections/HomeHero.astro';
+import HomeSectors from '../components/sections/HomeSectors.astro';
 import { homeContent } from '../content/home';
 import type { Locale } from '../i18n/config';
 import { getRouteAlternates } from '../i18n/routes';
@@ -26,4 +28,6 @@ const { seo } = homeContent[locale];
 >
   <HomeHero locale={locale} />
   <HomeAbout locale={locale} />
+  <HomeAreas locale={locale} />
+  <HomeSectors locale={locale} />
 </BaseLayout>

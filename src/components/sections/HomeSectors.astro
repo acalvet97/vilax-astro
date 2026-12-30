@@ -1,0 +1,138 @@
+---
+/**
+ * Sectors VILAX works with, on Home (Figma "HomeSectors", 2256:3759).
+ *  - Desktop: tabs that advance by themselves (Figma "SectorTabs", 2254:1272, and "SectorItem", 2239:241).
+ *    Behavior: src/scripts/sector-tabs.ts ([data-sector-tabs]).
+ *  - Mobile and tablet: carousel.
+ * The photos are decorative. A sector without one shows a gray box, as in Figma.
+ */
+import { Image } from 'astro:assets';
+import bugaboo from '../../assets/home/bugaboo.jpg';
+import mesoestetic from '../../assets/home/mesoestetic.jpg';
+import pira from '../../assets/home/pira.jpg';
+import proteinK from '../../assets/home/protein-k.jpg';
+import tgt from '../../assets/home/tgt.jpg';
+import { homeContent, sectorKeys, type SectorKey } from '../../content/home';
+import type { Locale } from '../../i18n/config';
+import Carousel from '../ui/Carousel.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+type Props = { locale: Locale };
+
+const { locale } = Astro.props;
+const { sectors } = homeContent[locale];
+
+/** `class` sets the crop, which leaves out the client logo printed on the photo. */
+type Photo = { src: ImageMetadata; class: string };
+
+// TODO: photos of education, automotive, industry and professional services (not in Figma either).
+const photos: Partial<Record<SectorKey, { tabs: Photo; card: Photo }>> = {
+  retail: { tabs: { src: bugaboo, class: 'object-[50%_71%]' }, card: { src: bugaboo, class: 'object-bottom' } },
+  health: { tabs: { src: mesoestetic, class: 'object-[50%_74%]' }, card: { src: mesoestetic, class: 'object-bottom' } },
+  hospitality: { tabs: { src: pira, class: 'object-[50%_28%]' }, card: { src: pira, class: 'object-top' } },
+  food: { tabs: { src: tgt, class: 'object-[50%_69%]' }, card: { src: proteinK, class: 'object-[50%_85%]' } },
+};
+
+const items = sectorKeys.map((key) => ({ key, ...sectors.items[key], photo: photos[key] }));
+---
+
+<section
+  class="flex flex-col gap-2xl bg-bg-inverse focus-ring-inverse py-section-space-md lg:gap-3xl"
+  aria-labelledby="home-sectors-title"
+>
+  <div class="wrapper">
+    <SectionHeading
+      id="home-sectors-title"
+      eyebrow={sectors.eyebrow}
+      title={sectors.title}
+      surface="dark"
+      class="max-w-[40.25rem]"
+    />
+  </div>
+
+  <Carousel locale={locale} label={sectors.title} count={items.length} perView={2} surface="dark" class="lg:hidden">
+    {
+      items.map(({ title, text, photo }) => (
+        <li class="flex flex-col gap-sm">
+          {photo ? (
+            <Image
+              src={photo.card.src}
+              alt=""
+              width={300}
+              densities={[1, 2, 3]}
+              class:list={['aspect-square w-full object-cover', photo.card.class]}
+            />
+          ) : (
+            <div class="aspect-square bg-bg-inverse-alt" />
+          )}
+          <h3 class="t-heading-md">{title}</h3>
+          <p class="t-body-sm text-text-inverse-muted">{text}</p>
+        </li>
+      ))
+    }
+  </Carousel>
+
+  <div class="wrapper hidden lg:block">
+    <div class="grid grid-cols-[29rem_minmax(0,1fr)] items-center gap-lg" data-sector-tabs>
+      <div role="tablist" aria-orientation="vertical" aria-labelledby="home-sectors-title" class="mr-3xl flex flex-col">
+        {
+          items.map(({ key, title }, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`sector-tab-${key}`}
+              aria-controls={`sector-panel-${key}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              class:list={[
+                't-heading-sm group relative py-sm text-left text-text-inverse-subtle transition-colors duration-200',
+                'aria-selected:z-10 aria-selected:text-text-inverse',
+                // Line between sectors
+                'before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-border-inverse first:before:hidden',
+              ]}
+            >
+              {title}
+              <span class="absolute inset-x-0 -bottom-px hidden h-px bg-border-inverse group-aria-selected:block" />
+              <span class="absolute inset-x-0 -bottom-px h-[2px] origin-left scale-x-0 bg-accent" data-sector-progress />
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="grid">
+        {
+          items.map(({ key, text, photo }, i) => (
+            <div
+              role="tabpanel"
+              id={`sector-panel-${key}`}
+              aria-labelledby={`sector-tab-${key}`}
+              tabindex="0"
+              data-active={i === 0 ? '' : undefined}
+              class:list={[
+                'invisible flex flex-col gap-lg opacity-0 [grid-area:1/1] data-active:visible data-active:opacity-100',
+                'transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none',
+              ]}
+            >
+              {photo ? (
+                <Image
+                  src={photo.tabs.src}
+                  alt=""
+                  widths={[640, 856, 1024]}
+                  sizes="min(952px, 100vw - 584px)"
+                  class:list={['h-[42rem] w-full object-cover', photo.tabs.class]}
+                />
+              ) : (
+                <div class="h-[42rem] bg-bg-inverse-alt" />
+              )}
+              <p class="t-body-md max-w-[40rem] text-text-inverse-muted">{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/sector-tabs';
+</script>

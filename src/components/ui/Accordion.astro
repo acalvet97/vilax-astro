@@ -5,6 +5,7 @@
  *  - variant: question (Figma "AccordionItem", 11:205: FAQs, a line below each one) or
  *             area (Figma "AreaItem", 2232:74: service areas, a line between them).
  *  - surface: background it sits on; the toggle square takes the other color (white or gray).
+ * The link's accessible name adds the item title, so that repeated labels ("Más información") differ.
  * Figma has no hover state for the toggle: accent is kept from the previous design.
  */
 import { Icon } from 'astro-icon/components';
@@ -42,7 +43,7 @@ const surfaces = { base: 'bg-bg-alt', alt: 'bg-bg' };
       <details class:list={['group border-border', styles.item]} open={i === 0}>
         <summary
           class:list={[
-            'group/row flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden',
+            'group/row flex list-none items-center justify-between [&::-webkit-details-marker]:hidden',
             styles.row,
           ]}
         >
@@ -64,6 +65,7 @@ const surfaces = { base: 'bg-bg-alt', alt: 'bg-bg' };
           {item.link && (
             <Button variant="secondary" href={item.link.href}>
               {item.link.label}
+              <span class="sr-only">: {item.title}</span>
             </Button>
           )}
         </div>

@@ -1,0 +1,29 @@
+---
+/** The five service areas in an accordion, on Home (Figma "HomeAreas", 2256:3731). */
+import { areaKeys, homeContent } from '../../content/home';
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import Accordion from '../ui/Accordion.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+type Props = { locale: Locale };
+
+const { locale } = Astro.props;
+const { areas } = homeContent[locale];
+
+const items = areaKeys.map((key) => ({
+  title: areas.items[key].title,
+  content: areas.items[key].text,
+  link: { label: areas.cta, href: getRoutePath(key, locale) },
+}));
+---
+
+<section class="bg-bg-alt" aria-labelledby="home-areas-title">
+  <div class="wrapper grid items-start gap-lg py-section-space-md lg:grid-cols-2">
+    <div class="flex flex-col gap-lg">
+      <SectionHeading id="home-areas-title" eyebrow={areas.eyebrow} title={areas.title} class="max-w-[40.25rem]" />
+      <p class="t-body-md max-w-[33.75rem] text-text-muted">{areas.text}</p>
+    </div>
+    <Accordion items={items} variant="area" surface="alt" />
+  </div>
+</section>
