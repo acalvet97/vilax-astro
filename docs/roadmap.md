@@ -39,13 +39,15 @@ nothing imports them. Node IDs: `docs/design-system.md`.
      components (TextLink, BackLink, Eyebrow, Tag, FilterTag, PlayButton, Checkbox, SectionHeading), Accordion,
      Carousel, shared scripts for carousels (`carousel.ts`) and automatic motion (`auto-motion.ts`).
 2. **Home**: its sections, CasesCarousel (mock cases until phase 5), InsightsCarousel, CtaBanner.
-   - Done: HomeHero, HomeAbout, ClientLogos (also on Contact), HomeAreas, HomeSectors (photos of 4 sectors missing).
+   - Done: HomeHero, HomeAbout, ClientLogos (also on Contact), HomeAreas, HomeSectors (photos of 4 sectors missing),
+     CasesCarousel (5 production cases as mock data, `src/lib/wp/mocks/cases.ts`).
 3. **Services**: Servicio and Área templates. First Webs Corporativas and Paid Media (approved copy in
    Figma) and Performance Marketing (production copy: its Figma text is a template example), then the other services
    and areas by area, with production copy.
 4. **Insights and Contact**: list, category and article with the new design, author pages (new), search, CtaCard; Contact
    with the new form. RSS feed (`/feed/`, `/en/feed/`) and a full build against WordPress.
-5. **Cases** (0017): post type and fields in WordPress (tech lead), then listing with filters and the two templates.
+5. **Cases** (0017): post type and fields in WordPress (tech lead), `src/lib/cases.ts` reading them instead of the mocks
+   (and those paths out of `planned-pages.ts`), then listing with filters and the two templates.
 6. **Locations** (0018): post type, taxonomies and fields in WordPress (tech lead), import of the production content,
    template.
 7. **Pages waiting for an approved design**: About, Trabaja con nosotros, legal pages, 404.

@@ -1,0 +1,44 @@
+---
+/**
+ * Case study card (Figma "CaseCard", 11:242): image on gray, title and sector. The whole card is
+ * clickable through the title link. The image is decorative: the title says what the case is.
+ *
+ * The sector sits next to the title in cards of 600px or more, and below it in narrower ones: it depends on
+ * the card, not on the length of the sector, so that every card of a carousel looks the same.
+ */
+import { Image } from 'astro:assets';
+import type { CaseCard } from '../../lib/cases';
+import Tag from '../ui/Tag.astro';
+
+type Props = {
+  card: CaseCard;
+  headingLevel?: 'h2' | 'h3';
+};
+
+const { card, headingLevel: Heading = 'h3' } = Astro.props;
+const { image } = card;
+
+// The box is 548 × 368. A wider image is cropped at the sides, so it's drawn wider than the box.
+const overflow = Math.max(1, image.width / image.height / (548 / 368));
+const sizes = `(min-width: 64.0625rem) ${Math.round(548 * overflow)}px, ${Math.round(252 * overflow)}px`;
+---
+
+<article class="group @container relative flex flex-col gap-lg">
+  <div class="bg-bg-alt p-lg lg:p-4xl">
+    <Image
+      src={image.src}
+      alt=""
+      width={image.width}
+      height={image.height}
+      widths={[360, 548, 800, 1100, 1600].filter((width) => width <= image.width)}
+      sizes={sizes}
+      class="aspect-[548/368] w-full object-cover"
+    />
+  </div>
+  <div class="flex flex-col items-start gap-sm lg:px-4xl @min-[37.5rem]:flex-row @min-[37.5rem]:gap-lg">
+    <Heading class="t-heading-xs transition-colors duration-200 group-hover:text-text-subtle @min-[37.5rem]:flex-1">
+      <a href={card.path} class="after:absolute after:inset-0">{card.title}</a>
+    </Heading>
+    <Tag class="shrink-0">{card.sector}</Tag>
+  </div>
+</article>
