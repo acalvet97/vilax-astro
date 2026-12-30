@@ -29,7 +29,7 @@ src/
   pages/            index.astro, ca/index.astro, en/index.astro (Home placeholder)
                     contacto.astro, ca/contacte.astro, en/contact.astro
                     [...path].astro → every WordPress-driven blog URL (see lib/blog.ts)
-  templates/        HomePage (in progress), ContactPage, BlogArchive, BlogPost
+  templates/        HomePage, ContactPage, BlogArchive, BlogPost
   actions/          index.ts → Astro Actions (`contact`; the only on-demand code)
   content/          Astro-owned copy: home.ts, contact.ts (page copy per locale), clients.ts (client logos), partners.ts (partner logos)
   layouts/          BaseLayout (fonts, <Seo>, Header, <main>, Footer; head slot; headerSurface prop)
@@ -38,14 +38,15 @@ src/
     blog/           PostCard (in InsightsCarousel), ArchivePostCard (previous design, until phase 4), AuthorByline, TableOfContents, Faqs, TagList, Pagination
     cases/          CaseCard
     content/        Prose (WordPress HTML, scoped :global styles)
-    sections/       CtaBanner (dark band with dotted map; reusable), ClientLogos (rotating; goes inside
+    sections/       CtaBanner (contact CTA with CtaMosaic, rotating projects, CSS only; reusable), ArticleCtaBanner
+                    (previous design, blog articles until phase 4), ClientLogos (rotating; goes inside
                     a `wrapper`), FaqSection, HomeHero (moving project photos, CSS only), HomeAbout, HomeAreas,
                     HomeSectors (tabs that advance by themselves; carousel below lg), CasesCarousel,
                     PartnerRow (partner logos; they move by themselves when they don't fit), InsightsCarousel
                     (latest posts; hidden in a language without posts)
     contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
     ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
-                    light/dark; used by the header Contact (medium), CtaBanner and forms),
+                    light/dark; used by the header Contact (medium), the CTA banners and forms),
                     Accordion (`variant` question/area; used by blog Faqs, FaqSection and HomeAreas), Carousel (goes outside
                     `wrapper`),
                     IconTile (40px icon link, `tone` accent/inverse; used by SocialLinks and AiLinks)

@@ -1,8 +1,8 @@
 ---
 /**
  * Post card for carousels (Figma "PostCard", 2239:82): date · reading time · category, title and author on gray.
- * The whole card is clickable through the title link; on hover only the arrow changes. The reading time is left
- * out below `lg`, where the cards are narrow (as in Figma).
+ * The whole card is clickable through the title link; on hover the arrow turns accent and the title subtle, as in
+ * CaseCard. The reading time is left out below `lg`, where the cards are narrow (as in Figma).
  * The post archives and the article page still use ArchivePostCard.
  */
 import { Image } from 'astro:assets';
@@ -30,7 +30,7 @@ const { author, category } = card;
       <span class="max-lg:hidden">{' '}<span aria-hidden="true">·</span> {card.readingMinutes} min</span>
       {category && <span>{' '}<span aria-hidden="true">·</span> {category.name}</span>}
     </p>
-    <Heading class="t-heading-md wrap-break-word">
+    <Heading class="t-heading-md wrap-break-word transition-colors duration-200 group-hover:text-text-subtle">
       <a href={card.path} class="after:absolute after:inset-0">{card.title}</a>
     </Heading>
   </div>

@@ -69,7 +69,8 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
   means the order matters (e.g. process steps).
 - **Hover**: the primary button goes from accent to black on light surfaces and to white on dark ones. In rows and
   cards with a link only the arrow button changes, to accent (PostListItem also gets a gray background).
-  In CaseCard, which has no arrow, only the title changes, to `text-subtle`.
+  In CaseCard, which has no arrow, only the title changes, to `text-subtle`. PostCard changes both (developer,
+  2026-12-30).
 - **Black hero and dark header**: Home only.
 - **Lists**: the first item has no line above. They are repeaters, without a fixed number of items.
 - **Accent** is never used for text.
@@ -79,7 +80,8 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
   5 seconds, and touch screens have no hover.
 - **Calls to action**: one contact CTA per page.
   - `CtaBanner`: the person is considering working with VILAX (Home, Servicio, Área, Proyectos, Casos, Localidad,
-    About). Never next to a black block, except the footer: reorder the sections if they meet.
+    About). Never next to a black block, except the footer: reorder the sections if they meet. For now every page
+    uses the title of Home, not its own from Figma: long ones don't fit next to the mosaic (developer, 2026-12-30).
   - `CtaCard`: reading pages (Insights, Categoría, Artículo, Autor), or an action other than contact, with the
     secondary button.
   - None: Contacto, Trabaja con nosotros, legal pages.
@@ -108,7 +110,7 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
 | HomeHero `2256:3663`, HomeAbout `2256:3704`, HomeAreas `2256:3731`, HomeSectors `2256:3759` (SectorTabs `2254:1272`, SectorItem `2239:241`), PartnerRow `2256:3880` | `sections/<Name>.astro` (new) | 2 |
 | CasesCarousel `12:462` (CaseCard `11:242`) | `sections/CasesCarousel.astro`, `cases/CaseCard.astro` | 2 |
 | InsightsCarousel `2256:3907` (PostCard `2239:82`) | `sections/InsightsCarousel.astro`, `blog/PostCard.astro` | 2 |
-| CtaBanner `14:447` (CtaMosaic `2192:807`) | `sections/CtaBanner.astro` | 2 |
+| CtaBanner `14:447` (CtaMosaic `2192:807`) | `sections/CtaBanner.astro`, `sections/CtaMosaic.astro` | 2 |
 | LogoTile `10:283` | `sections/ClientLogos.astro` | 2 |
 | Hero `12:298`, ServiceList `2180:713` (ServiceListItem `2177:493`), MediaText `12:513` (ChecklistItem `11:187`), Process `14:393` (Step `11:183`), ServiceVideo `14:421` (VideoThumb `11:243`, SpeakerCard `11:247`) | `sections/<Name>.astro` (new) | 3 |
 | Faqs `14:518` | `sections/FaqSection.astro` | 3 |

@@ -1,0 +1,59 @@
+---
+/**
+ * CTA band of the previous design, only in blog articles until phase 4 (docs/roadmap.md) replaces it with CtaCard.
+ * The other pages use CtaBanner. (Figma component "CtaBanner" on "Components · Sections", 2151:211): dark band
+ * with a dotted world map. Figma has desktop only; the mobile layout (stacked, py-4xl,
+ * t-heading-xl title) is the agreed behavior, kept from production.
+ * Eyebrow, title and text come from the ACF group "CTA" of the post (`cta { eyebrow title text }`).
+ * Any empty field falls back to the default copy in src/i18n/ui.ts (cta.*).
+ * The button (text and link to Contact) is the same everywhere.
+ */
+import mapDots from '../../assets/decor/map-dots.svg';
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { useTranslations } from '../../i18n/ui';
+import Button from '../ui/Button.astro';
+
+type Props = {
+  locale: Locale;
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+};
+
+const { locale, ...copy } = Astro.props;
+const t = useTranslations(locale);
+const eyebrow = copy.eyebrow || t('cta.eyebrow');
+const title = copy.title || t('cta.title');
+const text = copy.text || t('cta.text');
+---
+
+<section aria-labelledby="cta-banner-title" class="relative overflow-hidden bg-bg-inverse focus-ring-inverse">
+  <!-- Decorative map: same position as in Figma (x=767 at 1920px = 193px left of the center, y=-110px) -->
+  <img
+    src={mapDots.src}
+    width={1920}
+    height={1080}
+    alt=""
+    aria-hidden="true"
+    loading="lazy"
+    decoding="async"
+    class="pointer-events-none absolute top-[-6.875rem] left-[calc(50%-12.0625rem)] h-[67.5rem] w-[120rem] max-w-none select-none"
+  />
+
+  <div class="wrapper relative flex flex-col gap-2xl py-4xl lg:flex-row lg:items-center lg:justify-between lg:py-7xl">
+    <div class="flex max-w-[49.375rem] flex-col gap-lg">
+      <div class="flex flex-col gap-sm">
+        <p class="t-eyebrow text-accent">{eyebrow}</p>
+        <h2 id="cta-banner-title" class="t-heading-xl text-text-inverse-muted">
+          {title}
+        </h2>
+      </div>
+      <p class="t-body-md max-w-[45.9375rem] text-text-inverse-muted">{text}</p>
+    </div>
+
+    <Button href={getRoutePath('contact', locale)} size="large" surface="dark" class="shrink-0 self-start lg:self-auto">
+      {t('cta.button')}
+    </Button>
+  </div>
+</section>

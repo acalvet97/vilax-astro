@@ -69,6 +69,7 @@ type HomeContent = {
   partners: { eyebrow: string };
   /** The posts: src/lib/blog.ts. Not shown in a language without posts (now, Catalan). */
   insights: { eyebrow: string; title: string; cta: string };
+  cta: { eyebrow: string; title: string; button: string };
 };
 
 export const homeContent: Record<Locale, HomeContent> = {
@@ -174,6 +175,11 @@ export const homeContent: Record<Locale, HomeContent> = {
       title: 'Últimos artículos',
       cta: 'Ver todos los artículos',
     },
+    cta: {
+      eyebrow: 'Hablemos de tu proyecto',
+      title: '¿Hablamos de cómo hacer crecer tu negocio?',
+      button: 'Agenda una primera reunión',
+    },
   },
   ca: {
     seo: {
@@ -277,6 +283,11 @@ export const homeContent: Record<Locale, HomeContent> = {
       title: 'Últims articles',
       cta: 'Veure tots els articles',
     },
+    cta: {
+      eyebrow: 'Parlem del teu projecte',
+      title: 'Parlem de com fer créixer el teu negoci?',
+      button: 'Agenda una primera reunió',
+    },
   },
   en: {
     seo: {
@@ -379,6 +390,11 @@ export const homeContent: Record<Locale, HomeContent> = {
       eyebrow: 'Insights',
       title: 'Latest articles',
       cta: 'View all articles',
+    },
+    cta: {
+      eyebrow: 'Let’s talk about your project',
+      title: 'Shall we talk about how to grow your business?',
+      button: 'Schedule an initial meeting',
     },
   },
 };

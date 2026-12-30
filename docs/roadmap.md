@@ -41,12 +41,12 @@ nothing imports them. Node IDs: `docs/design-system.md`.
 2. **Home**: its sections, CasesCarousel (mock cases until phase 5), InsightsCarousel, CtaBanner.
    - Done: HomeHero, HomeAbout, ClientLogos (also on Contact), HomeAreas, HomeSectors (photos of 4 sectors missing),
      CasesCarousel (5 production cases as mock data, `src/lib/wp/mocks/cases.ts`), PartnerRow,
-     InsightsCarousel (hidden in Catalan, which has no posts).
+     InsightsCarousel (hidden in Catalan, which has no posts), CtaBanner. All sections built.
 3. **Services**: Servicio and Área templates. First Webs Corporativas and Paid Media (approved copy in
    Figma) and Performance Marketing (production copy: its Figma text is a template example), then the other services
    and areas by area, with production copy.
 4. **Insights and Contact**: list, category and article with the new design (InsightsCarousel in the article;
-   delete `ArchivePostCard`), author pages (new), search, CtaCard; Contact
+   delete `ArchivePostCard`), author pages (new), search, CtaCard (delete `ArticleCtaBanner` and `map-dots.svg`); Contact
    with the new form. RSS feed (`/feed/`, `/en/feed/`) and a full build against WordPress.
 5. **Cases** (0017): post type and fields in WordPress (tech lead), `src/lib/cases.ts` reading them instead of the mocks
    (and those paths out of `planned-pages.ts`), then listing with filters and the two templates.
@@ -96,6 +96,7 @@ None of these block the code: for menus, contact details and texts the owners in
   row there); no speed for the moving row (40px per second in the code); four logos are light PNGs shown dark with a
   blend mode (dark files in the code); some logos are cropped, like River (better files pending, for
   `src/assets/partners/` too).
+- PostCard: on hover the title also turns `text-subtle` in the code, like CaseCard; the component only changes the arrow.
 - LogoTile: Re-Read is no longer shown on the site; the Nestlé logo is stretched (the code keeps its proportions); Wolf
   Group, Instituto Rubí, Interflon, Ajuntament de Sant Boi, ProteinK,
   Radhe Shyam and Tgt rotate on the site but have no tile.
