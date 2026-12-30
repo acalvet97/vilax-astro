@@ -67,6 +67,8 @@ type HomeContent = {
   sectors: { eyebrow: string; title: string; items: Record<SectorKey, Item> };
   /** The logos: src/content/partners.ts. */
   partners: { eyebrow: string };
+  /** The posts: src/lib/blog.ts. Not shown in a language without posts (now, Catalan). */
+  insights: { eyebrow: string; title: string; cta: string };
 };
 
 export const homeContent: Record<Locale, HomeContent> = {
@@ -167,6 +169,11 @@ export const homeContent: Record<Locale, HomeContent> = {
     partners: {
       eyebrow: 'Partners digitales',
     },
+    insights: {
+      eyebrow: 'Insights',
+      title: 'Últimos artículos',
+      cta: 'Ver todos los artículos',
+    },
   },
   ca: {
     seo: {
@@ -265,6 +272,11 @@ export const homeContent: Record<Locale, HomeContent> = {
     partners: {
       eyebrow: 'Partners digitals',
     },
+    insights: {
+      eyebrow: 'Insights',
+      title: 'Últims articles',
+      cta: 'Veure tots els articles',
+    },
   },
   en: {
     seo: {
@@ -362,6 +374,11 @@ export const homeContent: Record<Locale, HomeContent> = {
     },
     partners: {
       eyebrow: 'Digital partners',
+    },
+    insights: {
+      eyebrow: 'Insights',
+      title: 'Latest articles',
+      cta: 'View all articles',
     },
   },
 };

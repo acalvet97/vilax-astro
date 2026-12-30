@@ -1,50 +1,59 @@
 ---
 /**
- * Post card (Figma "Article_Heading" in the archive 2034:3424 and in
- * "Insights relacionados" 2034:792; library "PostCard"). Meta: date · CATEGORY
- * (reading time only in the article header). The whole card is clickable
- * through the title link.
+ * Post card for carousels (Figma "PostCard", 2239:82): date · reading time · category, title and author on gray.
+ * The whole card is clickable through the title link; on hover only the arrow changes. The reading time is left
+ * out below `lg`, where the cards are narrow (as in Figma).
+ * The post archives and the article page still use ArchivePostCard.
  */
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import type { Locale } from '../../i18n/config';
 import { formatDate } from '../../i18n/ui';
 import type { PostCard } from '../../lib/blog';
-import AuthorByline from './AuthorByline.astro';
 
 type Props = {
   card: PostCard;
   locale: Locale;
-  /** `archive`: subtle meta. `related`: muted meta. */
-  variant?: 'archive' | 'related';
   headingLevel?: 'h2' | 'h3';
 };
 
-const { card, locale, variant = 'archive', headingLevel: Heading = 'h2' } = Astro.props;
-const archive = variant === 'archive';
+const { card, locale, headingLevel: Heading = 'h3' } = Astro.props;
+const { author, category } = card;
 ---
 
 <article
-  class:list={[
-    'group relative flex h-full flex-col justify-between gap-4xl border-b border-border pb-2xl',
-    archive && 'lg:pr-3xl',
-  ]}
+  class="group relative flex h-full min-h-[21.25rem] flex-col justify-between gap-2xl bg-bg-alt p-xl lg:min-h-[25rem]"
 >
-  <div class:list={['flex flex-col', archive ? 'gap-xl' : 'gap-lg']}>
-    <p class:list={['t-data-sm', archive ? 'text-text-subtle' : 'text-text-muted']}>
+  <div class="flex flex-col gap-md">
+    <p class="t-data-sm text-text-subtle">
       <time datetime={card.date.toISOString()}>{formatDate(card.date, locale)}</time>
-      {
-        card.category && (
-          <>
-            <span aria-hidden="true">&nbsp;·&nbsp;</span>
-            <span class="uppercase">{card.category.name}</span>
-          </>
-        )
-      }
+      <span class="max-lg:hidden">{' '}<span aria-hidden="true">·</span> {card.readingMinutes} min</span>
+      {category && <span>{' '}<span aria-hidden="true">·</span> {category.name}</span>}
     </p>
-    <Heading class="t-heading-md">
-      <a href={card.path} class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4">
-        {card.title}
-      </a>
+    <Heading class="t-heading-md wrap-break-word">
+      <a href={card.path} class="after:absolute after:inset-0">{card.title}</a>
     </Heading>
   </div>
-  {card.author && <AuthorByline author={card.author} locale={locale} />}
+
+  <div class="flex items-center justify-end gap-sm">
+    {
+      author && (
+        <div class="flex min-w-0 flex-1 items-center gap-xs">
+          <div class="size-[3rem] shrink-0 overflow-hidden rounded-full bg-border">
+            {author.photo && <Image src={author.photo} alt="" width={48} height={48} densities={[1, 2]} />}
+          </div>
+          <div class="flex min-w-0 flex-1 flex-col gap-3xs">
+            <p class="t-body-sm-medium">{author.name}</p>
+            {author.jobTitle && <p class="t-caption text-text-subtle">{author.jobTitle}</p>}
+          </div>
+        </div>
+      )
+    }
+    <span
+      class="flex size-[2rem] shrink-0 items-center justify-center bg-bg transition-colors duration-200 group-hover:bg-accent"
+      aria-hidden="true"
+    >
+      <Icon name="ri:arrow-right-s-line" class="size-sm" />
+    </span>
+  </div>
 </article>

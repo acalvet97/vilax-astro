@@ -1,0 +1,50 @@
+---
+/**
+ * Latest posts in a carousel, with a link to all of them (Figma "InsightsCarousel", 2256:3907).
+ * Renders nothing in a language without posts (there is no Catalan blog, see docs/architecture.md → Routes).
+ */
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { getPosts, toPostCard } from '../../lib/blog';
+import PostCard from '../blog/PostCard.astro';
+import Carousel from '../ui/Carousel.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import TextLink from '../ui/TextLink.astro';
+
+type Props = {
+  locale: Locale;
+  eyebrow: string;
+  title: string;
+  /** Text of the link to every post. */
+  cta: string;
+};
+
+const { locale, eyebrow, title, cta } = Astro.props;
+
+const COUNT = 6; // as in Figma ("1 / 6")
+const posts = await getPosts(locale);
+const cards = await Promise.all(posts.slice(0, COUNT).map(toPostCard));
+---
+
+{
+  cards.length > 0 && (
+    <section class="flex flex-col gap-2xl pt-section-space-sm pb-section-space-md" aria-labelledby="insights-title">
+      <div class="wrapper">
+        <div class="flex flex-col items-start gap-lg lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading id="insights-title" eyebrow={eyebrow} title={title} />
+          <TextLink href={getRoutePath('blog', locale)} class="shrink-0">
+            {cta}
+          </TextLink>
+        </div>
+      </div>
+
+      <Carousel locale={locale} label={title} count={cards.length} perView={3}>
+        {cards.map((card) => (
+          <li>
+            <PostCard card={card} locale={locale} />
+          </li>
+        ))}
+      </Carousel>
+    </section>
+  )
+}
