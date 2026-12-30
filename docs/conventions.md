@@ -48,7 +48,7 @@ existing code when something isn't covered here, and add the rule here when you 
   - `sections/`: full-width blocks reused across pages (Figma Organisms: CtaBanner, FaqSection, ClientLogos).
   - `layout/`: the page shell (Header, Footer, MegaMenu, MobileDrawer, LanguageSwitcher, Logo).
   - `site/`: site-wide pieces driven by `src/config/site.ts` (SocialLinks, AiLinks).
-  - Feature folders for parts of one area: `blog/`, `contact/`, `content/` (WordPress HTML), `navigation/`,
+  - Feature folders for parts of one area: `blog/`, `cases/`, `contact/`, `content/` (WordPress HTML), `navigation/`,
     `seo/`.
 - **Names match Figma** (component and file name in PascalCase: Figma "PostCard" → `PostCard.astro`).
 - **Doc comment** at the top of the frontmatter: what the component is, its Figma component or frame (name +

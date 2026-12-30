@@ -36,10 +36,11 @@ src/
   components/
     layout/         Header, MegaMenu, MobileDrawer, LanguageSwitcher, Logo, Footer, header-theme.ts
     blog/           PostCard, AuthorByline, TableOfContents, Faqs, TagList, Pagination
+    cases/          CaseCard
     content/        Prose (WordPress HTML, scoped :global styles)
     sections/       CtaBanner (dark band with dotted map; reusable), ClientLogos (rotating; goes inside
                     a `wrapper`), FaqSection, HomeHero (moving project photos, CSS only), HomeAbout, HomeAreas,
-                    HomeSectors (tabs that advance by themselves; carousel below lg)
+                    HomeSectors (tabs that advance by themselves; carousel below lg), CasesCarousel
     contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
     ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
                     light/dark; used by the header Contact (medium), CtaBanner and forms),
@@ -53,6 +54,7 @@ src/
     wp/             client.ts (GraphQL), queries.ts, normalize.ts, loaders.ts, source.ts, mocks/
     blog.ts         blog queries + getBlogPaths()
     navigation.ts   getMenu(), isMegaItem(), getServiceGroups()
+    cases.ts        getRecentCases() (mock data until the `casos` post type exists)
     faq.ts          FaqItem + buildFaqJsonLd() (FAQPage JSON-LD)
     contact/        notify.ts (notification email; provider pending)
   i18n/             config.ts (locales, WPML codes), routes.ts (route map), ui.ts (UI strings, default copy)

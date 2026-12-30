@@ -4,7 +4,7 @@
  * - ES: approved Figma page (Home, 2233:2353); the sectors, from its SectorTabs component (2254:1272). From production
  *   (www.vilax.es): SEO title and description, and the text of the areas that Figma shows closed (all but the first).
  * - CA and EN: production's translation where it still matches the Spanish text. Needs translation review:
- *   `about.eyebrow`, `about.clients`, `sectors` (not on production), `areas.items.strategyGrowth` (shortened like the
+ *   `about.eyebrow`, `about.clients`, `cases.eyebrow`, `sectors` (not on production), `areas.items.strategyGrowth` (shortened like the
  *   Spanish one, with a mistake fixed in CA), `areas.items.creativeMedia` (mistake fixed in CA) and `about.title` and `about.text[0]` (production's text,
  *   shortened like the Spanish one).
  */
@@ -62,6 +62,8 @@ type HomeContent = {
     cta: string;
     items: Record<(typeof areaKeys)[number], Item>;
   };
+  /** The cases themselves: src/lib/cases.ts. */
+  cases: { eyebrow: string; title: string; cta: string };
   sectors: { eyebrow: string; title: string; items: Record<SectorKey, Item> };
 };
 
@@ -116,6 +118,11 @@ export const homeContent: Record<Locale, HomeContent> = {
           text: 'El contenido visual debe captar atención y comunicar con intención. Creamos fotografía, vídeo, podcasts, animaciones y experiencias 360 para que tu marca conecte mejor en cada canal.',
         },
       },
+    },
+    cases: {
+      eyebrow: 'Proyectos',
+      title: 'Casos de éxito',
+      cta: 'Ver todos los casos de éxito',
     },
     sectors: {
       eyebrow: 'Sectores',
@@ -207,6 +214,11 @@ export const homeContent: Record<Locale, HomeContent> = {
         },
       },
     },
+    cases: {
+      eyebrow: 'Projectes',
+      title: 'Casos d’èxit',
+      cta: 'Veure tots els casos d’èxit',
+    },
     sectors: {
       eyebrow: 'Sectors',
       title: 'Solucions digitals per a diferents sectors',
@@ -296,6 +308,11 @@ export const homeContent: Record<Locale, HomeContent> = {
           text: 'Visual content must capture attention and communicate with purpose. We create photography, video, podcasts, animations, and 360 experiences to help your brand connect better across every channel.',
         },
       },
+    },
+    cases: {
+      eyebrow: 'Projects',
+      title: 'Case studies',
+      cta: 'View all case studies',
     },
     sectors: {
       eyebrow: 'Sectors',

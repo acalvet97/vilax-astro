@@ -1,0 +1,44 @@
+---
+/**
+ * Latest case studies in a carousel, with a link to all of them (Figma "CasesCarousel", 12:462).
+ * The line above the heading in the Figma component is only for pages where the section before it is also
+ * white; on Home it's hidden.
+ */
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { getRecentCases } from '../../lib/cases';
+import CaseCard from '../cases/CaseCard.astro';
+import Carousel from '../ui/Carousel.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import TextLink from '../ui/TextLink.astro';
+
+type Props = {
+  locale: Locale;
+  eyebrow: string;
+  title: string;
+  /** Text of the link to every case. */
+  cta: string;
+};
+
+const { locale, eyebrow, title, cta } = Astro.props;
+const cases = await getRecentCases(locale);
+---
+
+<section class="flex flex-col gap-2xl py-section-space-md" aria-labelledby="cases-title">
+  <div class="wrapper">
+    <div class="flex flex-col items-start gap-lg lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeading id="cases-title" eyebrow={eyebrow} title={title} />
+      <TextLink href={getRoutePath('cases', locale)} class="shrink-0">{cta}</TextLink>
+    </div>
+  </div>
+
+  <Carousel locale={locale} label={title} count={cases.length} perView={2}>
+    {
+      cases.map((card) => (
+        <li>
+          <CaseCard card={card} />
+        </li>
+      ))
+    }
+  </Carousel>
+</section>
