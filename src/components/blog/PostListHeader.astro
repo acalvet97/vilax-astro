@@ -1,0 +1,25 @@
+---
+/**
+ * Head of the post table (Figma "PostListHeader", 2311:565): number of posts and column names.
+ * Below `lg` only the number is shown. The column names are hidden from screen readers: the rows are a list, not a
+ * table, and what each value is follows from the value.
+ */
+import type { Locale } from '../../i18n/config';
+import { formatPostCount, useTranslations } from '../../i18n/ui';
+import { arrowColumnClass, authorColumnClass, categoryColumnClass, dateColumnClass } from './post-list-columns';
+
+type Props = { count: number; locale: Locale; showCategory?: boolean; showAuthor?: boolean };
+
+const { count, locale, showCategory = true, showAuthor = true } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<div class="t-caption flex gap-lg border-b border-border pb-sm text-text-subtle">
+  <p class="flex-1">{formatPostCount(count, locale)}</p>
+  <div class="hidden gap-lg lg:flex" aria-hidden="true">
+    {showCategory && <span class={categoryColumnClass}>{t('blog.category')}</span>}
+    {showAuthor && <span class={authorColumnClass}>{t('blog.author')}</span>}
+    <span class={dateColumnClass}>{t('blog.date')}</span>
+    <span class={arrowColumnClass}></span>
+  </div>
+</div>

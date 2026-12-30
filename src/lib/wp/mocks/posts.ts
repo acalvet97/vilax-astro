@@ -18,6 +18,17 @@ const author: WpAuthor = {
   seo: null,
 };
 
+/** Without a photo or job title, which are optional. */
+const albert: WpAuthor = {
+  databaseId: 2,
+  slug: 'albert',
+  name: 'Albert Calvet',
+  description: null,
+  avatar: null,
+  authorProfile: null,
+  seo: null,
+};
+
 const ARTICLE_ES = `
 <p>En VILAX llevamos años ayudando a empresas a mejorar su posicionamiento. Y si algo hemos notado, es esto: <strong>hay muchísima confusión con los conceptos básicos del dominio</strong>.</p>
 <p>Hoy vamos a dejarlo claro. Nada de tecnicismos innecesarios: qué es un subdominio, qué es un subdirectorio y cuándo conviene usar cada uno.</p>
@@ -62,6 +73,44 @@ const faqsEs = [
 ];
 
 const cat = (slug: string, name: string) => ({ slug, name });
+
+const listPost = (
+  databaseId: number,
+  slug: string,
+  title: string,
+  day: string,
+  category: ReturnType<typeof cat>,
+  postAuthor = author,
+): WpPost => ({
+  databaseId,
+  slug,
+  title,
+  excerpt: `<p>${title}</p>`,
+  content: SHORT(title),
+  date: `${day}T09:00:00`,
+  modified: `${day}T09:00:00`,
+  translations: [],
+  categories: { nodes: [category] },
+  postFields: { tldr: null, faqs: null },
+  author: { node: postAuthor },
+  seo: null,
+});
+
+/** Enough posts for a second page of the list (titles from Figma's Insights page). */
+const morePosts: WpPost[] = [
+  listPost(107, 'chatgpt-perfiles-empresa', 'ChatGPT lanza perfiles de empresa: la ficha de Google Business llega a la IA', '2026-08-12', cat('marketing', 'Marketing'), albert),
+  listPost(108, 'fundamentos-marketing-tradicional-ia', 'Los fundamentos del marketing tradicional en tiempos de la IA', '2026-08-05', cat('marketing', 'Marketing')),
+  listPost(109, 'mejores-campanas-black-friday', 'Las mejores campañas de Black Friday de grandes marcas', '2026-07-29', cat('campanas', 'Campañas')),
+  listPost(110, 'entidad-de-marca-ia', 'Entidad de marca: por qué la IA te obliga a gestionar tu marca de otra manera', '2026-07-22', cat('marketing', 'Marketing')),
+  listPost(111, 'seo-para-ia-2026', 'SEO para IA en 2026: qué funciona según Google (y cómo optimizar para ChatGPT, Gemini y otras IAs)', '2026-07-15', cat('seo', 'SEO'), albert),
+  listPost(112, 'que-son-los-instastories', '¿Qué son los Instastories y qué hemos aprendido gestionándolos para marcas reales?', '2026-07-08', cat('contenido', 'Contenido')),
+  listPost(113, 'ai-summit-2026', 'AI Summit 2026: de la experimentación a la integración real de la IA', '2026-07-01', cat('tecnologia', 'Tecnología'), albert),
+  listPost(114, 'tipos-de-influencers', 'Tipos de influencers: micro, macro o mega, ¿cuál necesita tu marca?', '2026-06-24', cat('contenido', 'Contenido')),
+  listPost(115, 'wordpress-agentes-ia', 'WordPress en la era de los agentes de IA: Abilities API, AI Client y MCP', '2026-06-17', cat('tecnologia', 'Tecnología'), albert),
+  listPost(116, 'elegir-agencia-marketing-digital', 'Cómo elegir una agencia de marketing digital: claves para acertar con tu elección', '2026-06-10', cat('marketing', 'Marketing')),
+  listPost(117, 'automatizaciones-email-ecommerce', '¿Qué automatizaciones de email son imprescindibles en un ecommerce?', '2026-06-03', cat('campanas', 'Campañas')),
+  listPost(118, 'wordpress-7-2', 'WordPress 7.2: más margen en el editor y mucho trabajo bajo el capó', '2026-05-27', cat('web', 'Web'), albert),
+];
 
 const posts: Record<Locale, WpPost[]> = {
   es: [
@@ -154,6 +203,7 @@ const posts: Record<Locale, WpPost[]> = {
       author: { node: author },
       seo: null,
     },
+    ...morePosts,
   ],
   ca: [],
   en: [
@@ -181,6 +231,17 @@ const categories: Record<Locale, WpCategory[]> = {
     { databaseId: 11, slug: 'seo', name: 'SEO', description: null, translations: [{ slug: 'seo-en', language: { code: 'en-us' } }], seo: null },
     { databaseId: 12, slug: 'tecnologia', name: 'Tecnología', description: null, translations: [], seo: null },
     { databaseId: 13, slug: 'noticias', name: 'Noticias', description: null, translations: [], seo: null },
+    {
+      databaseId: 14,
+      slug: 'marketing',
+      name: 'Marketing',
+      description: 'Estrategia, captación y organización del marketing, explicadas desde nuestros proyectos.',
+      translations: [],
+      seo: null,
+    },
+    { databaseId: 15, slug: 'campanas', name: 'Campañas', description: null, translations: [], seo: null },
+    { databaseId: 16, slug: 'contenido', name: 'Contenido', description: null, translations: [], seo: null },
+    { databaseId: 17, slug: 'web', name: 'Web', description: null, translations: [], seo: null },
   ],
   ca: [],
   en: [{ databaseId: 21, slug: 'seo-en', name: 'SEO', description: null, translations: [{ slug: 'seo', language: { code: 'es' } }], seo: null }],

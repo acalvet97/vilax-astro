@@ -1,0 +1,70 @@
+---
+/**
+ * Row of the post table (Figma "PostListItem", 2297:500), an `<li>`. The whole row is clickable through the title
+ * link; on hover it gets a gray background, wider than the row, and the arrow turns accent.
+ * Below `lg`: date and category, with the title below; no author or arrow.
+ * Hide the category on category pages and the author on author pages.
+ */
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { Locale } from '../../i18n/config';
+import { formatDate } from '../../i18n/ui';
+import type { PostCard } from '../../lib/blog';
+import { authorColumnClass, categoryColumnClass, dateColumnClass } from './post-list-columns';
+
+type Props = { card: PostCard; locale: Locale; showCategory?: boolean; showAuthor?: boolean };
+
+const { card, locale, showCategory = true, showAuthor = true } = Astro.props;
+const { author, category } = card;
+---
+
+<li
+  class="group relative isolate grid grid-cols-[minmax(0,1fr)_auto] gap-x-sm gap-y-xs py-lg lg:flex lg:items-center lg:gap-lg lg:py-md"
+>
+  <span
+    class="absolute inset-x-0 top-0 h-px bg-border group-first:hidden lg:group-hover:opacity-0"
+    aria-hidden="true"></span>
+  <span class="absolute -inset-x-lg inset-y-0 -z-1 hidden bg-bg-alt lg:group-hover:block" aria-hidden="true"></span>
+
+  <h2 class="t-body-sm-medium col-span-2 row-start-2 min-w-0 wrap-break-word lg:t-heading-xs lg:flex-1">
+    <a href={card.path} class="after:absolute after:inset-0">{card.title}</a>
+  </h2>
+  {
+    showCategory && (
+      <p
+        class:list={[
+          't-caption col-start-2 row-start-1 text-text-subtle lg:text-text-muted',
+          categoryColumnClass,
+        ]}
+      >
+        {category?.name}
+      </p>
+    )
+  }
+  {
+    showAuthor && (
+      <div class:list={['hidden items-center gap-xs lg:flex', authorColumnClass]}>
+        {author && (
+          <>
+            <div class="size-[2rem] shrink-0 overflow-hidden rounded-full bg-border">
+              {author.photo && <Image {...author.photo} alt="" width={32} height={32} densities={[1, 2]} />}
+            </div>
+            <p class="t-caption min-w-0 flex-1">{author.name}</p>
+          </>
+        )}
+      </div>
+    )
+  }
+  <time
+    datetime={card.date.toISOString()}
+    class:list={['t-data-sm col-start-1 row-start-1 text-text-subtle', dateColumnClass]}
+  >
+    {formatDate(card.date, locale)}
+  </time>
+  <span
+    class="hidden size-[2rem] shrink-0 items-center justify-center bg-bg-alt transition-colors duration-200 group-hover:bg-accent lg:flex"
+    aria-hidden="true"
+  >
+    <Icon name="ri:arrow-right-s-line" class="size-sm" />
+  </span>
+</li>

@@ -114,10 +114,11 @@ From Foundations → "06 Criterios de uso" (`2277:173`). A page that needs to br
 | LogoTile `10:283` | `sections/ClientLogos.astro` | 2 |
 | Hero `12:298`, ServiceList `2180:713` (ServiceListItem `2177:493`; its Link variant not built yet), MediaText `12:513` (ChecklistItem `11:187` not built yet), Process `14:393` (Step `11:183`), ServiceVideo `14:421` (VideoThumb `11:243`, SpeakerCard `11:247`) | `sections/<Name>.astro` | 3 |
 | Faqs `14:518` | `sections/FaqSection.astro` | 3 |
-| PostListItem `2297:500`, PostListHeader `2311:565`, SearchField `2311:656`, AuthorCard `2297:501` | `blog/<Name>.astro` (new) | 4 |
+| PostListItem `2297:500`, PostListHeader `2311:565` | `blog/<Name>.astro` (Insights and category pages) | 4 |
+| SearchField `2311:656`, AuthorCard `2297:501` | `blog/<Name>.astro` (new, not built yet) | 4 |
 | Pagination `2297:523` | `blog/Pagination.astro` | 4 |
 | ArticleIndex `2328:574` | `blog/TableOfContents.astro` | 4 |
-| CtaCard `2360:1479` | `sections/CtaCard.astro` (new) | 4 |
+| CtaCard `2360:1479` | `sections/CtaCard.astro` | 4 |
 | ContactForm `2270:1555` (FormRow `2270:104`) | `contact/ContactForm.astro`, `contact/FormRow.astro` (new, replaces `contact/FormField.astro`) | 4 |
 | FormField `2157:203` | `ui/FormField.astro` (new, Proyectos filters) | 5 |
 

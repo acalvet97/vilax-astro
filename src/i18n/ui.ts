@@ -18,6 +18,13 @@ const es = {
   'blog.related': 'Insights relacionados',
   'blog.viewAll': 'Ver todos',
   'blog.categories': 'Categorías',
+  'blog.all': 'Todo',
+  'blog.category': 'Categoría',
+  'blog.author': 'Autor',
+  'blog.date': 'Fecha',
+  'blog.countOne': '{count} artículo',
+  'blog.countOther': '{count} artículos',
+  'pagination.next': 'Página siguiente',
   'blog.faqs': 'FAQs',
   'pagination.label': 'Paginación',
   'nav.main': 'Navegación principal',
@@ -35,7 +42,6 @@ const es = {
   'nav.skipToContent': 'Saltar al contenido',
   'nav.language': 'Idioma',
   'blog.title': 'Insights',
-  'blog.empty': 'Todavía no hay artículos.',
   'pagination.page': 'Página',
   'carousel.role': 'carrusel',
   'carousel.previous': 'Anterior',
@@ -94,6 +100,13 @@ const ca: Record<UiKey, string> = {
   'blog.related': 'Insights relacionats',
   'blog.viewAll': 'Veure-ho tot',
   'blog.categories': 'Categories',
+  'blog.all': 'Tot',
+  'blog.category': 'Categoria',
+  'blog.author': 'Autor',
+  'blog.date': 'Data',
+  'blog.countOne': '{count} article',
+  'blog.countOther': '{count} articles',
+  'pagination.next': 'Pàgina següent',
   'blog.faqs': 'FAQs',
   'pagination.label': 'Paginació',
   'nav.main': 'Navegació principal',
@@ -111,7 +124,6 @@ const ca: Record<UiKey, string> = {
   'nav.skipToContent': 'Salta al contingut',
   'nav.language': 'Idioma',
   'blog.title': 'Insights',
-  'blog.empty': 'Encara no hi ha articles.',
   'pagination.page': 'Pàgina',
   'carousel.role': 'carrusel',
   'carousel.previous': 'Anterior',
@@ -168,6 +180,13 @@ const en: Record<UiKey, string> = {
   'blog.related': 'Related insights',
   'blog.viewAll': 'View all',
   'blog.categories': 'Categories',
+  'blog.all': 'All',
+  'blog.category': 'Category',
+  'blog.author': 'Author',
+  'blog.date': 'Date',
+  'blog.countOne': '{count} article',
+  'blog.countOther': '{count} articles',
+  'pagination.next': 'Next page',
   'blog.faqs': 'FAQs',
   'pagination.label': 'Pagination',
   'nav.main': 'Main navigation',
@@ -185,7 +204,6 @@ const en: Record<UiKey, string> = {
   'nav.skipToContent': 'Skip to content',
   'nav.language': 'Language',
   'blog.title': 'Insights',
-  'blog.empty': 'No articles yet.',
   'pagination.page': 'Page',
   'carousel.role': 'carousel',
   'carousel.previous': 'Previous',
@@ -239,4 +257,10 @@ const dateLocales: Record<Locale, string> = { es: 'es-ES', ca: 'ca-ES', en: 'en-
 /** Date as in Figma: 19/05/2025. */
 export function formatDate(date: Date, locale: Locale) {
   return new Intl.DateTimeFormat(dateLocales[locale], { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
+}
+
+/** "40 artículos". */
+export function formatPostCount(count: number, locale: Locale) {
+  const key = new Intl.PluralRules(dateLocales[locale]).select(count) === 'one' ? 'blog.countOne' : 'blog.countOther';
+  return ui[locale][key].replace('{count}', String(count));
 }

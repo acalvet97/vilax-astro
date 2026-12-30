@@ -33,15 +33,16 @@ src/
                     [...path].astro → every WordPress-driven blog URL (see lib/blog.ts)
   templates/        HomePage, ServicePage, ContactPage, BlogArchive, BlogPost
   actions/          index.ts → Astro Actions (`contact`; the only on-demand code)
-  content/          Astro-owned copy: home.ts, contact.ts (page copy per locale), clients.ts (client logos), partners.ts (partner logos),
+  content/          Astro-owned copy: home.ts, contact.ts, blog.ts (page copy per locale), clients.ts (client logos), partners.ts (partner logos),
                     services/ (one file per service, with its images; index.ts lists them and has the texts they share)
   layouts/          BaseLayout (fonts, <Seo>, Header, <main>, Footer; head slot; headerSurface prop)
   components/
     layout/         Header, MegaMenu, MobileDrawer, LanguageSwitcher, Logo, Footer, header-theme.ts
-    blog/           PostCard (in InsightsCarousel), ArchivePostCard (previous design, until phase 4), AuthorByline, TableOfContents, Faqs, TagList, Pagination
+    blog/           PostCard (in InsightsCarousel), PostListHeader and PostListItem (table of the lists), ArchivePostCard (previous design,
+                    related posts of the article until its redesign), AuthorByline, TableOfContents, Faqs, TagList, Pagination
     cases/          CaseCard
     content/        Prose (WordPress HTML, scoped :global styles)
-    sections/       CtaBanner (contact CTA with CtaMosaic, rotating projects, CSS only; reusable), ArticleCtaBanner
+    sections/       CtaBanner (contact CTA with CtaMosaic, rotating projects, CSS only; reusable), CtaCard (contact CTA of the reading pages), ArticleCtaBanner
                     (previous design, blog articles until phase 4), ClientLogos (rotating; goes inside
                     a `wrapper`), FaqSection, HomeHero (moving project photos, CSS only), HomeAbout, HomeAreas,
                     HomeSectors (tabs that advance by themselves; carousel below lg), CasesCarousel,
@@ -154,7 +155,7 @@ schema) and sends the notification through `src/lib/contact/notify.ts`.
   about-us, `contact` contacto/contacte/contact, `blog` insights, `category`, `author`, `cases` casos/casos/cases, the five service areas, and each service that is built, e.g. `corporateWebsites`, `paidMedia`).
   Trailing slashes always (`trailingSlash: 'always'`), ES at the root.
 - Blog URLs (`getBlogPaths()` in `src/lib/blog.ts`, rendered by `src/pages/[...path].astro`):
-  `/insights/`, `/insights/page/N/` (8 per page), `/category/<slug>/` (+ pages), `/<post-slug>/`, with
+  `/insights/`, `/insights/page/N/` (15 per page), `/category/<slug>/` (+ pages), `/<post-slug>/`, with
   `/ca/` `/en/` prefixes. A locale gets a blog only if it has posts (production has **no Catalan blog**).
   Post slugs colliding with fixed routes fail the build. hreflang alternates only point to generated pages.
   WP default categories ("Sin categoría"/"Uncategorized") are hidden.

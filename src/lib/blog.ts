@@ -7,7 +7,7 @@ import { locales, type Locale } from '../i18n/config';
 import { buildPath, getRoutePath, PAGE_SEGMENT, routes, type Alternate } from '../i18n/routes';
 import { resolveImage, type ImageSource } from './wp/mocks/images';
 
-export const POSTS_PER_PAGE = 8;
+export const POSTS_PER_PAGE = 15;
 
 /** WordPress default categories ("Sin categoría"…) are never shown. */
 const EXCLUDED_CATEGORY = /^(sin-categoria|sin-categorizar|uncategorized)/;
@@ -88,6 +88,8 @@ export type ArchiveProps = {
   template: 'archive';
   locale: Locale;
   posts: Post[];
+  /** Posts in all the pages. */
+  total: number;
   page: number;
   totalPages: number;
   basePath: string;
@@ -122,6 +124,7 @@ function archivePaths(
       template: 'archive',
       ...shared,
       posts: posts.slice(i * POSTS_PER_PAGE, (i + 1) * POSTS_PER_PAGE),
+      total: posts.length,
       page: i + 1,
       totalPages,
       basePath,
