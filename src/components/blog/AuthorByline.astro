@@ -17,7 +17,7 @@ const t = useTranslations(locale);
   {
     author.photo && (
       <Image
-        src={author.photo}
+        {...author.photo}
         alt=""
         width={52}
         height={52}

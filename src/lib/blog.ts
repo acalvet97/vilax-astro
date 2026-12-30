@@ -5,6 +5,7 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { locales, type Locale } from '../i18n/config';
 import { buildPath, getRoutePath, PAGE_SEGMENT, routes, type Alternate } from '../i18n/routes';
+import { resolveImage, type ImageSource } from './wp/mocks/images';
 
 export const POSTS_PER_PAGE = 8;
 
@@ -15,7 +16,7 @@ export type Post = CollectionEntry<'posts'>;
 export type Category = CollectionEntry<'categories'>;
 
 /** "Publicado por …" line of a post card and an article. */
-export type Byline = { name: string; jobTitle?: string; /** Gravatar URL. */ photo?: string };
+export type Byline = { name: string; jobTitle?: string; /** Gravatar URL (a file with mock data). */ photo?: ImageSource };
 
 export type PostCard = {
   title: string;
@@ -51,7 +52,8 @@ export async function getBlogCategories(locale: Locale, posts: Post[]): Promise<
 export async function getPostByline(post: Post): Promise<Byline | undefined> {
   const author = post.data.author && (await getEntry(post.data.author));
   if (!author) return undefined;
-  return { name: author.data.name, jobTitle: author.data.jobTitle, photo: author.data.photo };
+  const { name, jobTitle, photo } = author.data;
+  return { name, jobTitle, photo: photo ? resolveImage(photo) : undefined };
 }
 
 export async function toPostCard(post: Post): Promise<PostCard> {

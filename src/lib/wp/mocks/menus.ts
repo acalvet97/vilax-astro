@@ -10,19 +10,19 @@
  */
 import type { Locale } from '../../../i18n/config';
 import type { MenuLocation, WpMenuItem } from '../queries';
+import { mockImage } from './images';
 
 type MockItem = { label: string; url?: string; children?: MockItem[] };
 
 const PODCAST = 'https://vilaxpodcast.com/';
 
 /** Mega-menu images of the 5 service categories, in order (same as production). */
-const UPLOADS = 'https://www.vilax.es/wp-content/uploads';
 const MEGA_IMAGES = [
-  { src: `${UPLOADS}/2026/02/re-read-768x1018.webp`, width: 768, height: 1018, position: '50% 85%' },
-  { src: `${UPLOADS}/2026/02/eas-barcelona-768x1069.webp`, width: 768, height: 1069, position: '50% 100%' },
-  { src: `${UPLOADS}/2026/02/brand-experience-banner.webp`, width: 709, height: 665, position: '70% 50%' },
-  { src: `${UPLOADS}/2026/02/desarollo-web-VILAX-768x960.webp`, width: 768, height: 960, position: '50% 50%' },
-  { src: `${UPLOADS}/2026/05/ribera-manero-staff-768x512.webp`, width: 768, height: 512, position: '60% 50%' },
+  { src: mockImage('menu-strategy-growth'), width: 768, height: 1018, position: '50% 85%' },
+  { src: mockImage('menu-performance-marketing'), width: 768, height: 1069, position: '50% 100%' },
+  { src: mockImage('menu-brand-experience'), width: 709, height: 665, position: '70% 50%' },
+  { src: mockImage('menu-web-development'), width: 768, height: 960, position: '50% 50%' },
+  { src: mockImage('menu-creative-media'), width: 768, height: 512, position: '60% 50%' },
 ];
 
 const primary: Record<Locale, MockItem[]> = {

@@ -86,7 +86,7 @@ const t = useTranslations(locale);
           </div>
           {group.image && (
             <Image
-              src={group.image.src}
+              {...group.image.source}
               alt={group.image.alt}
               width={group.image.width}
               height={group.image.height}

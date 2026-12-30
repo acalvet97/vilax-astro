@@ -40,7 +40,7 @@ const { author, category } = card;
       author && (
         <div class="flex min-w-0 flex-1 items-center gap-xs">
           <div class="size-[3rem] shrink-0 overflow-hidden rounded-full bg-border">
-            {author.photo && <Image src={author.photo} alt="" width={48} height={48} densities={[1, 2]} />}
+            {author.photo && <Image {...author.photo} alt="" width={48} height={48} densities={[1, 2]} />}
           </div>
           <div class="flex min-w-0 flex-1 flex-col gap-3xs">
             <p class="t-body-sm-medium">{author.name}</p>

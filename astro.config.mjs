@@ -12,7 +12,7 @@ import { plannedPages } from './src/integrations/planned-pages.ts';
 
 // Host that serves WordPress media (used for build-time image optimization): the WordPress host from
 // WP_GRAPHQL_URL, so moving WordPress only changes that variable. `.env` isn't loaded in the config, hence
-// loadEnv. Mock builds without the variable fall back to staging, where the mock images live.
+// loadEnv. Mock builds without the variable fall back to staging; their images are in the repo.
 const { WP_GRAPHQL_URL } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 const WP_MEDIA_HOST = WP_GRAPHQL_URL ? new URL(WP_GRAPHQL_URL).hostname : 'vilaxheadless.staging.vilax.es';
 
@@ -77,7 +77,7 @@ export default defineConfig({
   ],
 
   image: {
-    // www.vilax.es: production media (mocks and content migration).
+    // www.vilax.es: production media (content migration).
     domains: [WP_MEDIA_HOST, 'www.vilax.es'],
     // Author photos come from Gravatar; optimized at build time so visitors
     // never request gravatar.com directly.

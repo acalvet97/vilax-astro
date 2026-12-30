@@ -3,17 +3,35 @@
  * (Appearance → Menus, one per language via WPML) and loaded into the
  * `menus` collection at build time — components only use these helpers.
  */
-import { getEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/config';
-import type { MenuItem } from './wp/normalize';
+import { resolveImage, type ImageSource } from './wp/mocks/images';
 import type { MenuLocation } from './wp/queries';
 
-export type { MenuItem, MenuLocation };
+export type { MenuLocation };
+
+type StoredMenuItem = CollectionEntry<'menus'>['data']['items'][number];
+type StoredMenuImage = NonNullable<StoredMenuItem['image']>;
+
+export type MenuItem = Omit<StoredMenuItem, 'image' | 'children'> & {
+  /** Mega-menu image of a service category. */
+  image?: Omit<StoredMenuImage, 'src'> & { source: ImageSource };
+  children: MenuItem[];
+};
 
 export async function getMenu(location: MenuLocation, locale: Locale): Promise<MenuItem[]> {
   const entry = await getEntry('menus', `${location}/${locale}`);
   if (!entry) throw new Error(`Menu "${location}" not found for locale "${locale}".`);
-  return entry.data.items as MenuItem[];
+  return entry.data.items.map(withImages);
+}
+
+/** Turns the image references of the mock menus into files; WordPress images don't change. */
+function withImages({ image, children, ...item }: StoredMenuItem): MenuItem {
+  return {
+    ...item,
+    image: image && { ...image, source: resolveImage(image.src) },
+    children: children.map(withImages),
+  };
 }
 
 /** True when an item has a third level (e.g. Servicios → category → service): rendered as a mega menu. */
