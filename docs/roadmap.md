@@ -87,7 +87,7 @@ None of these block the code: for menus, contact details and texts the owners in
 - HomeHero: which way each column moves and how fast (the code moves them in opposite directions, one loop per
   minute). On tablet the wall ends 16px before the container (the code fills it).
 - HomeSectors: no photo for Educación, Automoción, Industria and Servicios profesionales (gray box, also in the code);
-  no hover on SectorItem; the mobile frame has shorter texts for two sectors (the code uses those of SectorTabs).
+  the mobile frame has shorter texts for two sectors (the code uses those of SectorTabs).
 - LogoTile: Re-Read is no longer shown on the site; the Nestlé logo is stretched (the code keeps its proportions); Wolf
   Group, Instituto Rubí, Interflon, Ajuntament de Sant Boi, ProteinK,
   Radhe Shyam and Tgt rotate on the site but have no tile.

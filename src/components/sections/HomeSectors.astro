@@ -85,7 +85,7 @@ const items = sectorKeys.map((key) => ({ key, ...sectors.items[key], photo: phot
               aria-selected={i === 0 ? 'true' : 'false'}
               tabindex={i === 0 ? 0 : -1}
               class:list={[
-                't-heading-sm group relative py-sm text-left text-text-inverse-subtle transition-colors duration-200',
+                't-heading-sm group relative py-sm text-left text-text-inverse-subtle transition-colors duration-200 hover:text-text-inverse-muted',
                 'aria-selected:z-10 aria-selected:text-text-inverse',
                 // Line between sectors
                 'before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-border-inverse first:before:hidden',
