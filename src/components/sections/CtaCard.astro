@@ -1,0 +1,30 @@
+---
+/**
+ * Contained call to action (Figma "CtaCard", 2360:1479) for reading pages: Insights, category, article and author.
+ * The button goes to Contact. One contact CTA per page (docs/design-system.md → Usage rules).
+ */
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { useTranslations } from '../../i18n/ui';
+import Button from '../ui/Button.astro';
+
+type Props = {
+  locale: Locale;
+  title: string;
+  /** Last section of the page: more space before the footer. */
+  last?: boolean;
+};
+
+const { locale, title, last = false } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section
+  class:list={['wrapper pt-section-space-sm', last ? 'pb-section-space-md' : 'pb-section-space-sm']}
+  aria-labelledby="cta-card-title"
+>
+  <div class="flex flex-col items-center gap-xl bg-bg-alt px-lg py-6xl">
+    <h2 id="cta-card-title" class="t-heading-xl max-w-[51.25rem] text-center text-balance">{title}</h2>
+    <Button href={getRoutePath('contact', locale)}>{t('cta.button')}</Button>
+  </div>
+</section>

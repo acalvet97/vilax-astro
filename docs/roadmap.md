@@ -48,9 +48,11 @@ nothing imports them. Node IDs: `docs/design-system.md`.
    and areas by area, with production copy.
    - Done: Servicio template (`ServicePage.astro`) with Webs Corporativas and Paid Media. Next: Performance Marketing
      (Área template).
-4. **Insights and Contact**: list, category and article with the new design (InsightsCarousel in the article;
+4. **Insights and Contact** (Insights goes before the rest of phase 3): list, category and article with the new design (InsightsCarousel in the article;
    delete `ArchivePostCard`), author pages (new), search, CtaCard (delete `ArticleCtaBanner` and `map-dots.svg`); Contact
    with the new form. RSS feed (`/feed/`, `/en/feed/`) and a full build against WordPress.
+   - Done: list and category pages, without the search field; CtaCard (not on the article yet). Next: article, then author
+     pages and search.
 5. **Cases** (0017): post type and fields in WordPress (tech lead), `src/lib/cases.ts` reading them instead of the mocks
    (and those paths out of `planned-pages.ts`), then listing with filters and the two templates.
 6. **Locations** (0018): post type, taxonomies and fields in WordPress (tech lead), import of the production content,

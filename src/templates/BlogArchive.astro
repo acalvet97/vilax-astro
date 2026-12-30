@@ -1,54 +1,83 @@
 ---
 /**
- * Blog archive and category archives (Figma "ArchivoBlog", 2034:3381).
- * Category archives reuse it with the category's pill marked as current.
+ * Insights list (Figma "Insights", 2298:3359, mobile 2298:4438) and category pages ("Categoría de Insights",
+ * 2298:5397, mobile 2298:5714): header with the category filters, post table, pagination and CtaCard.
  */
-import ArchivePostCard from '../components/blog/ArchivePostCard.astro';
 import Pagination from '../components/blog/Pagination.astro';
-import TagList from '../components/blog/TagList.astro';
+import PostListHeader from '../components/blog/PostListHeader.astro';
+import PostListItem from '../components/blog/PostListItem.astro';
+import CtaCard from '../components/sections/CtaCard.astro';
+import BackLink from '../components/ui/BackLink.astro';
+import FilterTag from '../components/ui/FilterTag.astro';
 import { site } from '../config/site';
+import { blogContent } from '../content/blog';
+import { getRoutePath } from '../i18n/routes';
 import { useTranslations } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { toPostCard, type ArchiveProps } from '../lib/blog';
 
 type Props = Omit<ArchiveProps, 'template'>;
 
-const { locale, posts, page, totalPages, basePath, categories, category, alternates } = Astro.props;
+const { locale, posts, total, page, totalPages, basePath, categories, category, alternates } = Astro.props;
 const t = useTranslations(locale);
-const cards = await Promise.all(posts.map(toPostCard));
+const copy = blogContent[locale];
+const cards = await Promise.all(posts.map((post) => toPostCard(post)));
 
-const heading = category ? category.data.name : t('blog.title');
+const heading = category ? copy.categoryTitle(category.data.name) : t('blog.title');
+const intro = category ? category.data.description : copy.intro;
 const baseTitle = category?.data.seo.title ?? `${heading} | ${site.name}`;
 const title = page > 1 ? `${baseTitle} – ${t('pagination.page')} ${page}` : baseTitle;
 
-const pills = categories.map((c) => ({ label: c.data.name, href: c.data.path, current: c.id === category?.id }));
+const blogPath = getRoutePath('blog', locale);
+const filters = [
+  { label: t('blog.all'), href: blogPath, current: !category },
+  ...categories.map((c) => ({ label: c.data.name, href: c.data.path, current: c.id === category?.id })),
+];
 ---
 
 <BaseLayout
   locale={locale}
   title={title}
-  description={category?.data.seo.description}
+  description={category?.data.seo.description ?? (intro || undefined)}
   noindex={category?.data.seo.noindex}
   alternates={alternates}
 >
-  <div class="wrapper flex flex-col gap-4xl pt-4xl pb-6xl lg:pt-6xl">
-    <header class="flex flex-col gap-2xl">
-      <h1 class="t-display-lg">{heading}</h1>
-      <TagList items={pills} uppercase label={t('blog.categories')} />
-    </header>
+  <header class="wrapper flex flex-col gap-7xl pt-section-space-md pb-section-space-sm">
+    <div class="flex flex-col gap-xl">
+      <div class="flex flex-col items-start gap-lg">
+        {category && <BackLink href={blogPath}>{t('blog.title')}</BackLink>}
+        <h1 class="t-display-lg wrap-break-word">{heading}</h1>
+      </div>
+      {intro && <p class="t-body-md max-w-[44.25rem] text-text-muted">{intro}</p>}
+    </div>
 
-    {
-      cards.length > 0 ? (
-        <div class="grid gap-x-md gap-y-3xl lg:grid-cols-2 lg:gap-y-6xl">
-          {cards.map((card) => (
-            <ArchivePostCard card={card} locale={locale} />
-          ))}
-        </div>
-      ) : (
-        <p class="t-body-md text-text-muted">{t('blog.empty')}</p>
-      )
-    }
+    <!-- Below lg the filters are one row that scrolls, from edge to edge; the padding leaves room for the focus ring. -->
+    <nav aria-label={t('blog.categories')}>
+      <ul
+        class="-mx-[var(--layout-gutter)] -my-2xs flex [scrollbar-width:none] gap-2xs scroll-px-[var(--layout-gutter)] overflow-x-auto px-[var(--layout-gutter)] py-2xs lg:m-0 lg:flex-wrap lg:overflow-visible lg:p-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {
+          filters.map(({ label, href, current }) => (
+            <li class:list={['shrink-0', current && 'max-lg:[scroll-initial-target:nearest]']}>
+              <FilterTag href={href} current={current}>
+                {label}
+              </FilterTag>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </header>
 
+  <div class="wrapper flex flex-col gap-xl pb-section-space-md">
+    <div>
+      <PostListHeader count={total} locale={locale} showCategory={!category} />
+      <ul>
+        {cards.map((card) => <PostListItem card={card} locale={locale} showCategory={!category} />)}
+      </ul>
+    </div>
     <Pagination page={page} totalPages={totalPages} basePath={basePath} locale={locale} />
   </div>
+
+  <CtaCard locale={locale} title={copy.ctaTitle} last />
 </BaseLayout>
