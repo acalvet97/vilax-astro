@@ -1,0 +1,161 @@
+---
+/**
+ * Mosaic of client projects in CtaBanner (Figma "CtaMosaic", 2192:807). Decorative: hidden from screen readers.
+ *
+ * Three steps, stacked. Each one stays 2.5s and dissolves into the next in 0.6s (CSS only). It stops on mouse
+ * over; with reduced motion the first step stays put.
+ *
+ * Every step has the same squares; `cells` says where each one goes on mobile (3 × 2 squares), tablet (4 × 2)
+ * and desktop (3 × 4), and hides the ones that Figma doesn't use there.
+ */
+import { Image } from 'astro:assets';
+import atmosferaHome from '../../assets/home/atmosfera-home.jpg';
+import bugaboo from '../../assets/home/bugaboo.jpg';
+import mesoestetic from '../../assets/home/mesoestetic.jpg';
+import pira from '../../assets/home/pira.jpg';
+import proteinK from '../../assets/home/protein-k.jpg';
+import tgt from '../../assets/home/tgt.jpg';
+
+type Props = { class?: string };
+
+const { class: className } = Astro.props;
+
+/** `crop`: the part of the photo that Figma shows. */
+type Photo = { src: ImageMetadata; crop: string };
+type Step = {
+  large: Photo;
+  small: Photo;
+  /** Position of each square, except the large photo, which doesn't move. */
+  cells: Record<'small' | 'accent' | 'black' | 'line' | 'white', string>;
+};
+
+const steps: Step[] = [
+  {
+    large: { src: atmosferaHome, crop: 'object-bottom' },
+    small: { src: tgt, crop: 'object-bottom origin-bottom-left scale-[1.136]' },
+    cells: {
+      small: 'max-md:hidden md:col-start-3 md:row-start-2',
+      accent: 'col-start-3 row-start-1',
+      black: 'max-md:hidden md:col-start-4 md:row-start-2 lg:col-start-1 lg:row-start-4',
+      line: 'col-start-3 row-start-2 md:col-start-4 md:row-start-1 lg:col-start-2',
+      white: 'max-lg:hidden lg:col-start-3 lg:row-start-3',
+    },
+  },
+  {
+    large: { src: bugaboo, crop: 'object-bottom' },
+    small: { src: proteinK, crop: 'object-[50%_85%]' },
+    cells: {
+      small: 'max-md:hidden md:col-start-4 md:row-start-1 lg:col-start-3 lg:row-start-2',
+      accent: 'max-md:hidden md:col-start-4 md:row-start-2 lg:col-start-1 lg:row-start-4',
+      black: 'col-start-3 row-start-2 md:row-start-1',
+      line: 'col-start-3 row-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1',
+      white: 'max-lg:hidden lg:col-start-3 lg:row-start-3',
+    },
+  },
+  {
+    large: { src: pira, crop: 'object-top' },
+    small: { src: mesoestetic, crop: 'object-center' },
+    cells: {
+      small: 'max-md:hidden md:col-start-3 md:row-start-1 lg:row-start-2',
+      accent: 'col-start-3 row-start-2 lg:row-start-1',
+      black: 'max-md:hidden md:col-start-4 md:row-start-1 lg:col-start-1 lg:row-start-4',
+      line: 'max-md:hidden md:col-start-4 md:row-start-2 lg:col-start-2 lg:row-start-1',
+      white: 'col-start-3 row-start-1 md:max-lg:hidden lg:row-start-3',
+    },
+  },
+];
+---
+
+<div
+  data-mosaic
+  aria-hidden="true"
+  class:list={['relative aspect-[3/2] w-full overflow-hidden md:aspect-[2/1] lg:aspect-[3/4] lg:w-[30rem]', className]}
+>
+  {
+    steps.map(({ large, small, cells }) => (
+      <div
+        data-mosaic-step
+        class="absolute inset-0 grid grid-cols-3 grid-rows-2 bg-bg-alt md:grid-cols-4 lg:grid-cols-3 lg:grid-rows-4"
+      >
+        <div class="col-span-2 col-start-1 row-span-2 row-start-1 overflow-hidden lg:row-start-2">
+          <Image
+            src={large.src}
+            alt=""
+            widths={[320, 480, 640, 1024]}
+            sizes="(min-width: 64.0625rem) 320px, (min-width: 48rem) 50vw, 67vw"
+            class:list={['size-full object-cover', large.crop]}
+          />
+        </div>
+        <div class:list={['overflow-hidden', cells.small]}>
+          <Image
+            src={small.src}
+            alt=""
+            widths={[192, 320, 512]}
+            sizes="(min-width: 64.0625rem) 182px, 28vw"
+            class:list={['size-full object-cover', small.crop]}
+          />
+        </div>
+        <div class:list={['bg-accent', cells.accent]} />
+        <div class:list={['bg-bg-inverse', cells.black]} />
+        <div class:list={['border border-border', cells.line]} />
+        <div class="col-start-2 row-start-4 border border-border max-lg:hidden" />
+        <div class:list={['bg-bg', cells.white]} />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  /* Without motion only the first step shows. */
+  [data-mosaic-step]:not(:first-child) {
+    opacity: 0;
+  }
+
+  /*
+   * One loop: 3 × (2.5s + 0.6s). Every step is opaque and lies on top of the previous one, so a dissolve is only
+   * the next step fading in, and the last one fading out over the first. The second one disappears while the
+   * third covers it.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-mosaic-step]:nth-child(2) {
+      animation: second 9.3s ease-in-out infinite;
+    }
+    [data-mosaic-step]:nth-child(3) {
+      animation: third 9.3s ease-in-out infinite;
+    }
+    @media (hover: hover) {
+      [data-mosaic]:hover [data-mosaic-step] {
+        animation-play-state: paused;
+      }
+    }
+  }
+
+  @keyframes second {
+    0%,
+    26.88% {
+      opacity: 0;
+    }
+    33.33%,
+    70% {
+      opacity: 1;
+    }
+    70.01%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes third {
+    0%,
+    60.22% {
+      opacity: 0;
+    }
+    66.67%,
+    93.55% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

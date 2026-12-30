@@ -1,60 +1,33 @@
 ---
 /**
- * CTA band (Figma component "CtaBanner" on "Components · Sections", 2151:211): dark band
- * with a dotted world map. Figma has desktop only; the mobile layout (stacked, py-4xl,
- * t-heading-xl title) is the agreed behavior, kept from production.
- * Reused across the site; only eyebrow, title and text change:
- *   - blog articles (and cases later): ACF group "CTA" (`cta { eyebrow title text }`)
- *   - Astro-owned pages (services, landings): copy from each page's own content
- * Any empty field falls back to the default copy in src/i18n/ui.ts (cta.*).
- * The button (text and link to Contact) is the same everywhere.
+ * Contact call to action (Figma "CtaBanner", 14:447) for the pages where the person is considering working with
+ * VILAX. One per page, never next to a black block except the footer (docs/design-system.md → Usage rules).
+ * The mosaic goes next to the text from `lg`, and below it, from edge to edge, on smaller screens.
+ * Blog articles still use ArticleCtaBanner.
  */
-import mapDots from '../../assets/decor/map-dots.svg';
 import type { Locale } from '../../i18n/config';
 import { getRoutePath } from '../../i18n/routes';
-import { useTranslations } from '../../i18n/ui';
 import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import CtaMosaic from './CtaMosaic.astro';
 
 type Props = {
   locale: Locale;
-  eyebrow?: string;
-  title?: string;
-  text?: string;
+  eyebrow: string;
+  title: string;
+  /** Text of the button, which goes to Contact. */
+  button: string;
 };
 
-const { locale, ...copy } = Astro.props;
-const t = useTranslations(locale);
-const eyebrow = copy.eyebrow || t('cta.eyebrow');
-const title = copy.title || t('cta.title');
-const text = copy.text || t('cta.text');
+const { locale, eyebrow, title, button } = Astro.props;
 ---
 
-<section aria-labelledby="cta-banner-title" class="relative overflow-hidden bg-bg-inverse focus-ring-inverse">
-  <!-- Decorative map: same position as in Figma (x=767 at 1920px = 193px left of the center, y=-110px) -->
-  <img
-    src={mapDots.src}
-    width={1920}
-    height={1080}
-    alt=""
-    aria-hidden="true"
-    loading="lazy"
-    decoding="async"
-    class="pointer-events-none absolute top-[-6.875rem] left-[calc(50%-12.0625rem)] h-[67.5rem] w-[120rem] max-w-none select-none"
-  />
-
-  <div class="wrapper relative flex flex-col gap-2xl py-4xl lg:flex-row lg:items-center lg:justify-between lg:py-7xl">
-    <div class="flex max-w-[49.375rem] flex-col gap-lg">
-      <div class="flex flex-col gap-sm">
-        <p class="t-eyebrow text-accent">{eyebrow}</p>
-        <h2 id="cta-banner-title" class="t-heading-xl text-text-inverse-muted">
-          {title}
-        </h2>
-      </div>
-      <p class="t-body-md max-w-[45.9375rem] text-text-inverse-muted">{text}</p>
+<section class="bg-bg-alt pt-section-space-md lg:pt-0" aria-labelledby="cta-banner-title">
+  <div class="flex flex-col gap-section-space-md lg:wrapper lg:flex-row lg:items-center lg:justify-between lg:gap-lg">
+    <div class="flex flex-col items-start gap-3xl max-lg:wrapper lg:max-w-[51.25rem] lg:py-2xl">
+      <SectionHeading id="cta-banner-title" size="banner" eyebrow={eyebrow} title={title} />
+      <Button href={getRoutePath('contact', locale)} size="large">{button}</Button>
     </div>
-
-    <Button href={getRoutePath('contact', locale)} size="large" surface="dark" class="shrink-0 self-start lg:self-auto">
-      {t('cta.button')}
-    </Button>
+    <CtaMosaic class="lg:shrink-0" />
   </div>
 </section>
