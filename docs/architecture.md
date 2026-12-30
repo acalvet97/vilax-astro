@@ -85,6 +85,8 @@ docs/               project documentation (see AGENTS.md → Documentation)
   `WP_GRAPHQL_URL=https://vilaxheadless.staging.vilax.es/graphql`.
 - **Mocks** (`src/lib/wp/mocks/`) use the raw WPGraphQL shapes, so they go through the same normalization.
   Menu mocks mirror production menus (incl. the 5 mega-menu images); post mocks are 3 ES + 1 EN sample posts.
+  Their images are files in `mocks/images/` (`mocks/images.ts`), so a mock build doesn't download any: never put a remote
+  image URL in a mock.
 - **Collections** (`src/content.config.ts`): `posts`, `authors`, `categories` (ids `<locale>/<slug>`) and
   `menus` (ids `<location>/<locale>`). Posts are fetched once per locale and shared by the posts and authors
   loaders; an author exists in a locale only if they have posts there.

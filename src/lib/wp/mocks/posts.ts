@@ -6,13 +6,14 @@
  */
 import type { Locale } from '../../../i18n/config';
 import type { WpAuthor, WpCategory, WpPost } from '../queries';
+import { mockImage } from './images';
 
 const author: WpAuthor = {
   databaseId: 1,
   slug: 'blai',
   name: 'Blai Torras',
   description: 'Marketing Manager en VILAX.',
-  avatar: { url: 'https://secure.gravatar.com/avatar/?s=512&d=mp', foundAvatar: true },
+  avatar: { url: mockImage('author'), foundAvatar: true },
   authorProfile: { jobTitle: 'Marketing Manager', linkedinUrl: null },
   seo: null,
 };

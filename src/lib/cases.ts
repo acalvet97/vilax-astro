@@ -10,7 +10,7 @@ export type CaseCard = {
   title: string;
   path: string;
   sector: string;
-  image: { src: string; width: number; height: number };
+  image: ImageMetadata;
 };
 
 /** The latest cases of a locale, newest first. */

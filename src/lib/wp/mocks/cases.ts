@@ -4,17 +4,20 @@
  * image; the sectors use the names of the Home sectors (src/content/home.ts). Newest first.
  */
 import type { Locale } from '../../../i18n/config';
+import jmCableados from './images/case-jm-cableados.webp';
+import lancina from './images/case-lancina.webp';
+import mantasEzcaray from './images/case-mantas-ezcaray.webp';
+import packaging from './images/case-packaging.webp';
+import torregra from './images/case-torregra.webp';
 
 type MockCase = {
-  image: { src: string; width: number; height: number };
+  image: ImageMetadata;
   text: Record<Locale, { slug: string; title: string; sector: string }>;
 };
 
-const MEDIA = 'https://www.vilax.es/wp-content/uploads/2026';
-
 export const mockCases: MockCase[] = [
   {
-    image: { src: `${MEDIA}/10/mantas-ezcaray-VILAX.webp`, width: 1822, height: 863 },
+    image: mantasEzcaray,
     text: {
       es: {
         slug: 'mantas-ezcaray-una-experiencia-digital-fiel-a-cada-detalle-del-diseno',
@@ -34,7 +37,7 @@ export const mockCases: MockCase[] = [
     },
   },
   {
-    image: { src: `${MEDIA}/10/Ronkari-ftd.webp`, width: 1254, height: 1254 },
+    image: packaging,
     text: {
       es: {
         slug: 'proyecto-de-packaging-diseno-de-ediciones-limitadas',
@@ -54,7 +57,7 @@ export const mockCases: MockCase[] = [
     },
   },
   {
-    image: { src: `${MEDIA}/09/LANCINA_Proyecto-Web-01_banner.webp`, width: 1024, height: 1024 },
+    image: lancina,
     text: {
       es: {
         slug: 'curtidos-lancina-rebranding-para-una-curtiembre-con-historia',
@@ -74,7 +77,7 @@ export const mockCases: MockCase[] = [
     },
   },
   {
-    image: { src: `${MEDIA}/11/proyecto-torregra-VILAX-4.webp`, width: 2048, height: 1155 },
+    image: torregra,
     text: {
       es: {
         slug: 'torregra-una-nueva-web-para-comunicar-experiencia-y-soluciones-de-aislamiento',
@@ -94,7 +97,7 @@ export const mockCases: MockCase[] = [
     },
   },
   {
-    image: { src: `${MEDIA}/10/jm-cableados-VILAX-scaled.webp`, width: 2560, height: 1707 },
+    image: jmCableados,
     text: {
       es: {
         slug: 'jm-cableados-una-web-tecnica-para-conectar-industria-y-soluciones-a-medida',

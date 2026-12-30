@@ -26,10 +26,8 @@ const sizes = `(min-width: 64.0625rem) ${Math.round(548 * overflow)}px, ${Math.r
 <article class="group @container relative flex flex-col gap-lg">
   <div class="bg-bg-alt p-lg lg:p-4xl">
     <Image
-      src={image.src}
+      src={image}
       alt=""
-      width={image.width}
-      height={image.height}
       widths={[360, 548, 800, 1100, 1600].filter((width) => width <= image.width)}
       sizes={sizes}
       class="aspect-[548/368] w-full object-cover"
