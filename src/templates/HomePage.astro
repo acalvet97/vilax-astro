@@ -1,7 +1,7 @@
 ---
 /**
  * Home page (Figma Home, 2233:2353 desktop and 2233:2810 mobile). The only page with a dark header.
- * In progress (docs/roadmap.md, phase 2): the sections after HomeSectors aren't built yet.
+ * In progress (docs/roadmap.md, phase 2): the sections after PartnerRow aren't built yet.
  * Copy: src/content/home.ts.
  */
 import CasesCarousel from '../components/sections/CasesCarousel.astro';
@@ -9,6 +9,7 @@ import HomeAbout from '../components/sections/HomeAbout.astro';
 import HomeAreas from '../components/sections/HomeAreas.astro';
 import HomeHero from '../components/sections/HomeHero.astro';
 import HomeSectors from '../components/sections/HomeSectors.astro';
+import PartnerRow from '../components/sections/PartnerRow.astro';
 import { homeContent } from '../content/home';
 import type { Locale } from '../i18n/config';
 import { getRouteAlternates } from '../i18n/routes';
@@ -17,7 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 type Props = { locale: Locale };
 
 const { locale } = Astro.props;
-const { seo, cases } = homeContent[locale];
+const { seo, cases, partners } = homeContent[locale];
 ---
 
 <BaseLayout
@@ -32,4 +33,5 @@ const { seo, cases } = homeContent[locale];
   <HomeAreas locale={locale} />
   <CasesCarousel locale={locale} {...cases} />
   <HomeSectors locale={locale} />
+  <PartnerRow {...partners} />
 </BaseLayout>

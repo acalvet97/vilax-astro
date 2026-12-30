@@ -31,7 +31,7 @@ src/
                     [...path].astro → every WordPress-driven blog URL (see lib/blog.ts)
   templates/        HomePage (in progress), ContactPage, BlogArchive, BlogPost
   actions/          index.ts → Astro Actions (`contact`; the only on-demand code)
-  content/          Astro-owned copy: home.ts, contact.ts (page copy per locale), clients.ts (client logos)
+  content/          Astro-owned copy: home.ts, contact.ts (page copy per locale), clients.ts (client logos), partners.ts (partner logos)
   layouts/          BaseLayout (fonts, <Seo>, Header, <main>, Footer; head slot; headerSurface prop)
   components/
     layout/         Header, MegaMenu, MobileDrawer, LanguageSwitcher, Logo, Footer, header-theme.ts
@@ -40,7 +40,8 @@ src/
     content/        Prose (WordPress HTML, scoped :global styles)
     sections/       CtaBanner (dark band with dotted map; reusable), ClientLogos (rotating; goes inside
                     a `wrapper`), FaqSection, HomeHero (moving project photos, CSS only), HomeAbout, HomeAreas,
-                    HomeSectors (tabs that advance by themselves; carousel below lg), CasesCarousel
+                    HomeSectors (tabs that advance by themselves; carousel below lg), CasesCarousel,
+                    PartnerRow (partner logos; they move by themselves when they don't fit)
     contact/        ContactForm, FormField, OfficeMap (Google Maps embed)
     ui/             Button (Figma "Button": `variant` primary/secondary, `size` large/medium, `surface`
                     light/dark; used by the header Contact (medium), CtaBanner and forms),
@@ -59,11 +60,11 @@ src/
     contact/        notify.ts (notification email; provider pending)
   i18n/             config.ts (locales, WPML codes), routes.ts (route map), ui.ts (UI strings, default copy)
   config/site.ts    address, email, phone, social links, "Ask AI" prompt + getAiLinks()
-  scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts, carousel.ts, sector-tabs.ts, auto-motion.ts
+  scripts/          header.ts (mega menu, tabs, drawer), logo-rotator.ts, contact-form.ts, carousel.ts, sector-tabs.ts, marquee.ts (PartnerRow), auto-motion.ts
                     (timer for anything that moves by itself)
   styles/           tokens.css (Figma variables), global.css (wrapper, focus ring, --header-height)
   integrations/     link-check.ts (broken internal links fail the build), planned-pages.ts (pages linked, not built yet)
-  assets/           brand/ (production logo PNGs), clients/ (white client logos, trimmed), home/ (project photos), decor/map-dots.svg
+  assets/           brand/ (production logo PNGs), clients/ (white client logos, trimmed), partners/ (black partner logos, trimmed), home/ (project photos), decor/map-dots.svg
 wordpress/
   mu-plugins/vilax-headless.php   installed on the WP server (wp-content/mu-plugins/)
   acf-json/                       exports of the ACF groups Astro depends on (import in ACF → Tools)

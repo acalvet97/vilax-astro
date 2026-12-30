@@ -40,7 +40,7 @@ nothing imports them. Node IDs: `docs/design-system.md`.
      Carousel, shared scripts for carousels (`carousel.ts`) and automatic motion (`auto-motion.ts`).
 2. **Home**: its sections, CasesCarousel (mock cases until phase 5), InsightsCarousel, CtaBanner.
    - Done: HomeHero, HomeAbout, ClientLogos (also on Contact), HomeAreas, HomeSectors (photos of 4 sectors missing),
-     CasesCarousel (5 production cases as mock data, `src/lib/wp/mocks/cases.ts`).
+     CasesCarousel (5 production cases as mock data, `src/lib/wp/mocks/cases.ts`), PartnerRow.
 3. **Services**: Servicio and Área templates. First Webs Corporativas and Paid Media (approved copy in
    Figma) and Performance Marketing (production copy: its Figma text is a template example), then the other services
    and areas by area, with production copy.
@@ -90,6 +90,10 @@ None of these block the code: for menus, contact details and texts the owners in
   minute). On tablet the wall ends 16px before the container (the code fills it).
 - HomeSectors: no photo for Educación, Automoción, Industria and Servicios profesionales (gray box, also in the code);
   the mobile frame has shorter texts for two sectors (the code uses those of SectorTabs).
+- PartnerRow: the desktop row needs 1232px, so it doesn't fit between 1025px and about 1330px (the code keeps the moving
+  row there); no speed for the moving row (40px per second in the code); four logos are light PNGs shown dark with a
+  blend mode (dark files in the code); some logos are cropped, like River (better files pending, for
+  `src/assets/partners/` too).
 - LogoTile: Re-Read is no longer shown on the site; the Nestlé logo is stretched (the code keeps its proportions); Wolf
   Group, Instituto Rubí, Interflon, Ajuntament de Sant Boi, ProteinK,
   Radhe Shyam and Tgt rotate on the site but have no tile.
